@@ -8,6 +8,7 @@ description: Rebuild a UI from reference screenshots as a high-fidelity, interac
 Repo: https://github.com/Leo-magua/hifi-mock-from-screenshots — worked example in `examples/feishu-yoyo-foldable/` (read its README, then run the build below to see the loop work). Scripts live next to this file:
 
 - `scripts/extract_helpers.py` — screenshot → asset tools (feathered crop, zoom for icon tracing, blurred wallpaper, 3D orb)
+- `scripts/record_video.py PROJECT_DIR --state <state>` — frame-exact demo video (seek(t) → screenshot → ffmpeg). Needs the `window.__demo` contract in the page.
 - `scripts/build_mock.py PROJECT_DIR [--png] [--diff]` — `template.html` + `assets/` → single-file offline HTML, 2x PNG per state, reference-vs-render diff images. `PROJECT_DIR` needs `template.html` (with `__ASSETS_JSON__`), `assets/`, `project.json`; see the example.
 
 ## Core rule
@@ -35,6 +36,13 @@ rm projects/my-mock/assets/* projects/my-mock/dist/*      # drop the example's p
 python3 skills/hifi-mock-from-screenshots/scripts/build_mock.py projects/my-mock --diff
 ```
 Template conventions the builder relies on: assets are read as `ASSETS.<file-stem>`; `?capture=<state>` hides all page chrome and shows only the device shell; the shell has a stable selector (`shell_selector` in `project.json`).
+
+## Later requests: change the content, make a demo video
+Plan for these from the start — they are the usual follow-ups after the mock is accepted.
+- **Keep content separate from look.** All copy/scenes live in one data table (`SCENES`); the render function only reads it. Changing the text must never require touching CSS. Details: `docs/改展示内容.md`.
+- **Make the page a pure function of time** for video: expose `window.__demo = {durations:{state:sec}, seek(t)->signature}` and `?capture=<state>&demo=1`. Compute fades/typing from `t` in `seek` (no `setTimeout`/`rAF`/CSS transitions on the recorded path). Then `record_video.py` renders every frame exactly. Details: `docs/做演示视频.md`.
+- Keep the timeline as an editable table (`DEMO`: selector, nth, appearAt, typeUntil) so the user can retime without code changes; typing speed scales with text length, so lengthen the window when copy gets longer.
+- Don't promise what isn't built: the example has no finger-tap animation or cross-state transition; say so and offer to add them.
 
 ## Pitfalls seen in practice
 - Scripts left in a scratch dir ⇒ nobody else can regenerate. Commit template + assets + reference + builder, not only the output.

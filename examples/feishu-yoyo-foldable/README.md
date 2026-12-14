@@ -8,7 +8,7 @@
 | `assets/*.webp` | 真实像素素材：飞书 Pad 顶栏/应用栏/编辑笔切图、头像、YOYO 磨砂背景、3D 球。文件名 = 模板里的 `ASSETS.<名字>` |
 | `template.html` | 页面：CSS + `SCENES` 文案表（中/英）+ 渲染函数 + `?capture=normal\|frozen` |
 | `project.json` | 构建配置：输出路径、截图选择器、各状态 PNG 与参考图 |
-| `dist/` | 产物：`feishu-yoyo-mock.html`（可交互，离线）、`normal.png`、`frozen.png`（2048×1442） |
+| `dist/` | 产物：`feishu-yoyo-mock.html`（可交互，离线）、`normal.png`、`frozen.png`（2048×1442）、`demo-frozen.mp4`、`demo-normal.mp4`（2048×1442，30fps，约 13 秒） |
 
 ```bash
 python3 ../../skills/hifi-mock-from-screenshots/scripts/build_mock.py . --diff
@@ -23,3 +23,15 @@ python3 ../../skills/hifi-mock-from-screenshots/scripts/build_mock.py . --diff
 ## 可切换项
 
 页面顶部：状态（正常 / 定帧 / 双态对比）、文档场景（季度计划 / 晨星方案 / Aurora 英文）、是否显示飞书应用栏与目录；文字均可点击直接修改。
+
+## 演示视频
+
+页面顶部「▶ 播放演示」按当前状态播放时间轴；录成视频：
+
+```bash
+python3 ../../skills/hifi-mock-from-screenshots/scripts/record_video.py . --state frozen   # 或 normal
+```
+
+- 定帧态：选中文字 → 浮出 `AI解读 复制 全选…` 工具条 → 引用卡 + 提问 → 回答逐字生成 → 确认句 → 反馈按钮。
+- 正常态：用户指令 → 「扩写前 / 扩展后」逐字生成 → 「改动点」渐显。
+- 时间表在 `template.html` 的 `DEMO`，文案在 `SCENES`。详见 `docs/做演示视频.md`、`docs/改展示内容.md`。
