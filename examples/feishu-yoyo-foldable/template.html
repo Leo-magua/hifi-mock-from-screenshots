@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>飞书云文档 × YOYO 伴随态高保真 Mock（白色正常态 / 灰色定帧页）</title>
+  <style>
+    :root {
+      --bg-page: var(--background, #eef1f6);
+      --fg-page: var(--foreground, #1f2329);
+      --bg-card: var(--card, #ffffff);
+      --fg-muted: var(--muted-foreground, #646a73);
+      --border-col: var(--border, #dce1e8);
+      --accent-col: var(--primary, #1456f0);
+      --accent-fg: var(--primary-foreground, #ffffff);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: var(--background, #111318);
+        --fg-page: var(--foreground, #f3f4f6);
+        --bg-card: var(--card, #1b1e26);
+        --fg-muted: var(--muted-foreground, #9ca3af);
+        --border-col: var(--border, #2e3340);
+        --accent-col: var(--primary, #3b82f6);
+        --accent-fg: var(--primary-foreground, #ffffff);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px 20px 28px;
+      background: var(--bg-page);
+      color: var(--fg-page);
+      font-family: "PingFang SC", "HarmonyOS Sans SC", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .controls-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border-col);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .ctrl-label {
+      font-weight: 600;
+      color: var(--fg-muted);
+    }
+
+    .seg-tabs {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 8px;
+      border: 1px solid var(--border-col);
+      background: var(--bg-page);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--fg-muted);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .seg-btn:hover {
+      color: var(--fg-page);
+    }
+
+    .seg-btn.active {
+      background: var(--accent-col);
+      color: var(--accent-fg);
+      font-weight: 600;
+    }
+
+    .ctrl-select {
+      border-radius: 6px;
+      border: 1px solid var(--border-col);
+      background: var(--bg-page);
+      color: var(--fg-page);
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+
+    .ctrl-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--fg-muted);
+      user-select: none;
+    }
+
+    .ctrl-check input {
+      accent-color: var(--accent-col);
+      cursor: pointer;
+    }
+
+    .stage-scroll {
+      width: 100%;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+      padding: 6px 4px 16px;
+    }
+
+    /* ================= OUTER DEVICE SHELL (1024 x 721) ================= */
+    .device-shell {
+      position: relative;
+      width: 1024px;
+      height: 721px;
+      flex-shrink: 0;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* White Normal Mode: frameless dual-card silhouette matching image.png */
+    .device-shell.mode-normal {
+      border-radius: 30px;
+      background: transparent;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22), 0 4px 16px rgba(15, 23, 42, 0.10);
+    }
+
+    /* Gray Frozen Mode: dark metallic rounded tablet bezel matching image_2.png */
+    .device-shell.mode-frozen {
+      border-radius: 38px;
+      background: linear-gradient(145deg, #52565e 0%, #3a3d44 50%, #484b53 100%);
+      padding: 9px;
+      box-shadow: 0 26px 64px rgba(15, 23, 42, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+
+    .device-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .device-shell.mode-normal .device-inner {
+      border-radius: 30px;
+    }
+
+    .device-shell.mode-frozen .device-inner {
+      border-radius: 30px;
+      background: #23262c;
+    }
+
+    /* ================= RIGHT PANE BACKDROP & YOYO CHAT ================= */
+    /* Placed across right 334px so left pane's 28px rounded right corners overlap cleanly on top of YOYO glass! */
+    .right-pane {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 334px;
+      padding: 38px 22px 18px 50px;
+      display: flex;
+      flex-direction: column;
+      color: #f3f4f6;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      z-index: 1;
+    }
+
+    .device-shell.mode-frozen .right-pane {
+      width: 326px;
+      padding: 30px 22px 16px 48px;
+    }
+
+    .yoyo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-shrink: 0;
+    }
+
+    .device-shell.mode-frozen .yoyo-header {
+      margin-bottom: 18px;
+    }
+
+    .yoyo-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 19.5px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+    }
+
+    .yoyo-orb-img {
+      width: 44px;
+      height: 36px;
+      object-fit: contain;
+      margin-left: -4px;
+      filter: drop-shadow(0 3px 8px rgba(15, 23, 42, 0.22));
+    }
+
+    /* MagicOS Frosted Glass Close Circle with angled specular rim */
+    .glass-circle-close {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.92);
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.48),
+        inset -1px -1px 0 rgba(255, 255, 255, 0.26),
+        0 2px 8px rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+    }
+
+    .yoyo-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .device-shell.mode-frozen .yoyo-body {
+      gap: 13px;
+    }
+
+    /* Frozen Mode Frosted Light-Gray Quote Card */
+    .yoyo-quote-card {
+      background: rgba(216, 214, 217, 0.80);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      color: #3f3f46;
+      font-size: 13px;
+      line-height: 1.54;
+      font-weight: 500;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.10);
+    }
+
+    .yoyo-quote-arrow {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: #3f3f46;
+    }
+
+    /* Asymmetric User Speech Bubble (20px 20px 5px 20px) */
+    .yoyo-user-bubble {
+      align-self: flex-end;
+      background: rgba(255, 255, 255, 0.145);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      border-radius: 20px 20px 5px 20px;
+      padding: 11px 19px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      max-width: 90%;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .yoyo-sec-title {
+      font-size: 15.8px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 6px;
+    }
+
+    .yoyo-diff-block {
+      border-left: 2px solid rgba(255, 255, 255, 0.28);
+      padding-left: 13px;
+      padding-right: 10px;
+      font-size: 15.2px;
+      line-height: 1.72;
+      color: rgba(236, 235, 238, 0.84);
+    }
+
+    /* Half-faded trailing heading matching image.png */
+    .yoyo-fade-heading {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: auto;
+      padding-bottom: 2px;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.08) 100%);
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.08) 100%);
+    }
+
+    .yoyo-prose {
+      font-size: 14.4px;
+      line-height: 1.64;
+      color: rgba(246, 246, 248, 0.93);
+    }
+
+    .yoyo-confirm-line {
+      font-size: 14.4px;
+      line-height: 1.60;
+      font-weight: 500;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .yoyo-disclaimer {
+      font-size: 11.2px;
+      color: rgba(255, 255, 255, 0.35);
+      margin-top: 2px;
+    }
+
+    /* 4 Frosted Rounded-Square Feedback Buttons (Frozen Mode) */
+    .yoyo-feedback-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 1px;
+    }
+
+    .yoyo-sq-btn {
+      width: 33px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.105);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .yoyo-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .yoyo-service-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .glass-service-pill {
+      height: 35px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.38),
+        inset -1px -1px 0 rgba(255, 255, 255, 0.18);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.8px;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .glass-chevron-circle {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.38),
+        inset -1px -1px 0 rgba(255, 255, 255, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    /* MagicOS Luminous Glass Voice Bar ("按住说话") with bottom cyan-white specular rim streak */
+    .yoyo-voice-capsule {
+      position: relative;
+      height: 56px;
+      border-radius: 999px;
+      background: linear-gradient(108deg, rgba(116, 106, 166, 0.44) 0%, rgba(84, 108, 170, 0.52) 52%, rgba(74, 134, 164, 0.54) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.32),
+        inset 0 -2px 8px rgba(186, 230, 253, 0.34),
+        0 6px 18px rgba(15, 23, 42, 0.20);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7px;
+      overflow: hidden;
+    }
+
+    /* Signature glowing white-cyan bottom light arc */
+    .yoyo-voice-capsule::after {
+      content: "";
+      position: absolute;
+      left: 16%;
+      right: 14%;
+      bottom: -2px;
+      height: 7px;
+      background: radial-gradient(ellipse at 52% 100%, rgba(255, 255, 255, 0.96) 0%, rgba(186, 238, 255, 0.72) 38%, rgba(125, 211, 252, 0.0) 76%);
+      pointer-events: none;
+    }
+
+    .voice-left-bare {
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 6px;
+      color: #ffffff;
+    }
+
+    .voice-left-ringed {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(216, 208, 245, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .voice-center-label {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.94);
+      letter-spacing: 0.02em;
+    }
+
+    .voice-stop-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(186, 216, 238, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .voice-kbd-bare {
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 5px;
+      color: #ffffff;
+    }
+
+    /* Orange side-bezel dock indicator in Frozen Mode */
+    .bezel-orange-pill {
+      display: none;
+      position: absolute;
+      right: 0;
+      bottom: 52px;
+      width: 7px;
+      height: 15px;
+      border-radius: 7px 0 0 7px;
+      background: #ef7d22;
+      z-index: 40;
+    }
+
+    .device-shell.mode-frozen .bezel-orange-pill {
+      display: block;
+    }
+
+    /* ================= LEFT PANE: GENUINE FEISHU PAD CLOUD DOC ================= */
+    .left-pane {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 720px;
+      background: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      z-index: 5;
+    }
+
+    .device-shell.mode-normal .left-pane {
+      box-shadow: 6px 0 24px rgba(15, 23, 42, 0.14);
+    }
+
+    /* White Normal Mode: MagicOS pink-violet-cyan iridescent inner border aura */
+    .normal-aura {
+      display: none;
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      pointer-events: none;
+      z-index: 32;
+      box-shadow:
+        inset 10px 0 22px -6px rgba(232, 121, 249, 0.48),
+        inset 0 10px 22px -8px rgba(167, 139, 250, 0.42),
+        inset -14px 0 26px -6px rgba(96, 175, 255, 0.52),
+        inset 0 -12px 24px -8px rgba(125, 211, 252, 0.48);
+      background:
+        radial-gradient(ellipse 26% 55% at 0% 24%, rgba(232, 121, 249, 0.20), transparent 72%),
+        radial-gradient(ellipse 46% 14% at 22% 0%, rgba(167, 139, 250, 0.20), transparent 75%),
+        radial-gradient(ellipse 24% 62% at 100% 58%, rgba(96, 175, 255, 0.22), transparent 72%),
+        radial-gradient(ellipse 48% 14% at 78% 100%, rgba(56, 189, 248, 0.22), transparent 75%);
+    }
+
+    .device-shell.mode-normal .normal-aura {
+      display: block;
+    }
+
+    /* Gray Frozen Mode: Electric-blue glowing Ask-Screen frame + uniform gray freeze veil */
+    .device-shell.mode-frozen .left-pane {
+      width: 708px;
+      border-radius: 26px;
+      border: 4px solid #2f82ff;
+      box-shadow:
+        0 0 0 1px rgba(47, 130, 255, 0.45),
+        0 0 18px rgba(47, 130, 255, 0.45),
+        inset 0 0 10px rgba(47, 130, 255, 0.25);
+    }
+
+    .frozen-veil {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.21);
+      z-index: 18;
+      pointer-events: none;
+    }
+
+    .device-shell.mode-frozen .frozen-veil {
+      display: block;
+    }
+
+    /* Floating MagicOS Ask-Screen Top-Left (<) & Top-Right (⋮) System Circle Buttons */
+    .frozen-sys-btn {
+      display: none;
+      position: absolute;
+      top: 32px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #f6f7f9;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16), 0 1px 2px rgba(0, 0, 0, 0.08);
+      z-index: 26;
+      align-items: center;
+      justify-content: center;
+      color: #111827;
+    }
+
+    .device-shell.mode-frozen .frozen-sys-btn {
+      display: inline-flex;
+    }
+
+    .frozen-sys-btn.left { left: 10px; }
+    .frozen-sys-btn.right { right: 7px; }
+
+    /* System Status Bar */
+    .pad-status-bar {
+      height: 28px;
+      padding: 4px 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #374151;
+      background: #ffffff;
+      flex-shrink: 0;
+      z-index: 4;
+    }
+
+    .pad-status-bar.with-rail {
+      background: linear-gradient(90deg, #f5f6f7 0px, #f5f6f7 58px, #ffffff 58px, #ffffff 100%);
+    }
+
+    .status-right-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    /* Feishu Split-Screen Main Body */
+    .feishu-app-row {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+    }
+
+    /* Genuine Feishu Narrow Split-Screen App Rail (58px) */
+    .feishu-rail {
+      width: 58px;
+      background: #f5f6f7;
+      border-right: 1px solid #e6e8ec;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 0 12px;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .feishu-rail.hidden { display: none; }
+
+    .rail-avatar {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 2px;
+    }
+
+    .rail-circle-action {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e9ebef;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rail-circle-action img {
+      width: 14px;
+      height: 14px;
+      object-fit: contain;
+    }
+
+    .rail-divider {
+      width: 28px;
+      height: 1px;
+      background: #e2e5ea;
+      margin: 2px 0;
+    }
+
+    .rail-item {
+      width: 48px;
+      padding: 4px 2px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 9.5px;
+      color: #4e5969;
+      line-height: 1.15;
+    }
+
+    .rail-item img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    .rail-item.active {
+      background: #e3ecff;
+      color: #1456f0;
+      font-weight: 600;
+    }
+
+    /* Feishu Doc Main Pane */
+    .feishu-doc-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: #ffffff;
+      position: relative;
+    }
+
+    /* Real Feishu Pad Docx Topbar */
+    .feishu-doc-topbar {
+      height: 46px;
+      padding: 0 14px;
+      border-bottom: 1px solid #eef0f3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+
+    .feishu-tb-left-img {
+      height: 25px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .feishu-tb-right-img {
+      height: 24.5px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      margin-right: 2px;
+    }
+
+    .feishu-tb-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #1f2329;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 290px;
+      text-align: center;
+    }
+
+    /* Feishu Doc Workspace (Outline + Paper) */
+    .feishu-doc-body {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+    }
+
+    .feishu-outline-col {
+      width: 124px;
+      padding: 24px 8px 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 12px;
+      color: #646a73;
+      flex-shrink: 0;
+    }
+
+    .feishu-outline-col.hidden { display: none; }
+
+    .fo-active {
+      color: #1456f0;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fo-sub {
+      padding-left: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .feishu-paper {
+      flex: 1;
+      padding: 24px 36px 36px 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .feishu-paper.wide-pad {
+      padding: 26px 46px 36px 44px;
+    }
+
+    .feishu-h1 {
+      font-size: 27px;
+      font-weight: 700;
+      color: #1f2329;
+      line-height: 1.32;
+      margin: 0 0 10px;
+    }
+
+    .feishu-author-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: #8f959e;
+      margin-bottom: 20px;
+    }
+
+    .feishu-author-line img {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .feishu-author-name {
+      color: #1f2329;
+      font-weight: 500;
+    }
+
+    .feishu-callout-box {
+      background: #eef4ff;
+      border: 1px solid #bacefd;
+      border-radius: 8px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.58;
+      color: #1f2329;
+      margin-bottom: 18px;
+    }
+
+    .feishu-h2 {
+      font-size: 18.5px;
+      font-weight: 700;
+      color: #1f2329;
+      margin: 22px 0 11px;
+    }
+
+    .feishu-h2.first {
+      margin-top: 6px;
+    }
+
+    .feishu-p {
+      font-size: 15.8px;
+      line-height: 1.72;
+      color: #1f2329;
+      margin: 0 0 10px;
+      position: relative;
+    }
+
+    /* ================= FROZEN MODE SELECTION CUTOUT, HANDLES & PILL ================= */
+    .sel-cutout-box {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    .device-shell.mode-frozen .sel-cutout-box {
+      z-index: 25;
+      background: #ffffff;
+      padding: 2px 3px;
+      margin: -2px -3px;
+      border-radius: 2px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .sel-highlight-span {
+      display: inline;
+    }
+
+    .device-shell.mode-frozen .sel-highlight-span {
+      background: rgba(64, 118, 255, 0.19);
+      padding: 1px 0;
+    }
+
+    /* Vertical blue selection cursor bars + top/bottom pointed teardrop pins (matching im2_left_top_sel.png!) */
+    .cursor-bar {
+      display: none;
+      position: absolute;
+      width: 2.4px;
+      top: 2px;
+      bottom: 2px;
+      background: #2b6ef6;
+      z-index: 28;
+    }
+
+    .device-shell.mode-frozen .cursor-bar {
+      display: block;
+    }
+
+    .cursor-bar.start { left: 2px; }
+    .cursor-bar.end { right: 2px; }
+
+    /* Teardrop above left cursor bar pointing DOWN into bar top */
+    .cursor-bar.start::before {
+      content: "";
+      position: absolute;
+      width: 17px;
+      height: 17px;
+      background: #2b6ef6;
+      left: -7.5px;
+      top: -18px;
+      border-radius: 50% 50% 0 50%;
+      transform: rotate(45deg);
+      box-shadow: 0 2px 5px rgba(43, 110, 246, 0.40);
+    }
+
+    /* Teardrop below right cursor bar pointing UP into bar bottom */
+    .cursor-bar.end::after {
+      content: "";
+      position: absolute;
+      width: 17px;
+      height: 17px;
+      background: #2b6ef6;
+      left: -7.5px;
+      bottom: -18px;
+      border-radius: 50% 50% 0 50%;
+      transform: rotate(-135deg);
+      box-shadow: 0 2px 5px rgba(43, 110, 246, 0.40);
+    }
+
+    .sel-mini-dash {
+      display: none;
+      width: 15px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: rgba(147, 197, 253, 0.65);
+      margin: 7px 0 0 185px;
+      position: relative;
+      z-index: 25;
+    }
+
+    .device-shell.mode-frozen .sel-mini-dash {
+      display: block;
+    }
+
+    /* MagicOS Floating Selection Action Capsule ("✦ AI解读 复制 全选 翻译 分享 搜索") */
+    .magicos-sel-pill {
+      display: none;
+      position: relative;
+      z-index: 26;
+      margin-top: 8px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 18px;
+      background: #f4f4f6;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1f2329;
+      width: fit-content;
+    }
+
+    .device-shell.mode-frozen .magicos-sel-pill {
+      display: inline-flex;
+    }
+
+    .magicos-sel-pill .ai-read-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+    }
+
+    /* Real Feishu Table */
+    .feishu-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.8px;
+      margin-top: 12px;
+    }
+
+    .feishu-table th,
+    .feishu-table td {
+      border: 1px solid #dee0e3;
+      padding: 7px 10px;
+      text-align: left;
+      color: #1f2329;
+    }
+
+    .feishu-table th {
+      background: #f5f6f7;
+      font-weight: 600;
+    }
+
+    /* Real Feishu Bottom-Right Floating Blue Pen FAB */
+    .feishu-fab-real {
+      position: absolute;
+      right: 20px;
+      bottom: 24px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      box-shadow: 0 4px 14px rgba(31, 35, 41, 0.12), 0 0 0 1px rgba(31, 35, 41, 0.05);
+      object-fit: cover;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .home-bar-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 6px;
+      transform: translateX(-50%);
+      width: 118px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(31, 35, 41, 0.20);
+      z-index: 12;
+    }
+
+    /* Side-by-side Compare Stage */
+    .compare-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 20px;
+      width: 100%;
+    }
+
+    .compare-grid.active { display: grid; }
+
+    .compare-card {
+      border-radius: 14px;
+      padding: 12px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-col);
+    }
+
+    .compare-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--fg-muted);
+      margin-bottom: 8px;
+    }
+
+    .compare-scaler {
+      width: 100%;
+      aspect-ratio: 1024 / 721;
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    .compare-scaler .device-shell {
+      transform-origin: top left;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    body.capture-only {
+      background: transparent !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      overflow: hidden;
+    }
+    body.capture-only .controls-wrap,
+    body.capture-only .compare-grid {
+      display: none !important;
+    }
+    body.capture-only .stage-scroll {
+      padding: 0 !important;
+      display: block !important;
+      overflow: hidden !important;
+    }
+    body.capture-only .device-shell {
+      box-shadow: none !important;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 2px dashed #3370ff;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <div class="controls-wrap">
+      <div class="ctrl-group">
+        <span class="ctrl-label">显示状态</span>
+        <div class="seg-tabs">
+          <button id="btnNormal" type="button" class="seg-btn">白色正常态</button>
+          <button id="btnFrozen" type="button" class="seg-btn">灰色定帧页</button>
+          <button id="btnCompare" type="button" class="seg-btn">双态对比</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <label class="ctrl-check">
+          文档场景
+          <select id="sceneSelect" class="ctrl-select">
+            <option value="budget">季度项目资源计划（1:1 对应原图对话文案）</option>
+            <option value="aurora_cn">晨星项目方案（含飞书导读高亮块 + 表格）</option>
+            <option value="aurora_en">Aurora Project Proposal（英文 Lark Docs）</option>
+          </select>
+        </label>
+        <label class="ctrl-check"><input id="toggleRail" type="checkbox" checked /> 飞书左侧应用栏</label>
+        <label class="ctrl-check"><input id="toggleOutline" type="checkbox" checked /> 飞书文档目录</label>
+      </div>
+    </div>
+
+    <div id="singleStage" class="stage-scroll">
+      <div id="mainShell" class="device-shell mode-normal"></div>
+    </div>
+
+    <div id="compareStage" class="compare-grid">
+      <div class="compare-card">
+        <div class="compare-title"><span>白色正常态（飞书云文档按钮 + AI 边缘柔光 + YOYO 伴随页）</span></div>
+        <div class="compare-scaler" id="cmpNormalWrap"></div>
+      </div>
+      <div class="compare-card">
+        <div class="compare-title"><span>灰色定帧页（灰膜定帧 + 悬浮圆钮/水滴光标 + AI 伴随中）</span></div>
+        <div class="compare-scaler" id="cmpFrozenWrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ASSETS = __ASSETS_JSON__;
+
+    // Exact pixel-traced MagicOS & System SVG Icons
+    const SVG = {
+      // Exact Honor MagicOS Swirl + 4-Point Sparkle + Pointing Hand icon (traced 1:1 from hand_icon_zoom.png)
+      honorTouchSparkle: `<svg width="25" height="26" viewBox="0 0 28 29" fill="none">
+        <path d="M9.6 15.8C5.9 15.2 3.8 12.9 3.8 10.1C3.8 6.4 8.2 3.8 14.2 3.8C17.2 3.8 19.8 4.4 21.5 5.4" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/>
+        <path d="M16.8 7.5C20.4 7.9 22.8 9.9 22.8 12.4C22.8 14.3 21.4 15.8 19.3 16.5" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/>
+        <path d="M10.4 7.1L11.2 9.1L13.2 9.9L11.2 10.7L10.4 12.7L9.6 10.7L7.6 9.9L9.6 9.1L10.4 7.1Z" fill="currentColor"/>
+        <path d="M14.2 20.6V13.4C14.2 12.3 15.0 11.6 16.0 11.6C17.0 11.6 17.8 12.3 17.8 13.4V18.2H22.0C23.4 18.2 24.4 19.2 24.4 20.6V22.5C24.4 25.1 22.3 27.0 19.6 27.0H17.3C15.3 27.0 13.8 25.9 12.6 24.2L11.3 22.4C10.7 21.6 11.0 20.5 11.9 20.1C12.6 19.8 13.4 20.0 14.2 20.6Z" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+      closeX: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`,
+      grid4: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55"><rect x="2" y="2" width="4.6" height="4.6" rx="1.2"/><rect x="9.4" y="2" width="4.6" height="4.6" rx="1.2"/><rect x="2" y="9.4" width="4.6" height="4.6" rx="1.2"/><rect x="9.4" y="9.4" width="4.6" height="4.6" rx="1.2"/></svg>`,
+      chevDown: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 5.5 6-5.5"/></svg>`,
+      stopSquare: `<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><rect x="2.2" y="2.2" width="11.6" height="11.6" rx="2.6"/></svg>`,
+      keyboard: `<svg width="24" height="18" viewBox="0 0 26 19" fill="none"><rect x="1.5" y="1.5" width="23" height="16" rx="3" stroke="currentColor" stroke-width="1.9"/><circle cx="6" cy="6.2" r="1.05" fill="currentColor"/><circle cx="9.5" cy="6.2" r="1.05" fill="currentColor"/><circle cx="13" cy="6.2" r="1.05" fill="currentColor"/><circle cx="16.5" cy="6.2" r="1.05" fill="currentColor"/><circle cx="20" cy="6.2" r="1.05" fill="currentColor"/><circle cx="6" cy="9.8" r="1.05" fill="currentColor"/><circle cx="9.5" cy="9.8" r="1.05" fill="currentColor"/><circle cx="13" cy="9.8" r="1.05" fill="currentColor"/><circle cx="16.5" cy="9.8" r="1.05" fill="currentColor"/><circle cx="20" cy="9.8" r="1.05" fill="currentColor"/><line x1="7.5" y1="13.8" x2="18.5" y2="13.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      quoteForward: `<svg class="yoyo-quote-arrow" width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M11.6 3.6l5.6 5.4-5.6 5.4v-3.3H10c-3.3 0-5.7 1.3-7.3 3.8.5-4.6 3.3-7.6 8.3-7.9h.6V3.6z"/></svg>`,
+      copyRects: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.2"/><path d="M5.5 15.5H4.8A1.8 1.8 0 0 1 3 13.7V4.8A1.8 1.8 0 0 1 4.8 3h8.9a1.8 1.8 0 0 1 1.8 1.8v.7"/></svg>`,
+      speakerMute: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6.5 9H3v6h3.5L11 19V5z"/><path d="M3.5 3.5l17 17"/><path d="M15.5 9.5c1.2 1.2 1.2 3.8 0 5"/></svg>`,
+      thumbUp: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5.5a2.5 2.5 0 0 0-2.5-2.5L7.5 11v9h9.8a2 2 0 0 0 2-1.6l1.1-7A2 2 0 0 0 18.4 9H14z"/><path d="M7.5 20H4.5A1.5 1.5 0 0 1 3 18.5v-6A1.5 1.5 0 0 1 4.5 11h3"/></svg>`,
+      thumbDown: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v3.5A2.5 2.5 0 0 0 12.5 21l4-8V4H6.7a2 2 0 0 0-2 1.6l-1.1 7A2 2 0 0 0 5.6 15H10z"/><path d="M16.5 4h3A1.5 1.5 0 0 1 21 5.5v6a1.5 1.5 0 0 1-1.5 1.5h-3"/></svg>`,
+      sysBack: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 18l-6-6 6-6"/></svg>`,
+      sysMoreV: `<svg width="20" height="20" viewBox="0 0 24 24" fill="#111827"><circle cx="12" cy="6" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="12" cy="18" r="1.75"/></svg>`,
+      aiSparkleDual: `<svg width="15" height="15" viewBox="0 0 20 20" fill="#111827"><path d="M9.2 2.2l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8 1.8-5.2z"/><path d="M16.2 1.8l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7.7-1.9z"/></svg>`,
+      tocGray: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2b2f36" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="margin-left:12px;"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><circle cx="8" cy="9.5" r="1" fill="#2b2f36" stroke="none"/><line x1="11" y1="9.5" x2="16.5" y2="9.5"/><circle cx="8" cy="14.5" r="1" fill="#2b2f36" stroke="none"/><line x1="11" y1="14.5" x2="16.5" y2="14.5"/></svg>`,
+      statusWifiBat: (pct) => `<span class="status-right-cluster">
+        <svg width="12" height="10" viewBox="0 0 16 12" fill="#374151"><path d="M8 9.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm-3.3-2a4.9 4.9 0 0 1 6.6 0l1.1-1.2a6.6 6.6 0 0 0-8.8 0l1.1 1.2zm-2.5-2.6a8.5 8.5 0 0 1 11.6 0L15 3.8a10.2 10.2 0 0 0-14 0l1.2 1.2z"/></svg>
+        <span>${pct}</span>
+        <svg width="19" height="10" viewBox="0 0 22 11" fill="none"><rect x="0.8" y="1.2" width="18" height="8.6" rx="2.4" stroke="#374151" stroke-width="1.2"/><rect x="2.3" y="2.7" width="12.5" height="5.6" rx="1.2" fill="#374151"/><path d="M20.2 3.8v3.4" stroke="#374151" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>`,
+    };
+
+    const SCENES = {
+      budget: {
+        statusTime: "02:14 11月11日周三",
+        battery: "81%",
+        title: "季度项目资源计划",
+        authorName: "张文弟",
+        authorTime: "今天修改",
+        callout: "",
+        outline: ["季度项目资源计划", "预算与资源", "交付说明"],
+        h1: "预算与资源",
+        targetParagraph: "本季度总预算为 50 万元：研发 30 万、运营 15 万、预留 5 万。",
+        h2: "交付说明",
+        secondParagraph: "请各负责人按约定完成交付。评审结论同步到当前文档，保留历史记录。",
+        table: null,
+        railLabels: ["消息", "日历", "云文档", "多维表格", "视频会议", "通讯录", "妙记", "工作台"],
+        toolbarItems: ["AI解读", "复制", "全选", "翻译", "分享", "搜索"],
+        normal: {
+          userBubble: "扩展第一段",
+          beforeLabel: "扩写前（文档现状）",
+          beforeText: "本季度总预算为50万元，其中研发30万元、运营15万元、预留5万元。",
+          afterLabel: "扩展后",
+          afterText: "本季度总预算为50万元，其中研发30万元、运营15万元、预留5万元。研发预算用于核心功能开发与测试，运营预算用于推广、用户维护及日常支持。",
+          tailHint: "改动点",
+          serviceLabel: "服务推荐",
+          holdSpeak: "按住说话",
+        },
+        frozen: {
+          headerTitle: "AI 伴随中",
+          quoteText: "本季度总预算为50万元：研发30万、运营15万、预留5万。",
+          userBubble: "扩写详细计划",
+          aiLead: "已为你扩写为详细计划：",
+          aiBody: "本季度总预算为50万元，其中研发30万元、运营15万元、预留5万元。研发预算用于核心功能开发与测试，运营预算用于推广、用户维护及日常支持。预留资金用于应对临时需求和潜在风险，按需审批使用。各负责人按月跟踪支出和执行进度，及时复盘调整，确保预算使用与项目目标一致。",
+          aiConfirm: "要按这版写入文档吗？确认后我替换到原文第一段里。",
+          disclaimer: "YOYO 是AI，其回答未必正确无误",
+          holdSpeak: "按住说话",
+        },
+      },
+      aurora_cn: {
+        statusTime: "17:39 11月28日周六",
+        battery: "89%",
+        title: "晨星项目方案",
+        authorName: "张文弟",
+        authorTime: "今天修改",
+        callout: "方案导读：本文档为《晨星项目方案》在线协作基线，评审确认后作为各试点班组与模块负责人的执行依据。",
+        outline: ["晨星项目方案", "项目背景", "阶段保障与跟进表"],
+        h1: "项目背景",
+        targetParagraph: "本项目面向晨星业务，旨在简化内部评审与反馈流程。",
+        h2: "阶段保障与跟进表",
+        secondParagraph: "各参与班组须在每日班次交接前完成台账核对，确保登记信息与工单系统记录保持一致。",
+        table: [
+          ["保障维度", "执行频次", "对接角色", "当前状态"],
+          ["台账完整性抽检", "每日 18:00", "班次协调员", "常态运行"],
+          ["高频异常分类归档", "每周三、周五", "质量接口人", "常态运行"],
+        ],
+        railLabels: ["消息", "日历", "云文档", "多维表格", "视频会议", "通讯录", "妙记", "工作台"],
+        toolbarItems: ["AI解读", "复制", "全选", "翻译", "分享", "搜索"],
+        normal: {
+          userBubble: "扩展第一段",
+          beforeLabel: "扩写前（文档现状）",
+          beforeText: "本项目面向晨星业务，旨在简化内部评审与反馈流程。",
+          afterLabel: "扩展后",
+          afterText: "本项目面向晨星业务，旨在简化内部评审与反馈流程。本期先启动内部试点，每周五统一回收使用反馈并持续优化。",
+          tailHint: "改动点",
+          serviceLabel: "服务推荐",
+          holdSpeak: "按住说话",
+        },
+        frozen: {
+          headerTitle: "AI 伴随中",
+          quoteText: "本项目面向晨星业务，旨在简化内部评审与反馈流程。",
+          userBubble: "扩写详细试点计划",
+          aiLead: "已为你扩写为详细计划：",
+          aiBody: "本项目面向晨星业务，旨在简化内部评审与反馈流程。首期开放 30 位内部成员参与试点体验，按周跟踪各班组台账核对效率与反馈闭环率，评审通过后推广至全量业务线。",
+          aiConfirm: "要按这版写入文档吗？确认后我替换到原文第一段里。",
+          disclaimer: "YOYO 是AI，其回答未必正确无误",
+          holdSpeak: "按住说话",
+        },
+      },
+      aurora_en: {
+        statusTime: "09:41 Mon Dec 14",
+        battery: "86%",
+        title: "Aurora Project Proposal",
+        authorName: "Alex Chen",
+        authorTime: "Edited today",
+        callout: "Workspace baseline for Project Aurora internal pilot. Approved edits sync directly to Lark Docs.",
+        outline: ["Aurora Project Proposal", "Project Background", "Rollout Scope"],
+        h1: "Project Background",
+        targetParagraph: "Project Aurora aims to streamline cross-team design reviews and cut feedback turnaround by half.",
+        h2: "Rollout Scope",
+        secondParagraph: "Initial coverage includes Product, Design, and Core Engineering workspaces with full revision history.",
+        table: null,
+        railLabels: ["Chats", "Calendar", "Docs", "Base", "Meetings", "Contacts", "Minutes", "Workplace"],
+        toolbarItems: ["Ask AI", "Copy", "Select All", "Translate", "Share", "Search"],
+        normal: {
+          userBubble: "Expand the first paragraph",
+          beforeLabel: "Before (Current Doc)",
+          beforeText: "Project Aurora aims to streamline cross-team design reviews and cut feedback turnaround by half.",
+          afterLabel: "After",
+          afterText: "Project Aurora aims to streamline cross-team design reviews and cut feedback turnaround by half. Phase 1 begins with a 30-editor internal pilot across Product and Engineering.",
+          tailHint: "Key changes",
+          serviceLabel: "Services",
+          holdSpeak: "Hold to speak",
+        },
+        frozen: {
+          headerTitle: "AI Companion",
+          quoteText: "Project Aurora aims to streamline cross-team design reviews and cut feedback turnaround by half.",
+          userBubble: "Expand into detailed pilot plan",
+          aiLead: "Here is the expanded plan:",
+          aiBody: "Project Aurora aims to streamline cross-team design reviews and cut feedback turnaround by half. Phase 1 launches an internal pilot with 30 editors across Product, Design, and Core Engineering, collecting structured feedback every Friday before broader rollout.",
+          aiConfirm: "Write this version into the document? Once confirmed, I'll replace the first paragraph.",
+          disclaimer: "YOYO is AI and may produce inaccuracies",
+          holdSpeak: "Hold to speak",
+        },
+      },
+    };
+
+    const RAIL_KEYS = ["msg", "cal", "docs", "base", "vc", "contacts", "minutes", "work"];
+
+    function renderDeviceInnerHTML(mode, sceneKey, showRail, showOutline, editable) {
+      const s = SCENES[sceneKey];
+      const ed = editable ? 'contenteditable="true" spellcheck="false"' : '';
+      const isFrozen = mode === "frozen";
+
+      const railItemsHTML = RAIL_KEYS.map((rk, idx) => `
+        <div class="rail-item ${rk === "docs" ? "active" : ""}">
+          <img src="${ASSETS["rail_" + rk]}" alt="" />
+          <span>${s.railLabels[idx]}</span>
+        </div>
+      `).join("");
+
+      const tbLeftHTML = showOutline
+        ? `<img class="feishu-tb-left-img" src="${ASSETS.tb_left}" alt="Feishu Topbar Left" />`
+        : `<div style="display:flex;align-items:center;"><img class="feishu-tb-left-img" src="${ASSETS.tb_left_no_toc}" alt="" />${SVG.tocGray}</div>`;
+
+      const calloutHTML = s.callout
+        ? `<div class="feishu-callout-box"><span>💡</span><div ${ed}>${s.callout}</div></div>`
+        : "";
+
+      const tableHTML = s.table
+        ? `<table class="feishu-table"><thead><tr>${s.table[0].map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${s.table.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+        : "";
+
+      const rightContentHTML = isFrozen
+        ? `
+          <div class="yoyo-header">
+            <div class="yoyo-brand" style="font-size:18px;font-weight:700;">${s.frozen.headerTitle}</div>
+            <span class="glass-circle-close">${SVG.closeX}</span>
+          </div>
+          <div class="yoyo-body">
+            <div class="yoyo-quote-card">
+              ${SVG.quoteForward}
+              <div ${ed}>${s.frozen.quoteText}</div>
+            </div>
+            <div class="yoyo-user-bubble" ${ed}>${s.frozen.userBubble}</div>
+            <div class="yoyo-prose" ${ed}>${s.frozen.aiLead}</div>
+            <div class="yoyo-prose" ${ed}>${s.frozen.aiBody}</div>
+            <div class="yoyo-confirm-line" ${ed}>${s.frozen.aiConfirm}</div>
+            <div class="yoyo-disclaimer">${s.frozen.disclaimer}</div>
+            <div class="yoyo-feedback-row">
+              <span class="yoyo-sq-btn">${SVG.copyRects}</span>
+              <span class="yoyo-sq-btn">${SVG.speakerMute}</span>
+              <span class="yoyo-sq-btn">${SVG.thumbUp}</span>
+              <span class="yoyo-sq-btn">${SVG.thumbDown}</span>
+            </div>
+          </div>
+          <div class="yoyo-footer">
+            <div class="yoyo-voice-capsule">
+              <span class="voice-left-ringed">${SVG.honorTouchSparkle}</span>
+              <span class="voice-center-label">${s.frozen.holdSpeak}</span>
+              <span class="voice-kbd-bare">${SVG.keyboard}</span>
+            </div>
+          </div>
+        `
+        : `
+          <div class="yoyo-header">
+            <div class="yoyo-brand">
+              <img class="yoyo-orb-img" src="${ASSETS.yoyo_orb}" alt="YOYO" />
+              <span>YOYO</span>
+            </div>
+            <span class="glass-circle-close">${SVG.closeX}</span>
+          </div>
+          <div class="yoyo-body">
+            <div class="yoyo-user-bubble" ${ed}>${s.normal.userBubble}</div>
+            <div class="yoyo-sec-title">${s.normal.beforeLabel}</div>
+            <div class="yoyo-diff-block" ${ed}>${s.normal.beforeText}</div>
+            <div class="yoyo-sec-title">${s.normal.afterLabel}</div>
+            <div class="yoyo-diff-block" ${ed}>${s.normal.afterText}</div>
+            <div class="yoyo-fade-heading">${s.normal.tailHint}</div>
+          </div>
+          <div class="yoyo-footer">
+            <div class="yoyo-service-row">
+              <span class="glass-service-pill">${SVG.grid4}<span>${s.normal.serviceLabel}</span></span>
+              <span class="glass-chevron-circle">${SVG.chevDown}</span>
+            </div>
+            <div class="yoyo-voice-capsule">
+              <span class="voice-left-bare">${SVG.honorTouchSparkle}</span>
+              <span class="voice-center-label">${s.normal.holdSpeak}</span>
+              <span class="voice-stop-circle">${SVG.stopSquare}</span>
+            </div>
+          </div>
+        `;
+
+      return `
+        <div class="device-inner">
+          <section class="left-pane">
+            <div class="normal-aura"></div>
+            <div class="frozen-veil"></div>
+
+            <!-- Floating MagicOS Ask-Screen System Buttons (only visible in Frozen Mode) -->
+            <span class="frozen-sys-btn left">${SVG.sysBack}</span>
+            <span class="frozen-sys-btn right">${SVG.sysMoreV}</span>
+
+            <div class="pad-status-bar ${showRail ? "with-rail" : ""}">
+              <span>${s.statusTime}</span>
+              ${SVG.statusWifiBat(s.battery)}
+            </div>
+
+            <div class="feishu-app-row">
+              <aside class="feishu-rail ${showRail ? "" : "hidden"}">
+                <img class="rail-avatar" src="${ASSETS.sb_avatar}" alt="" />
+                <span class="rail-circle-action"><img src="${ASSETS.sb_search}" alt="" /></span>
+                <span class="rail-circle-action"><img src="${ASSETS.sb_plus}" alt="" /></span>
+                <div class="rail-divider"></div>
+                ${railItemsHTML}
+              </aside>
+
+              <div class="feishu-doc-col">
+                <header class="feishu-doc-topbar">
+                  ${tbLeftHTML}
+                  <div class="feishu-tb-title" ${ed}>${s.title}</div>
+                  <img class="feishu-tb-right-img" src="${ASSETS.tb_right}" alt="Feishu Topbar Right" />
+                </header>
+
+                <div class="feishu-doc-body">
+                  <aside class="feishu-outline-col ${showOutline ? "" : "hidden"}">
+                    <div class="fo-active">${s.outline[0]}</div>
+                    ${s.outline.slice(1).map(item => `<div class="fo-sub">${item}</div>`).join("")}
+                  </aside>
+
+                  <article class="feishu-paper ${showOutline ? "" : "wide-pad"}">
+                    <h1 class="feishu-h1" ${ed}>${s.title}</h1>
+                    <div class="feishu-author-line">
+                      <img src="${ASSETS.author_avatar}" alt="" />
+                      <span class="feishu-author-name" ${ed}>${s.authorName}</span>
+                      <span ${ed}>${s.authorTime}</span>
+                    </div>
+                    ${calloutHTML}
+
+                    <h2 class="feishu-h2 first" ${ed}>${s.h1}</h2>
+                    <div class="feishu-p">
+                      <span class="sel-cutout-box">
+                        <span class="cursor-bar start"></span>
+                        <span class="sel-highlight-span" ${ed}>${s.targetParagraph}</span>
+                        <span class="cursor-bar end"></span>
+                      </span>
+                    </div>
+                    <div class="sel-mini-dash"></div>
+                    <div class="magicos-sel-pill">
+                      <span class="ai-read-item">${SVG.aiSparkleDual}<span>${s.toolbarItems[0]}</span></span>
+                      ${s.toolbarItems.slice(1).map(t => `<span>${t}</span>`).join("")}
+                    </div>
+
+                    <h2 class="feishu-h2" style="margin-top:${isFrozen ? "28px" : "56px"};" ${ed}>${s.h2}</h2>
+                    <p class="feishu-p" ${ed}>${s.secondParagraph}</p>
+                    ${tableHTML}
+                  </article>
+                </div>
+
+                <img class="feishu-fab-real" src="${ASSETS.fab_docx}" alt="Edit" />
+              </div>
+            </div>
+
+            <div class="home-bar-pill"></div>
+          </section>
+
+          <aside class="right-pane" style="background-image:url('${ASSETS.yoyo_bg}')">
+            ${rightContentHTML}
+          </aside>
+        </div>
+        <div class="bezel-orange-pill"></div>
+      `;
+    }
+
+    let currentView = "normal";
+    let currentScene = "budget";
+    let showRail = true;
+    let showOutline = true;
+
+    const btnNormal = document.getElementById("btnNormal");
+    const btnFrozen = document.getElementById("btnFrozen");
+    const btnCompare = document.getElementById("btnCompare");
+    const sceneSelect = document.getElementById("sceneSelect");
+    const toggleRail = document.getElementById("toggleRail");
+    const toggleOutline = document.getElementById("toggleOutline");
+    const singleStage = document.getElementById("singleStage");
+    const mainShell = document.getElementById("mainShell");
+    const compareStage = document.getElementById("compareStage");
+    const cmpNormalWrap = document.getElementById("cmpNormalWrap");
+    const cmpFrozenWrap = document.getElementById("cmpFrozenWrap");
+
+    function updateButtons() {
+      const map = { normal: btnNormal, frozen: btnFrozen, compare: btnCompare };
+      Object.entries(map).forEach(([k, btn]) => btn.classList.toggle("active", k === currentView));
+    }
+
+    function scaleCompareCards() {
+      [cmpNormalWrap, cmpFrozenWrap].forEach(wrap => {
+        const shell = wrap.querySelector(".device-shell");
+        if (!shell) return;
+        const scale = wrap.clientWidth / 1024;
+        shell.style.transform = `scale(${scale})`;
+      });
+    }
+
+    function render() {
+      updateButtons();
+      if (currentView === "compare") {
+        singleStage.style.display = "none";
+        compareStage.classList.add("active");
+        cmpNormalWrap.innerHTML = `<div class="device-shell mode-normal">${renderDeviceInnerHTML("normal", currentScene, showRail, showOutline, false)}</div>`;
+        cmpFrozenWrap.innerHTML = `<div class="device-shell mode-frozen">${renderDeviceInnerHTML("frozen", currentScene, showRail, showOutline, false)}</div>`;
+        requestAnimationFrame(scaleCompareCards);
+      } else {
+        compareStage.classList.remove("active");
+        singleStage.style.display = "flex";
+        mainShell.className = `device-shell mode-${currentView}`;
+        mainShell.innerHTML = renderDeviceInnerHTML(currentView, currentScene, showRail, showOutline, true);
+      }
+    }
+
+    btnNormal.addEventListener("click", () => { currentView = "normal"; render(); });
+    btnFrozen.addEventListener("click", () => { currentView = "frozen"; render(); });
+    btnCompare.addEventListener("click", () => { currentView = "compare"; render(); });
+    sceneSelect.addEventListener("change", (e) => { currentScene = e.target.value; render(); });
+    toggleRail.addEventListener("change", (e) => { showRail = e.target.checked; render(); });
+    toggleOutline.addEventListener("change", (e) => { showOutline = e.target.checked; render(); });
+    window.addEventListener("resize", scaleCompareCards);
+
+    const params = new URLSearchParams(location.search);
+    if (params.get("scene") && SCENES[params.get("scene")]) {
+      currentScene = params.get("scene");
+      sceneSelect.value = currentScene;
+    }
+    if (params.get("rail") === "0") {
+      showRail = false;
+      toggleRail.checked = false;
+    }
+    if (params.get("outline") === "0") {
+      showOutline = false;
+      toggleOutline.checked = false;
+    }
+    const captureMode = params.get("capture");
+    if (captureMode === "normal" || captureMode === "frozen") {
+      document.body.classList.add("capture-only");
+      currentView = captureMode;
+    }
+
+    render();
+  </script>
+</body>
+</html>

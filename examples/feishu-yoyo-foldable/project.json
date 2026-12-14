@@ -1,0 +1,9 @@
+{
+  "html_out": "dist/feishu-yoyo-mock.html",
+  "shell_selector": "#mainShell",
+  "ready_selector": "#mainShell .device-inner",
+  "states": {
+    "normal": { "png": "dist/normal.png", "reference": "reference/ref_normal.png" },
+    "frozen": { "png": "dist/frozen.png", "reference": "reference/ref_frozen.png" }
+  }
+}
