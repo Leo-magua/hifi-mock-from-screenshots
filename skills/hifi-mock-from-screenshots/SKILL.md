@@ -1,55 +1,51 @@
 ---
 name: hifi-mock-from-screenshots
-description: Rebuild a UI from reference screenshots as a high-fidelity, interactive, self-contained HTML mock (plus 2x PNG exports) using real pixel assets instead of hand-drawn approximations. Use when the user supplies screenshots/mockups and asks for a 高保真 / pixel-faithful / interactive prototype, or says a first draft "长得不像".
+description: Rebuild reference screenshots into high-fidelity interactive offline HTML, 2x PNGs and deterministic scene videos. Use for 截图还原、高保真交互原型、按场景录制演示、保留多版本试片 or a text-only fallback for an existing mock. Also use when a screenshot-based draft 长得不像.
 ---
 
-# High-fidelity interactive mock from screenshots
+# 从截图还原高保真交互原型
 
-Repo: https://github.com/Leo-magua/hifi-mock-from-screenshots — worked example in `examples/feishu-yoyo-foldable/` (read its README, then run the build below to see the loop work). Scripts live next to this file:
+先判断用户要看什么。只要求静态还原时，交付重点是像素和版式。要求演示流程时，用同一份状态数据驱动手动操作、关键帧和视频。用户指定的平台、已有原型、原始截图和演示脚本决定范围。
 
-- `scripts/extract_helpers.py` — screenshot → asset tools (feathered crop, zoom for icon tracing, blurred wallpaper, 3D orb)
-- `scripts/record_video.py PROJECT_DIR --state <state>` — frame-exact demo video (seek(t) → screenshot → ffmpeg). Needs the `window.__demo` contract in the page.
-- `scripts/build_mock.py PROJECT_DIR [--png] [--diff]` — `template.html` + `assets/` → single-file offline HTML, 2x PNG per state, reference-vs-render diff images. `PROJECT_DIR` needs `template.html` (with `__ASSETS_JSON__`), `assets/`, `project.json`; see the example.
+以下命令从本技能目录执行，项目路径可使用绝对路径。完整仓库含[阔折分屏示例](https://github.com/Leo-magua/hifi-mock-from-screenshots/tree/main/examples/feishu-yoyo-foldable)。安装时只复制技能目录也能运行脚本。
 
-## Core rule
-"Looks similar" fails. Generic icons, flat gradients and invented chrome are exactly what users reject. Fidelity comes from **real pixels for bitmaps, CSS only for geometry, traced SVG for brand glyphs**, and from **comparing against the reference after every pass**.
+## 还原画面
 
-## Workflow
-1. **Clarify the focus.** Ask/infer which regions must be exact (e.g. "left-page buttons and the right chat column"). Spend effort there; keep the rest plausible.
-2. **Decompose the reference** into layers and write the list down:
-   - real bitmaps: app icons, avatars, wallpaper/blurred glass, 3D mascot
-   - CSS-able: radii, borders, frosted pills, bubbles, shadows, selection fills
-   - must-trace: brand glyphs (zoom with `scripts/extract_helpers.py zoom`, hand-trace as SVG, overlay to check)
-3. **Source pixels in this order:** (a) existing real-device cuts in the repo (e.g. `benchmark/generator/pad_assets/`), (b) crop from the user's screenshot (`scripts/extract_helpers.py crop`, use `--circle --feather` for round items), (c) render (`extract_helpers.py orb`) or trace. Never substitute Feather/Material icons for brand icons.
-4. **Wallpapers/glass:** crop a glyph-free region, resize, blur (`extract_helpers.py wall`). Don't paste the whole screenshot as background — text would ghost through.
-5. **Build a state-driven single page:** `mode-*` classes on one root, a scene/copy table (`SCENES`), render function, `?capture=<state>` for headless export. Interaction (tabs, contenteditable text, toggles) and PNG export share the same code. Inline images as base64; **no CDN** (check offline).
-6. **Loop with measurement:** `python3 scripts/build_mock.py <project> --png --diff` → open `_diff/*_side_by_side.png` and `*_blend.png`; fix block by block (top bar, rail, selection, bubbles, bottom bar). Re-render and re-view after every batch — don't batch blind edits.
-7. **Micro-artifact pass:** stray pixels on cropped circles, square corners under translucent veils, overlap/clipping between floating buttons and toolbar icons, 1px seams between panes (overlap panes over a shared background instead of butting them).
-8. **Deliver reproducibly:** commit template + assets + reference + build script + README (not just the output). State honestly what is traced/approximate and what is official.
+1. 先看参考截图和现有实现。定位最容易失真的区域，例如导航栏、选区、头像和对话栏。区分可复用的真机切图、CSS 几何元素和需要描摹的品牌图形。
+2. 优先用项目里的原始切图。需要裁切、羽化、放大对照、模糊壁纸或近似球体时，查看 `python3 scripts/extract_helpers.py --help` 及其各子命令。磨砂背景取自无文字区域，避免整屏模糊后的文字残影。品牌图标缺素材时放大原图描 SVG，交付时标明近似还原。
+3. 用 HTML/CSS 重建可变的正文、数值、气泡、按钮和选区。把场景数据与布局分开。选区基于目标元素边界和当前缩放计算，检查边界外相邻文字或单元格。设备圆角内让相邻面板共用底层背景，核对悬浮按钮与原生工具栏有无重叠。
+4. 原型使用本地素材，断网后仍能直接打开。已有打包器可继续使用。使用内置打包器时按下面的接口组织文件。
 
-## Starting a new project from the example
-```bash
-cp -r examples/feishu-yoyo-foldable projects/my-mock     # keep project.json / template.html skeleton
-rm projects/my-mock/assets/* projects/my-mock/dist/*      # drop the example's pixels
-# put the user's screenshots in reference/, cut assets into assets/ with extract_helpers.py,
-# rewrite template.html (keep: __ASSETS_JSON__, ?capture=<state> support, #mainShell root), update project.json
-python3 skills/hifi-mock-from-screenshots/scripts/build_mock.py projects/my-mock --diff
+## 单文件 HTML 和对照图
+
+在项目里放 `template.html`、`assets/`、`project.json` 和参考图。模板用 `const ASSETS = __ASSETS_JSON__;` 接收按文件名主干索引的 data URI。每种素材使用唯一主干。页面处理 `?capture=normal` 等参数时隐藏工作台，只保留设备壳。
+
+```json
+{
+  "html_out": "dist/mock.html",
+  "shell_selector": "#mainShell",
+  "ready_selector": "#mainShell .device-inner",
+  "states": {
+    "normal": {"png": "dist/normal.png", "reference": "reference/normal.png"}
+  }
+}
 ```
-Template conventions the builder relies on: assets are read as `ASSETS.<file-stem>`; `?capture=<state>` hides all page chrome and shows only the device shell; the shell has a stable selector (`shell_selector` in `project.json`).
 
-## Later requests: change the content, make a demo video
-Plan for these from the start — they are the usual follow-ups after the mock is accepted.
-- **Keep content separate from look.** All copy/scenes live in one data table (`SCENES`); the render function only reads it. Changing the text must never require touching CSS. Details: `docs/改展示内容.md`.
-- **Make the page a pure function of time** for video: expose `window.__demo = {durations:{state:sec}, seek(t)->signature}` and `?capture=<state>&demo=1`. Compute fades/typing from `t` in `seek` (no `setTimeout`/`rAF`/CSS transitions on the recorded path). Then `record_video.py` renders every frame exactly. Details: `docs/做演示视频.md`.
-- Keep the timeline as an editable table (`DEMO`: selector, nth, appearAt, typeUntil) so the user can retime without code changes; typing speed scales with text length, so lengthen the window when copy gets longer.
-- Don't promise what isn't built: the example has no finger-tap animation or cross-state transition; say so and offer to add them.
+```sh
+python3 scripts/build_mock.py PROJECT
+python3 scripts/build_mock.py PROJECT --diff
+```
 
-## Pitfalls seen in practice
-- Scripts left in a scratch dir ⇒ nobody else can regenerate. Commit template + assets + reference + builder, not only the output.
-- Editing the template without re-running the build ⇒ committed output drifts from source. Always rebuild before commit and verify `git status` shows the regenerated files.
-- Placeholder replaced in template but not in build script (or vice-versa) leaks literal `__X__` into output; grep for `__` after build.
-- Pillow only may be available (no numpy); the helpers are Pillow-only.
-- Typography: match wrap points of the reference text (line breaks reveal wrong font-size/padding faster than eyeballing).
+仅组装 HTML 用 Python 3。截图需要 Playwright 和 Chromium，`--png` 导出 2× PNG，`--diff` 另需 Pillow 并包含截图步骤。逐轮查看 `_diff/` 下的并排图和叠加图。文案变化时重点比较字号、行宽、图标位置、间距和遮挡。改模板后重新构建，再检查生成物。
 
-## Reporting
-Show the user the interactive HTML and the PNGs; say what was real pixels vs traced vs approximated, and what you did *not* re-verify.
+## 按用户目标选择扩展
+
+- **串联场景、演示手势、录制单片或横屏合辑**。读 [场景、时间轴与录制](references/scene-video.md)。复用交互页面的渲染函数，提供可重复的 `window.__demo.seek(t)`。录制器负责取帧，触点、圈选、文字和状态切换由页面驱动。
+- **保留原型并新增降级版本**。读 [多版本和文本确认](references/variants.md)。区分产品支持的能力和拟议交互。确认卡无法实现时，可用自然语言说明和两段 Markdown 引用，按实际可用的输入方式完成确认。保留旧版独立入口。
+- **只改文案或增加同类案例**。沿用现有视觉组件，更新场景表和必要的字幕、语音时间窗。若演示口径与原评测数据有差异，分开记录，避免改写基线。
+
+## 验证与交付
+
+- 用浏览器断网走查用户实际会点的路径。对比初始、预览、确认、取消及最终状态，检查文字裁切、移动端缩放、未选区域和撤回范围。跳转时间后回到同一节点，核对画面一致。
+- 保留可复现的源码、素材来源说明和生成命令。交付可直接打开的文件或已验证的预览链接。说明哪些交互是模拟、哪些资源为近似还原，以及仍待实机验证的内容。
+- 对公开技能的改进使用通用示例。业务文档、真实录音、私有截图和派生原型留在获准的项目范围内。

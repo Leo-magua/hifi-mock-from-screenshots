@@ -15,8 +15,10 @@ The page must honour ?capture=<state> (hide chrome, show only the device shell).
 """
 import argparse
 import base64
+from html import escape
 import json
 import mimetypes
+import re
 import sys
 from pathlib import Path
 
@@ -26,12 +28,43 @@ def data_uri(path: Path) -> str:
     return f"data:{mime};base64,{base64.b64encode(path.read_bytes()).decode()}"
 
 
+def render_reply(markdown: str) -> str:
+    """Render plain paragraphs, bold labels and two quoted excerpts. Escape raw HTML."""
+    fragments = []
+    quotes = 0
+    for block in re.split(r"\n[ \t]*\n+", markdown.strip()):
+        lines = block.splitlines()
+        if lines[0].startswith(">"):
+            if not all(line.startswith(">") for line in lines):
+                raise ValueError("Prefix each quoted line with >")
+            text = [escape(line[1:].strip()) for line in lines if line[1:].strip()]
+            if not text:
+                raise ValueError("Empty quotation in reply")
+            quotes += 1
+            fragments.append("<blockquote>" + "<br>".join(text) + "</blockquote>")
+        elif re.fullmatch(r"\*\*[^*\n]+\*\*", block):
+            fragments.append("<strong>" + escape(block[2:-2]) + "</strong>")
+        else:
+            fragments.append("<p>" + escape(block) + "</p>")
+    if quotes != 2:
+        raise ValueError("Expected two Markdown quote blocks for before and after")
+    return "".join(fragments)
+
+
 def build_html(root: Path, cfg: dict) -> Path:
-    assets = {p.stem: data_uri(p) for p in sorted((root / "assets").iterdir()) if p.is_file()}
+    assets = {p.stem: data_uri(p) for p in sorted((root / "assets").glob("*"))
+              if p.is_file() and not p.name.startswith(".")}
     html = (root / "template.html").read_text(encoding="utf-8")
     if "__ASSETS_JSON__" not in html:
         sys.exit("template.html has no __ASSETS_JSON__ placeholder")
     html = html.replace("__ASSETS_JSON__", json.dumps(assets, ensure_ascii=False, separators=(",", ":")))
+    if "__REPLIES_JSON__" in html or "replies" in cfg:
+        if "__REPLIES_JSON__" not in html or not cfg.get("replies"):
+            raise ValueError("Configure project.json replies and template __REPLIES_JSON__ together")
+        replies = {key: render_reply((root / file).read_text(encoding="utf-8"))
+                   for key, file in cfg["replies"].items()}
+        data = json.dumps(replies, ensure_ascii=False, separators=(",", ":"))
+        html = html.replace("__REPLIES_JSON__", data.replace("<", r"\u003c"))
     left = [t for t in ("__EXTRA_HEAD__",) if t in html]
     if left:
         sys.exit(f"unreplaced placeholder(s) in output: {left}")
@@ -49,7 +82,8 @@ def export_png(root: Path, cfg: dict, html: Path) -> None:
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        page = browser.new_page(viewport={"width": 1100, "height": 800}, device_scale_factor=2)
+        page = browser.new_page(viewport=cfg.get("viewport", {"width": 1100, "height": 800}),
+                                device_scale_factor=2, offline=True)
         for state, st in cfg["states"].items():
             page.goto(f"{html.as_uri()}?capture={state}")
             page.wait_for_selector(cfg["ready_selector"])

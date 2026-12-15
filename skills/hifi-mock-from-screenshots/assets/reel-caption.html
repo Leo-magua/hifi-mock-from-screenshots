@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101621;color:#f6f8ff;font:28px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+main{width:450px;height:1080px;padding:64px 34px 64px 52px;display:grid;grid-template-rows:auto 1fr auto;
+background:radial-gradient(ellipse 110% 60% at 0 22%,#233455,transparent)}
+section{align-self:center;overflow-wrap:anywhere;white-space:pre-line}
+header{color:#afcaff;font-size:25px;letter-spacing:2px}
+h1{font-size:58px;line-height:1.24;letter-spacing:-1px;margin:0 0 64px}
+h2{font-size:35px;line-height:1.45;margin:0 0 16px}
+p{margin:0;color:#c5cee0;text-wrap:balance}
+footer{font-size:21px;color:#a3b3cc}
+#bar{background:#31405b;height:5px;border-radius:5px;margin-bottom:22px;overflow:hidden}
+#bar div{background:#accaff;height:100%}
+</style>
+<main><header></header><section><h1></h1><h2></h2><p></p></section>
+<footer><div id="bar"><div></div></div><span></span></footer></main>
+<script>
+window.caption=({index,title,heading,detail,progress,label})=>{
+  for(const [selector,value] of Object.entries({header:index,h1:title,h2:heading,p:detail,span:label}))
+    document.querySelector(selector).textContent=value;
+  document.querySelector('#bar div').style.width=progress+'%';
+  const box=document.querySelector('section').getBoundingClientRect();
+  return box.top>document.querySelector('header').getBoundingClientRect().bottom+12 &&
+    box.bottom<document.querySelector('footer').getBoundingClientRect().top-12 &&
+    document.documentElement.scrollWidth<=450 && document.documentElement.scrollHeight<=1080;
+};
+</script></html>
