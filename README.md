@@ -2,12 +2,14 @@
 
 基于**已有截图**制作**高保真、可交互、离线单文件 HTML 原型**的方法、工具和 agent skill。支持按场景导出 MP4、关键帧和横屏合辑，也可以从两段 Markdown 引用构建文本确认回复。
 
-核心思路：位图用真实像素（切图 / 裁剪 / 模糊壁纸），几何用 CSS，品牌图标放大后手描 SVG；每改一轮都和参考图并排对照。不要用通用图标"差不多地画"——那是用户说"长得不像"的根源。
+**先校准页面，再串联交互。** 优先使用设计原件、Figma 导出和实机切图，保留可编辑的正文与控件。每轮对照相同状态的参考图修正源组件，把确认过的资源和样式留在项目里。
 
 ```
 skills/hifi-mock-from-screenshots/   给 agent 用的 skill（SKILL.md 即方法论）+ 脚本
   scripts/extract_helpers.py         截图 → 素材：羽化裁切、放大看图、模糊壁纸、3D 球
-  scripts/build_mock.py              模板 + 素材 → 单文件 HTML；--png 导出 2x PNG；--diff 生成对照图
+  scripts/design_resources.py        初始化业务项目的设计资源目录与清单
+  scripts/build_mock.py              打包离线 HTML，导出 2× PNG 和视觉核对报告
+  scripts/visual_review.py           等比对齐、局部差异、字体与控件检查
   scripts/record_video.py            逐帧渲染 → ffmpeg，输出帧精确的高保真演示视频（mp4）
   scripts/record_suite.py            批量导出分场景 MP4、时间点截图和 16:9 合辑
   references/                        场景时间轴、语音同步、版本保留与文本确认
@@ -21,11 +23,17 @@ docs/
 ## 快速试用
 
 ```bash
-pip install pillow playwright && playwright install chromium
+python3 -m pip install "pillow>=9.1" playwright && python3 -m playwright install chromium
 python3 skills/hifi-mock-from-screenshots/scripts/build_mock.py examples/feishu-yoyo-foldable --diff
 # 打开 examples/feishu-yoyo-foldable/dist/feishu-yoyo-mock.html
-# 对照图在 examples/feishu-yoyo-foldable/_diff/
+# 打开 examples/feishu-yoyo-foldable/_diff/index.html
 ```
+
+报告可离线单独打开，拖动分界线对照原型和参考图，选择状态栏、文档区或输入区放大。示例包含不同文案与画幅，定帧态会提示比例差异。像素差异包含文案和抗锯齿变化，不能直接换算成还原度。
+
+## 在其他项目复用
+
+从仓库根目录运行 `python3 skills/hifi-mock-from-screenshots/scripts/design_resources.py PROJECT`，将 PROJECT 换成业务项目路径。重复运行只补缺失文件。按[设计资源与视觉验收](skills/hifi-mock-from-screenshots/references/visual-review.md)登记资源、检查目标字体和布局、定义局部阈值。已有平铺的 `assets/` 仍可使用。换设备时同时带上业务项目和完整 Skill 目录。
 
 ## 后续：改内容、做演示视频
 
@@ -51,7 +59,7 @@ python3 skills/hifi-mock-from-screenshots/scripts/record_suite.py examples/feish
 
 如果产品暂时不能展示确认卡，参考[多版本和文本确认](skills/hifi-mock-from-screenshots/references/variants.md)与[回复示例](skills/hifi-mock-from-screenshots/assets/reply.md)。打包器可从一份 Markdown 生成两个引用块，原文也可交给开发核对。
 
-从仓库根目录执行 `python3 -m unittest discover -s tests -v`，检查离线回复、语音文件选择、导出帧数和版本保护。
+从仓库根目录执行 `python3 -m unittest discover -s tests -v`，检查资源打包、视觉偏差与修正、离线报告、回复、语音文件选择、导出帧数和版本保护。
 
 ## 给 agent 用
 

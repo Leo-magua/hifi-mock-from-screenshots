@@ -3,7 +3,45 @@
   "shell_selector": "#mainShell",
   "ready_selector": "#mainShell .device-inner",
   "states": {
-    "normal": { "png": "dist/normal.png", "reference": "reference/ref_normal.png" },
-    "frozen": { "png": "dist/frozen.png", "reference": "reference/ref_frozen.png" }
+    "normal": {
+      "png": "dist/normal.png",
+      "reference": "reference/ref_normal.png",
+      "regions": {
+        "状态栏": {"box": [0, 0, 1024, 40]},
+        "文档区": {"box": [0, 40, 720, 681]},
+        "对话区": {"box": [720, 40, 304, 681]},
+        "底部输入区": {"box": [720, 616, 304, 105]}
+      },
+      "checks": {
+        ".global-status-left": {
+          "fontSize": "11.5px",
+          "fontWeight": "500",
+          "lines": 1
+        },
+        ".right-pane": {
+          "width": 334
+        }
+      }
+    },
+    "frozen": {
+      "png": "dist/frozen.png",
+      "reference": "reference/ref_frozen.png",
+      "regions": {
+        "状态栏": {"box": [0, 0, 834, 40]},
+        "文档区": {"box": [0, 40, 586, 554]},
+        "对话区": {"box": [586, 40, 248, 554]},
+        "底部输入区": {"box": [586, 489, 248, 105]}
+      },
+      "checks": {
+        ".global-status-left": {
+          "fontSize": "11.5px",
+          "fontWeight": "500",
+          "lines": 1
+        },
+        ".right-pane": {
+          "width": 326
+        }
+      }
+    }
   }
 }

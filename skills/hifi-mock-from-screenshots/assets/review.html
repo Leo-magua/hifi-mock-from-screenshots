@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>页面还原核对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#192b34;font:14px/1.6 system-ui,"PingFang SC",sans-serif}
+main{max-width:1540px;margin:auto;padding:26px 3vw}header,.bar,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar,.row{justify-content:space-between}h1{font-size:23px;margin:0}h2{font-size:15px;margin:0 0 10px}
+small,#meta,#caption{color:#526572;font-size:13px}button{font:inherit;border:1px solid #d9e1e4;background:#fff;border-radius:7px;cursor:pointer;padding:6px 14px;color:inherit}
+button:hover{border-color:#168076}button[aria-pressed=true]{background:#105951;color:white;border-color:#105951}
+section{display:grid;grid-template-columns:minmax(0,1fr) 307px;gap:18px;margin-top:22px}
+article,aside{background:white;border:1px solid #e0e6ea;border-radius:14px;padding:18px;min-width:0}
+article{align-self:start}.board{margin:16px 0 10px;position:relative;overflow:hidden;background:#f1f3f5}
+canvas{width:100%;height:auto;display:block;touch-action:pan-y;margin:auto}input{accent-color:#105951;width:110px}
+#regions button{display:flex;justify-content:space-between;width:100%;margin:6px 0;padding:9px 12px;text-align:left}
+b{font-variant-numeric:tabular-nums}hr{border:0;border-top:1px solid #e0e6ea;margin:19px 0}
+.issue{padding:8px 10px;border-radius:6px;background:#fff3e7;color:#934313;margin-bottom:7px;overflow-wrap:anywhere}
+details{margin:10px 0}summary{cursor:pointer;overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;font-size:12px;color:#405664}
+#caption{margin-top:10px}#meta{margin-top:4px}#slide{display:flex;align-items:center;gap:6px}
+@media(max-width:900px){section{grid-template-columns:1fr}main{padding:16px}article,aside{padding:12px}}
+</style>
+<main>
+<header><div><h1>页面还原核对</h1><div id="meta"></div></div><nav id="states" aria-label="页面状态"></nav></header>
+<section><article>
+<div class="bar"><nav id="modes" aria-label="查看方式"></nav>
+<label id="slide"><span>分界线</span><input type="range" min="0" max="100" value="50"></label></div>
+<div class="board"><canvas aria-label="页面对比图"></canvas></div>
+<div class="row"><small id="hint"></small><small id="size"></small></div>
+</article>
+<aside><h2>差异像素占比</h2><div id="regions"></div>
+<small id="method"></small><hr>
+<h2 id="status"></h2><div id="issues"></div>
+<div id="checks"></div><hr>
+<h2>人工复核</h2>
+<div>核对字体、字重与断行，检查图标、分屏边界、间距、圆角、阴影和遮挡。保留设计允许的文案差异。</div>
+</aside></section>
+<div id="caption"></div></main>
+<script>
+const data = __REPORT_JSON__;
+const $ = s => document.querySelector(s), canvas = $('canvas'), ctx = canvas.getContext('2d');
+const slider = $('input'), env = data.environment;
+let state = 0, region = 0, mode = 0, images = [], generation = 0;
+function node(tag, text, parent) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  parent.append(el);
+  return el;
+}
+function options(id, entries, active, select) {
+  const nav = $(id);
+  nav.replaceChildren();
+  entries.forEach((label, i) => {
+    const button = node('button',label,nav);
+    button.setAttribute('aria-pressed', String(i===active));
+    button.onclick = () => select(i);
+  });
+}
+function draw() {
+  if (!images.length) return;
+  const row = data.states[state], [x,y,w,h] = row.regions[region].box;
+  canvas.width=w; canvas.height=h;
+  canvas.style.width='min(100%, '+(76*w/h)+'vh)';
+  const amount = slider.value/100;
+  const paint = i => ctx.drawImage(images[i], x,y,w,h, 0,0,w,h);
+  paint(0);
+  if (mode===0) {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(w*amount,0,w,h); ctx.clip(); paint(1);
+    ctx.restore();
+    if (amount>0 && amount<1) {ctx.fillStyle='#00ab90'; ctx.fillRect(w*amount-1,0,2,h)}
+  } else if (mode===1) {
+    ctx.globalAlpha=amount; paint(1); ctx.globalAlpha=1;
+  } else paint([0,0,2,0,1][mode]);
+  $('#slide').style.display=mode<2?'flex':'none';
+  $('#slide span').textContent=mode===0?'分界线':'原型透明度';
+  $('#hint').textContent=['左侧为参考图，右侧为原型。拖动分界线查看细节。','拖动滑块，检查重影与偏移。','红色标出超过色差阈值的像素。','参考图','原型按参考图等比对齐。'][mode];
+  $('#size').textContent=row.regions[region].name+' · '+w+' × '+h+' px';
+}
+function controls(){
+  const row=data.states[state];
+  options('#modes',['滑动对比','叠加','差异图','参考图','原型'],mode,i=>{mode=i;controls()});
+  options('#regions',row.regions.map(r=>r.name),region,i=>{region=i;controls()});
+  document.querySelectorAll('#regions button').forEach((b,i)=>{
+    const r=row.regions[i];
+    node('b',(r.ratio*100).toFixed(2)+'%',b);
+    b.title='差异像素 '+r.changed+' · '+(r.limit===null?'未设上限':'上限 '+r.limit*100+'%');
+  });
+  draw();
+}
+async function load(i) {
+  const token=++generation;
+  state=i;region=0;images=[];
+  const row=data.states[i], files=data.images[i];
+  options('#states',data.states.map(r=>r.name),state,load);
+  $('#meta').textContent='参考图 '+row.reference.join(' × ')+'  /  原型 '+row.render.join(' × ')+'  /  对齐后 '+row.aligned.join(' × ');
+  $('#method').textContent='任一 RGB 通道相差超过 '+row.pixel_delta+' 即计入。选择区域可放大查看。占比包含内容差异，仅用于定位。';
+  $('#status').textContent=row.issues.length?'需检查 '+row.issues.length+' 项':'未触发已配置的警告';
+  $('#issues').replaceChildren(); $('#checks').replaceChildren();
+  row.issues.forEach(s=>node('div',s,$('#issues')).className='issue');
+  row.checks.forEach(c=>{
+    if (!c.actual) return;
+    const d=node('details','',$('#checks'));
+    node('summary',c.selector,d);
+    node('pre',JSON.stringify(c.actual,null,2),d);
+  });
+  const decoded=await Promise.all([files.ref,files.out,files.heat].map(async src=>{
+    const img=new Image();img.src=src;await img.decode();return img;
+  }));
+  if (token!==generation) return;
+  images=decoded;controls();
+}
+$('#caption').textContent=env.viewport?'Chromium '+env.chromium+'  /  视口 '+env.viewport.width+' × '+env.viewport.height+'  /  '+env.scale+'× 截图':'';
+slider.oninput=draw;
+function move(e){
+  if(mode!==0)return;
+  const r=canvas.getBoundingClientRect();
+  slider.value=(e.clientX-r.left)*100/r.width; draw();
+}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);move(e)};
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))move(e)};
+load(0);
+</script>
+</html>

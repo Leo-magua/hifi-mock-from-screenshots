@@ -4,7 +4,8 @@ optional 2x PNG export per state (Playwright) and reference-vs-render diff image
 
     python3 build_mock.py PROJECT_DIR            # HTML only
     python3 build_mock.py PROJECT_DIR --png      # + PNG per state
-    python3 build_mock.py PROJECT_DIR --diff     # + _diff/<state>_side_by_side.png / _blend.png
+    python3 build_mock.py PROJECT_DIR --diff     # + _diff/index.html, report.json and comparison PNGs
+    python3 build_mock.py PROJECT_DIR --strict   # as --diff, exit 1 on review warnings
 
 PROJECT_DIR must contain:
   template.html   with the literal placeholder __ASSETS_JSON__ (a JS object {assetName: dataURI})
@@ -21,6 +22,9 @@ import mimetypes
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlencode
+
+from design_resources import KIT, selected_assets
 
 
 def data_uri(path: Path) -> str:
@@ -51,13 +55,25 @@ def render_reply(markdown: str) -> str:
     return "".join(fragments)
 
 
+def protect_references(root: Path, cfg: dict):
+    states = cfg.get("states", {}).values()
+    references = {(root / s["reference"]).resolve() for s in states if s.get("reference")}
+    outputs = [cfg["html_out"]] + [s["png"] for s in states if s.get("png")]
+    for dest in outputs:
+        if (root / dest).resolve() in references:
+            raise ValueError(f"Output would overwrite a reference image: {dest}")
+
+
 def build_html(root: Path, cfg: dict) -> Path:
-    assets = {p.stem: data_uri(p) for p in sorted((root / "assets").glob("*"))
-              if p.is_file() and not p.name.startswith(".")}
+    protect_references(root, cfg)
+    assets = {key: data_uri(path) for key, path in selected_assets(root, cfg).items()}
     html = (root / "template.html").read_text(encoding="utf-8")
     if "__ASSETS_JSON__" not in html:
         sys.exit("template.html has no __ASSETS_JSON__ placeholder")
-    html = html.replace("__ASSETS_JSON__", json.dumps(assets, ensure_ascii=False, separators=(",", ":")))
+    if "__TOKENS_JSON__" in html:
+        tokens = json.loads((root / KIT / "tokens.json").read_text(encoding="utf-8"))
+        html = html.replace("__TOKENS_JSON__", json.dumps(tokens, ensure_ascii=False).replace("<", r"\u003c"))
+    html = html.replace("__ASSETS_JSON__", json.dumps(assets, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c"))
     if "__REPLIES_JSON__" in html or "replies" in cfg:
         if "__REPLIES_JSON__" not in html or not cfg.get("replies"):
             raise ValueError("Configure project.json replies and template __REPLIES_JSON__ together")
@@ -77,38 +93,35 @@ def build_html(root: Path, cfg: dict) -> Path:
     return out
 
 
-def export_png(root: Path, cfg: dict, html: Path) -> None:
+def export_png(root: Path, cfg: dict, html: Path) -> dict:
     from playwright.sync_api import sync_playwright
 
+    viewport = cfg.get("viewport", {"width": 1100, "height": 800})
+    results = {}
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        page = browser.new_page(viewport=cfg.get("viewport", {"width": 1100, "height": 800}),
-                                device_scale_factor=2, offline=True)
+        page = browser.new_page(viewport=viewport, device_scale_factor=2, offline=True)
         for state, st in cfg["states"].items():
-            page.goto(f"{html.as_uri()}?capture={state}")
+            page.goto(html.as_uri() + "?" + urlencode({"capture": state}))
             page.wait_for_selector(cfg["ready_selector"])
             page.wait_for_timeout(300)
+            page.evaluate("async () => { await document.fonts.ready; }")
+            shell = page.locator(cfg["shell_selector"])
+            if st.get("checks"):
+                from visual_review import check_elements
+                results[state] = check_elements(shell, st["checks"])
             out = root / st["png"]
             out.parent.mkdir(parents=True, exist_ok=True)
-            page.locator(cfg["shell_selector"]).screenshot(path=str(out), omit_background=True)
+            shell.screenshot(path=str(out), omit_background=True)
             print(f"PNG   {out.relative_to(root)}")
+        version = browser.version
         browser.close()
+    return {"chromium": version, "viewport": viewport, "scale": 2, "checks": results}
 
 
-def make_diffs(root: Path, cfg: dict) -> None:
-    from PIL import Image
-
-    d = root / "_diff"
-    d.mkdir(exist_ok=True)
-    for state, st in cfg["states"].items():
-        ref = Image.open(root / st["reference"]).convert("RGB")
-        out = Image.open(root / st["png"]).convert("RGB").resize(ref.size, Image.LANCZOS)
-        side = Image.new("RGB", (ref.width * 2 + 12, ref.height), "white")
-        side.paste(ref, (0, 0))
-        side.paste(out, (ref.width + 12, 0))
-        side.save(d / f"{state}_side_by_side.png")
-        Image.blend(ref, out, 0.5).save(d / f"{state}_blend.png")
-        print(f"DIFF  _diff/{state}_side_by_side.png , {state}_blend.png")
+def make_diffs(root: Path, cfg: dict, capture=None):
+    from visual_review import review
+    return review(root, cfg, capture)
 
 
 if __name__ == "__main__":
@@ -116,11 +129,14 @@ if __name__ == "__main__":
     ap.add_argument("project", type=Path)
     ap.add_argument("--png", action="store_true")
     ap.add_argument("--diff", action="store_true")
+    ap.add_argument("--strict", action="store_true", help="Run --diff and exit 1 on audit failures")
     a = ap.parse_args()
     root = a.project.resolve()
     cfg = json.loads((root / "project.json").read_text(encoding="utf-8"))
     html = build_html(root, cfg)
-    if a.png or a.diff:
-        export_png(root, cfg, html)
-    if a.diff:
-        make_diffs(root, cfg)
+    if a.png or a.diff or a.strict:
+        capture = export_png(root, cfg, html)
+    if a.diff or a.strict:
+        report = make_diffs(root, cfg, capture)
+        if a.strict and any(row["issues"] for row in report["states"]):
+            sys.exit(1)
