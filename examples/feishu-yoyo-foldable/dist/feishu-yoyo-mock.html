@@ -182,7 +182,7 @@
       right: 0;
       bottom: 0;
       width: 334px;
-      padding: 38px 22px 18px 50px;
+      padding: 40px 22px 18px 50px;
       display: flex;
       flex-direction: column;
       color: #f3f4f6;
@@ -193,7 +193,7 @@
 
     .device-shell.mode-frozen .right-pane {
       width: 326px;
-      padding: 30px 22px 16px 48px;
+      padding: 36px 22px 16px 48px;
     }
 
     .yoyo-header {
@@ -406,17 +406,19 @@
       color: rgba(255, 255, 255, 0.94);
     }
 
-    /* MagicOS Luminous Glass Voice Bar ("按住说话") with bottom cyan-white specular rim streak */
+    /* MagicOS Luminous Glass Voice Bar ("按住说话") matching close-up reference */
     .yoyo-voice-capsule {
       position: relative;
       height: 56px;
       border-radius: 999px;
-      background: linear-gradient(108deg, rgba(116, 106, 166, 0.44) 0%, rgba(84, 108, 170, 0.52) 52%, rgba(74, 134, 164, 0.54) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.30);
+      background: linear-gradient(108deg, rgba(132, 124, 174, 0.24) 0%, rgba(96, 122, 176, 0.28) 52%, rgba(84, 140, 166, 0.26) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.32),
-        inset 0 -2px 8px rgba(186, 230, 253, 0.34),
-        0 6px 18px rgba(15, 23, 42, 0.20);
+        inset 1px 1px 0 rgba(255, 255, 255, 0.28),
+        inset -1px -1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -2px 8px rgba(186, 230, 253, 0.28),
+        0 6px 18px rgba(15, 23, 42, 0.16);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -436,25 +438,16 @@
       pointer-events: none;
     }
 
+    /* Left icon button is always transparent (no circular fill/border) */
     .voice-left-bare {
       width: 42px;
       height: 42px;
+      background: transparent;
+      border: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-left: 6px;
-      color: #ffffff;
-    }
-
-    .voice-left-ringed {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: rgba(216, 208, 245, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.30);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      margin-left: 8px;
       color: #ffffff;
     }
 
@@ -594,32 +587,191 @@
     .frozen-sys-btn.left { left: 10px; }
     .frozen-sys-btn.right { right: 7px; }
 
-    /* System Status Bar */
-    .pad-status-bar {
+    /* Full-Screen System Status Bar (Time at top-left, 5G + Wi-Fi + Battery at ENTIRE screen top-right) */
+    .global-status-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
       height: 28px;
       padding: 4px 22px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      z-index: 36;
+      pointer-events: none;
+    }
+
+    .device-shell.mode-frozen .global-status-bar {
+      padding: 5px 20px 0 22px;
+    }
+
+    .global-status-left {
       font-size: 11.5px;
       font-weight: 500;
-      color: #374151;
+      color: #1f2329;
+      letter-spacing: 0.01em;
+    }
+
+    .global-status-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+
+    .status-5g-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-right: -3px;
+      transform: translateY(-2px);
+    }
+
+    /* Empty top spacer inside left Feishu pane so content clears the global status bar */
+    .pad-status-spacer {
+      height: 28px;
       background: #ffffff;
       flex-shrink: 0;
       z-index: 4;
     }
 
-    .pad-status-bar.with-rail {
+    .pad-status-spacer.with-rail {
       background: linear-gradient(90deg, #f5f6f7 0px, #f5f6f7 58px, #ffffff 58px, #ffffff 100%);
     }
 
-    .status-right-cluster {
+    /* Updated paragraph highlight & top toast in Step 7 (Writeback complete) */
+    .feishu-updated-pill {
+      position: absolute;
+      bottom: 28px;
+      left: calc(50% + 29px);
+      transform: translateX(-50%);
+      z-index: 29;
+      background: rgba(31, 35, 41, 0.88);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+    }
+
+    .feishu-updated-span {
+      background: rgba(51, 112, 255, 0.10);
+      border-left: 2.5px solid #3370ff;
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      display: block;
+    }
+
+    .yoyo-idle-hint {
+      margin-top: 22px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .yoyo-status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.2px;
+      color: rgba(186, 230, 253, 0.94);
+      margin-top: 2px;
+    }
+
+    .yoyo-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #7dd3fc;
+      box-shadow: 0 0 8px rgba(125, 211, 252, 0.9);
+    }
+
+    /* Flow Storyboard Grid */
+    .flow-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(470px, 1fr));
+      gap: 18px;
+      width: 100%;
+    }
+    .flow-grid.active { display: grid; }
+    .flow-card {
+      border-radius: 14px;
+      padding: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-col);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .flow-card:hover {
+      border-color: var(--accent-col);
+    }
+    .flow-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .flow-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--fg-page);
+    }
+    .flow-card-badge {
       font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(20, 86, 240, 0.12);
+      color: var(--accent-col);
       font-weight: 600;
-      color: #374151;
+      flex-shrink: 0;
+    }
+    .flow-card-desc {
+      font-size: 12px;
+      color: var(--fg-muted);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .step-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-col);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+    .step-bar.active { display: flex; }
+    .step-chip {
+      border: 1px solid var(--border-col);
+      background: var(--bg-page);
+      color: var(--fg-muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .step-chip.active {
+      background: var(--accent-col);
+      border-color: var(--accent-col);
+      color: var(--accent-fg);
+      font-weight: 600;
     }
 
     /* Feishu Split-Screen Main Body */
@@ -1068,6 +1220,8 @@
       overflow: hidden;
     }
     body.capture-only .controls-wrap,
+    body.capture-only .step-bar,
+    body.capture-only .flow-grid,
     body.capture-only .compare-grid {
       display: none !important;
     }
@@ -1104,6 +1258,7 @@
       <div class="ctrl-group">
         <span class="ctrl-label">显示状态</span>
         <div class="seg-tabs">
+          <button id="btnFlow" type="button" class="seg-btn">全流程分镜 (7步)</button>
           <button id="btnNormal" type="button" class="seg-btn">白色正常态</button>
           <button id="btnFrozen" type="button" class="seg-btn">灰色定帧页</button>
           <button id="btnCompare" type="button" class="seg-btn">双态对比</button>
@@ -1125,9 +1280,13 @@
       </div>
     </div>
 
+    <div id="stepBar" class="step-bar"></div>
+
     <div id="singleStage" class="stage-scroll">
       <div id="mainShell" class="device-shell mode-normal"></div>
     </div>
+
+    <div id="flowStage" class="flow-grid"></div>
 
     <div id="compareStage" class="compare-grid">
       <div class="compare-card">
@@ -1167,10 +1326,23 @@
       sysMoreV: `<svg width="20" height="20" viewBox="0 0 24 24" fill="#111827"><circle cx="12" cy="6" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="12" cy="18" r="1.75"/></svg>`,
       aiSparkleDual: `<svg width="15" height="15" viewBox="0 0 20 20" fill="#111827"><path d="M9.2 2.2l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8 1.8-5.2z"/><path d="M16.2 1.8l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7.7-1.9z"/></svg>`,
       tocGray: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2b2f36" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="margin-left:12px;"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><circle cx="8" cy="9.5" r="1" fill="#2b2f36" stroke="none"/><line x1="11" y1="9.5" x2="16.5" y2="9.5"/><circle cx="8" cy="14.5" r="1" fill="#2b2f36" stroke="none"/><line x1="11" y1="14.5" x2="16.5" y2="14.5"/></svg>`,
-      statusWifiBat: (pct) => `<span class="status-right-cluster">
-        <svg width="12" height="10" viewBox="0 0 16 12" fill="#374151"><path d="M8 9.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm-3.3-2a4.9 4.9 0 0 1 6.6 0l1.1-1.2a6.6 6.6 0 0 0-8.8 0l1.1 1.2zm-2.5-2.6a8.5 8.5 0 0 1 11.6 0L15 3.8a10.2 10.2 0 0 0-14 0l1.2 1.2z"/></svg>
+      statusRightGlobal: (pct) => `<span class="global-status-right">
+        <span class="status-5g-tag">5G</span>
+        <svg width="13" height="10" viewBox="0 0 16 12" fill="currentColor" aria-label="Cellular">
+          <rect x="0.5" y="8.2" width="2.5" height="3.3" rx="0.7"/>
+          <rect x="4.5" y="5.8" width="2.5" height="5.7" rx="0.7"/>
+          <rect x="8.5" y="3.2" width="2.5" height="8.3" rx="0.7"/>
+          <rect x="12.5" y="0.6" width="2.5" height="10.9" rx="0.7"/>
+        </svg>
+        <svg width="13" height="10" viewBox="0 0 16 12" fill="currentColor" aria-label="Wi-Fi">
+          <path d="M8 9.4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm-3.3-2a4.9 4.9 0 0 1 6.6 0l1.1-1.2a6.6 6.6 0 0 0-8.8 0l1.1 1.2zm-2.5-2.6a8.5 8.5 0 0 1 11.6 0L15 3.6a10.2 10.2 0 0 0-14 0l1.2 1.2z"/>
+        </svg>
         <span>${pct}</span>
-        <svg width="19" height="10" viewBox="0 0 22 11" fill="none"><rect x="0.8" y="1.2" width="18" height="8.6" rx="2.4" stroke="#374151" stroke-width="1.2"/><rect x="2.3" y="2.7" width="12.5" height="5.6" rx="1.2" fill="#374151"/><path d="M20.2 3.8v3.4" stroke="#374151" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <svg width="20" height="10.5" viewBox="0 0 23 11.5" fill="none" aria-label="Battery">
+          <rect x="0.8" y="1.2" width="18.6" height="9" rx="2.5" stroke="currentColor" stroke-width="1.25"/>
+          <rect x="2.4" y="2.8" width="13.2" height="5.8" rx="1.2" fill="currentColor"/>
+          <path d="M21 3.8v3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
       </span>`,
     };
 
@@ -1291,10 +1463,61 @@
 
     const RAIL_KEYS = ["msg", "cal", "docs", "base", "vc", "contacts", "minutes", "work"];
 
-    function renderDeviceInnerHTML(mode, sceneKey, showRail, showOutline, editable) {
+    const FLOW_STEPS = [
+      {
+        id: "step1", num: "环节 1", badge: "白色正常态",
+        title: "伴随态初始待命",
+        desc: "飞书文档正常浏览，右侧 YOYO 伴随栏待命；状态栏 5G / Wi-Fi / 电量位于整屏右上角，输入框左侧按钮透明。",
+        shellMode: "normal",
+      },
+      {
+        id: "step2", num: "环节 2", badge: "白色正常态",
+        title: "伴随态直接提问 · 改写对比",
+        desc: "用户直接发出「扩展第一段」，YOYO 输出扩写前/后对比，右下为停止生成钮，左侧文档保持浏览态。",
+        shellMode: "normal",
+      },
+      {
+        id: "step3", num: "环节 3", badge: "灰色定帧页",
+        title: "进入定帧问屏（未选字）",
+        desc: "左侧文档冻结并覆盖灰膜 + 电光蓝外框与悬浮 < / ⋮；右侧切为「AI 伴随中」，底部左钮保持透明。",
+        shellMode: "frozen",
+      },
+      {
+        id: "step4", num: "环节 4", badge: "灰色定帧页",
+        title: "定帧划词选区 · 浮出工具条",
+        desc: "选中第一段形成白色挖洞选区 + 蓝色光标条与上下水滴把手，下方浮出「AI解读 复制 全选 翻译 分享 搜索」。",
+        shellMode: "frozen",
+      },
+      {
+        id: "step5", num: "环节 5", badge: "灰色定帧页",
+        title: "引用选文并发送指令（生成中）",
+        desc: "右侧生成浅灰毛玻璃引用卡 + 「扩写详细计划」气泡，YOYO 开始流式生成，右下切为停止圆钮。",
+        shellMode: "frozen",
+      },
+      {
+        id: "step6", num: "环节 6", badge: "灰色定帧页",
+        title: "AI 完成扩写 · 请求二次确认",
+        desc: "右侧输出完整详细计划 + 写入确认追问 + 反馈按钮；左侧仍保留定帧选区（写入前）。",
+        shellMode: "frozen",
+      },
+      {
+        id: "step7", num: "环节 7", badge: "白色正常态",
+        title: "确认写入 · 退出定帧并更新文档",
+        desc: "用户确认后退出灰膜定帧，左侧飞书文档第一段替换为扩写结果并提示「页面内容已更新」，右侧保留确认回执。",
+        shellMode: "normal",
+      },
+    ];
+
+    function renderDeviceInnerHTML(modeOrStep, sceneKey, showRail, showOutline, editable) {
       const s = SCENES[sceneKey];
       const ed = editable ? 'contenteditable="true" spellcheck="false"' : '';
-      const isFrozen = mode === "frozen";
+      const stepId = modeOrStep === "normal" ? "step2" : modeOrStep === "frozen" ? "step6" : modeOrStep;
+      const stepMeta = FLOW_STEPS.find(x => x.id === stepId) || FLOW_STEPS[1];
+      const isFrozen = stepMeta.shellMode === "frozen";
+      const isEn = sceneKey === "aurora_en";
+
+      const showSelection = stepId === "step4" || stepId === "step5" || stepId === "step6";
+      const isUpdatedDoc = stepId === "step7";
 
       const railItemsHTML = RAIL_KEYS.map((rk, idx) => `
         <div class="rail-item ${rk === "docs" ? "active" : ""}">
@@ -1315,8 +1538,102 @@
         ? `<table class="feishu-table"><thead><tr>${s.table[0].map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${s.table.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`
         : "";
 
-      const rightContentHTML = isFrozen
-        ? `
+      const voiceCapsule = (label, generating) => `
+        <div class="yoyo-voice-capsule">
+          <span class="voice-left-bare">${SVG.honorTouchSparkle}</span>
+          <span class="voice-center-label">${label}</span>
+          ${generating
+            ? `<span class="voice-stop-circle">${SVG.stopSquare}</span>`
+            : `<span class="voice-kbd-bare">${SVG.keyboard}</span>`}
+        </div>
+      `;
+
+      let rightContentHTML = "";
+      if (stepId === "step1") {
+        rightContentHTML = `
+          <div class="yoyo-header">
+            <div class="yoyo-brand">
+              <img class="yoyo-orb-img" src="${ASSETS.yoyo_orb}" alt="YOYO" />
+              <span>YOYO</span>
+            </div>
+            <span class="glass-circle-close">${SVG.closeX}</span>
+          </div>
+          <div class="yoyo-body">
+            <div class="yoyo-idle-hint">${isEn
+              ? "Ready to assist with your current Lark Doc. Hold to speak, or tap the bottom-left Ask-Screen icon to freeze and select text."
+              : "已识别当前飞书文档《" + s.title + "》。可直接按住说话提出修改意见，或点击左下角透明按钮进入定帧问屏选字。"}</div>
+          </div>
+          <div class="yoyo-footer">
+            <div class="yoyo-service-row">
+              <span class="glass-service-pill">${SVG.grid4}<span>${s.normal.serviceLabel}</span></span>
+              <span class="glass-chevron-circle">${SVG.chevDown}</span>
+            </div>
+            ${voiceCapsule(s.normal.holdSpeak, false)}
+          </div>
+        `;
+      } else if (stepId === "step2") {
+        rightContentHTML = `
+          <div class="yoyo-header">
+            <div class="yoyo-brand">
+              <img class="yoyo-orb-img" src="${ASSETS.yoyo_orb}" alt="YOYO" />
+              <span>YOYO</span>
+            </div>
+            <span class="glass-circle-close">${SVG.closeX}</span>
+          </div>
+          <div class="yoyo-body">
+            <div class="yoyo-user-bubble" ${ed}>${s.normal.userBubble}</div>
+            <div class="yoyo-sec-title">${s.normal.beforeLabel}</div>
+            <div class="yoyo-diff-block" ${ed}>${s.normal.beforeText}</div>
+            <div class="yoyo-sec-title">${s.normal.afterLabel}</div>
+            <div class="yoyo-diff-block" ${ed}>${s.normal.afterText}</div>
+            <div class="yoyo-fade-heading">${s.normal.tailHint}</div>
+          </div>
+          <div class="yoyo-footer">
+            <div class="yoyo-service-row">
+              <span class="glass-service-pill">${SVG.grid4}<span>${s.normal.serviceLabel}</span></span>
+              <span class="glass-chevron-circle">${SVG.chevDown}</span>
+            </div>
+            ${voiceCapsule(s.normal.holdSpeak, true)}
+          </div>
+        `;
+      } else if (stepId === "step3" || stepId === "step4") {
+        rightContentHTML = `
+          <div class="yoyo-header">
+            <div class="yoyo-brand" style="font-size:18px;font-weight:700;">${s.frozen.headerTitle}</div>
+            <span class="glass-circle-close">${SVG.closeX}</span>
+          </div>
+          <div class="yoyo-body">
+            <div class="yoyo-idle-hint">${stepId === "step3"
+              ? (isEn ? "Screen frozen. Drag to select text on the left, or hold to speak directly." : "已定帧当前页面。请在左侧划选目标段落，或直接按住说话提问。")
+              : (isEn ? "Text selected. Tap Ask AI or hold to speak to send the quoted selection." : "已选中第一段原文。点击「AI解读」或直接按住说话，将引用选文发起编辑。")}</div>
+          </div>
+          <div class="yoyo-footer">
+            ${voiceCapsule(s.frozen.holdSpeak, false)}
+          </div>
+        `;
+      } else if (stepId === "step5") {
+        const partialLen = Math.round(s.frozen.aiBody.length * 0.42);
+        rightContentHTML = `
+          <div class="yoyo-header">
+            <div class="yoyo-brand" style="font-size:18px;font-weight:700;">${s.frozen.headerTitle}</div>
+            <span class="glass-circle-close">${SVG.closeX}</span>
+          </div>
+          <div class="yoyo-body">
+            <div class="yoyo-quote-card">
+              ${SVG.quoteForward}
+              <div ${ed}>${s.frozen.quoteText}</div>
+            </div>
+            <div class="yoyo-user-bubble" ${ed}>${s.frozen.userBubble}</div>
+            <div class="yoyo-prose" ${ed}>${s.frozen.aiLead}</div>
+            <div class="yoyo-prose" ${ed}>${s.frozen.aiBody.slice(0, partialLen)}…</div>
+            <div class="yoyo-status-chip"><span class="yoyo-pulse-dot"></span><span>${isEn ? "Generating expanded plan…" : "正在生成扩写内容…"}</span></div>
+          </div>
+          <div class="yoyo-footer">
+            ${voiceCapsule(s.frozen.holdSpeak, true)}
+          </div>
+        `;
+      } else if (stepId === "step6") {
+        rightContentHTML = `
           <div class="yoyo-header">
             <div class="yoyo-brand" style="font-size:18px;font-weight:700;">${s.frozen.headerTitle}</div>
             <span class="glass-circle-close">${SVG.closeX}</span>
@@ -1339,14 +1656,11 @@
             </div>
           </div>
           <div class="yoyo-footer">
-            <div class="yoyo-voice-capsule">
-              <span class="voice-left-ringed">${SVG.honorTouchSparkle}</span>
-              <span class="voice-center-label">${s.frozen.holdSpeak}</span>
-              <span class="voice-kbd-bare">${SVG.keyboard}</span>
-            </div>
+            ${voiceCapsule(s.frozen.holdSpeak, false)}
           </div>
-        `
-        : `
+        `;
+      } else if (stepId === "step7") {
+        rightContentHTML = `
           <div class="yoyo-header">
             <div class="yoyo-brand">
               <img class="yoyo-orb-img" src="${ASSETS.yoyo_orb}" alt="YOYO" />
@@ -1355,40 +1669,65 @@
             <span class="glass-circle-close">${SVG.closeX}</span>
           </div>
           <div class="yoyo-body">
-            <div class="yoyo-user-bubble" ${ed}>${s.normal.userBubble}</div>
-            <div class="yoyo-sec-title">${s.normal.beforeLabel}</div>
-            <div class="yoyo-diff-block" ${ed}>${s.normal.beforeText}</div>
-            <div class="yoyo-sec-title">${s.normal.afterLabel}</div>
-            <div class="yoyo-diff-block" ${ed}>${s.normal.afterText}</div>
-            <div class="yoyo-fade-heading">${s.normal.tailHint}</div>
+            <div class="yoyo-quote-card">
+              ${SVG.quoteForward}
+              <div ${ed}>${s.frozen.quoteText}</div>
+            </div>
+            <div class="yoyo-user-bubble" ${ed}>${isEn ? "Yes, write it into the doc" : "好的，按这版写入文档"}</div>
+            <div class="yoyo-confirm-line" ${ed}>${isEn
+              ? "Updated paragraph 1 and synced to Lark Docs."
+              : "已将扩写后的详细计划替换到原文档第一段，并自动保存。"}</div>
+            <div class="yoyo-diff-block" ${ed}>${isEn
+              ? "Replaced original budget line with full R&D, Ops, Reserve, and monthly review plan. Say \"Undo\" anytime to revert."
+              : "变更位置：预算与资源 · 第一段。已保留文档历史版本，如需恢复可随时说「撤销刚才的修改」。"}</div>
+            <div class="yoyo-disclaimer">${s.frozen.disclaimer}</div>
+            <div class="yoyo-feedback-row">
+              <span class="yoyo-sq-btn">${SVG.copyRects}</span>
+              <span class="yoyo-sq-btn">${SVG.speakerMute}</span>
+              <span class="yoyo-sq-btn">${SVG.thumbUp}</span>
+              <span class="yoyo-sq-btn">${SVG.thumbDown}</span>
+            </div>
           </div>
           <div class="yoyo-footer">
             <div class="yoyo-service-row">
               <span class="glass-service-pill">${SVG.grid4}<span>${s.normal.serviceLabel}</span></span>
               <span class="glass-chevron-circle">${SVG.chevDown}</span>
             </div>
-            <div class="yoyo-voice-capsule">
-              <span class="voice-left-bare">${SVG.honorTouchSparkle}</span>
-              <span class="voice-center-label">${s.normal.holdSpeak}</span>
-              <span class="voice-stop-circle">${SVG.stopSquare}</span>
-            </div>
+            ${voiceCapsule(s.normal.holdSpeak, false)}
           </div>
         `;
+      }
+
+      const targetParaHTML = isUpdatedDoc
+        ? `<span class="feishu-updated-span" ${ed}>${s.frozen.aiBody}</span>`
+        : `<span class="sel-cutout-box">
+             <span class="cursor-bar start"></span>
+             <span class="sel-highlight-span" ${ed}>${s.targetParagraph}</span>
+             <span class="cursor-bar end"></span>
+           </span>`;
+
+      const updatedToastHTML = isUpdatedDoc
+        ? `<div class="feishu-updated-pill"><span style="color:#4ade80;">✓</span><span>${isEn ? "Document updated" : "页面内容已更新"}</span></div>`
+        : "";
 
       return `
         <div class="device-inner">
+          <!-- Full-Screen System Status Bar: Time top-left, 5G + Wi-Fi + Battery top-right of ENTIRE screen -->
+          <div class="global-status-bar">
+            <span class="global-status-left">${s.statusTime}</span>
+            ${SVG.statusRightGlobal(s.battery)}
+          </div>
+
           <section class="left-pane">
             <div class="normal-aura"></div>
             <div class="frozen-veil"></div>
+            ${updatedToastHTML}
 
             <!-- Floating MagicOS Ask-Screen System Buttons (only visible in Frozen Mode) -->
             <span class="frozen-sys-btn left">${SVG.sysBack}</span>
             <span class="frozen-sys-btn right">${SVG.sysMoreV}</span>
 
-            <div class="pad-status-bar ${showRail ? "with-rail" : ""}">
-              <span>${s.statusTime}</span>
-              ${SVG.statusWifiBat(s.battery)}
-            </div>
+            <div class="pad-status-spacer ${showRail ? "with-rail" : ""}"></div>
 
             <div class="feishu-app-row">
               <aside class="feishu-rail ${showRail ? "" : "hidden"}">
@@ -1417,25 +1756,19 @@
                     <div class="feishu-author-line">
                       <img src="${ASSETS.author_avatar}" alt="" />
                       <span class="feishu-author-name" ${ed}>${s.authorName}</span>
-                      <span ${ed}>${s.authorTime}</span>
+                      <span ${ed}>${isUpdatedDoc ? (isEn ? "Updated just now" : "刚刚更新") : s.authorTime}</span>
                     </div>
                     ${calloutHTML}
 
                     <h2 class="feishu-h2 first" ${ed}>${s.h1}</h2>
-                    <div class="feishu-p">
-                      <span class="sel-cutout-box">
-                        <span class="cursor-bar start"></span>
-                        <span class="sel-highlight-span" ${ed}>${s.targetParagraph}</span>
-                        <span class="cursor-bar end"></span>
-                      </span>
-                    </div>
-                    <div class="sel-mini-dash"></div>
+                    <div class="feishu-p">${targetParaHTML}</div>
+                    ${showSelection ? `<div class="sel-mini-dash"></div>
                     <div class="magicos-sel-pill">
                       <span class="ai-read-item">${SVG.aiSparkleDual}<span>${s.toolbarItems[0]}</span></span>
                       ${s.toolbarItems.slice(1).map(t => `<span>${t}</span>`).join("")}
-                    </div>
+                    </div>` : ""}
 
-                    <h2 class="feishu-h2" style="margin-top:${isFrozen ? "28px" : "56px"};" ${ed}>${s.h2}</h2>
+                    <h2 class="feishu-h2" style="margin-top:${showSelection ? "28px" : isUpdatedDoc ? "22px" : "56px"};" ${ed}>${s.h2}</h2>
                     <p class="feishu-p" ${ed}>${s.secondParagraph}</p>
                     ${tableHTML}
                   </article>
@@ -1456,30 +1789,43 @@
       `;
     }
 
-    let currentView = "normal";
+    let currentView = "flow"; // "flow" | "normal" | "frozen" | "compare" | "step1".."step7"
     let currentScene = "budget";
     let showRail = true;
     let showOutline = true;
 
+    const btnFlow = document.getElementById("btnFlow");
     const btnNormal = document.getElementById("btnNormal");
     const btnFrozen = document.getElementById("btnFrozen");
     const btnCompare = document.getElementById("btnCompare");
     const sceneSelect = document.getElementById("sceneSelect");
     const toggleRail = document.getElementById("toggleRail");
     const toggleOutline = document.getElementById("toggleOutline");
+    const stepBar = document.getElementById("stepBar");
     const singleStage = document.getElementById("singleStage");
     const mainShell = document.getElementById("mainShell");
+    const flowStage = document.getElementById("flowStage");
     const compareStage = document.getElementById("compareStage");
     const cmpNormalWrap = document.getElementById("cmpNormalWrap");
     const cmpFrozenWrap = document.getElementById("cmpFrozenWrap");
 
     function updateButtons() {
-      const map = { normal: btnNormal, frozen: btnFrozen, compare: btnCompare };
-      Object.entries(map).forEach(([k, btn]) => btn.classList.toggle("active", k === currentView));
+      const isStep = currentView.startsWith("step");
+      btnFlow.classList.toggle("active", currentView === "flow" || isStep);
+      btnNormal.classList.toggle("active", currentView === "normal");
+      btnFrozen.classList.toggle("active", currentView === "frozen");
+      btnCompare.classList.toggle("active", currentView === "compare");
+
+      stepBar.classList.toggle("active", currentView === "flow" || isStep);
+      stepBar.innerHTML = `<button type="button" class="step-chip ${currentView === "flow" ? "active" : ""}" data-step="flow">全部 7 步总览</button>` +
+        FLOW_STEPS.map(st => `<button type="button" class="step-chip ${currentView === st.id ? "active" : ""}" data-step="${st.id}">${st.num} · ${st.title}</button>`).join("");
+      stepBar.querySelectorAll(".step-chip").forEach(b => {
+        b.addEventListener("click", () => { stopDemo(); currentView = b.dataset.step; render(); });
+      });
     }
 
-    function scaleCompareCards() {
-      [cmpNormalWrap, cmpFrozenWrap].forEach(wrap => {
+    function scaleScalers() {
+      document.querySelectorAll(".compare-scaler").forEach(wrap => {
         const shell = wrap.querySelector(".device-shell");
         if (!shell) return;
         const scale = wrap.clientWidth / 1024;
@@ -1487,34 +1833,60 @@
       });
     }
 
+    function shellClassFor(viewId) {
+      if (viewId === "normal") return "device-shell mode-normal";
+      if (viewId === "frozen") return "device-shell mode-frozen";
+      const st = FLOW_STEPS.find(x => x.id === viewId);
+      if (!st) return "device-shell mode-normal";
+      const extra = st.id === "step3" ? " tl-nosel" : "";
+      return `device-shell mode-${st.shellMode}${extra}`;
+    }
+
     function render() {
       updateButtons();
       if (currentView === "compare") {
         singleStage.style.display = "none";
+        flowStage.classList.remove("active");
         compareStage.classList.add("active");
         cmpNormalWrap.innerHTML = `<div class="device-shell mode-normal">${renderDeviceInnerHTML("normal", currentScene, showRail, showOutline, false)}</div>`;
         cmpFrozenWrap.innerHTML = `<div class="device-shell mode-frozen">${renderDeviceInnerHTML("frozen", currentScene, showRail, showOutline, false)}</div>`;
-        requestAnimationFrame(scaleCompareCards);
+        requestAnimationFrame(scaleScalers);
+      } else if (currentView === "flow") {
+        singleStage.style.display = "none";
+        compareStage.classList.remove("active");
+        flowStage.classList.add("active");
+        flowStage.innerHTML = FLOW_STEPS.map(st => `
+          <div class="flow-card" data-open="${st.id}">
+            <div class="flow-card-head">
+              <span class="flow-card-title">${st.num}：${st.title}</span>
+              <span class="flow-card-badge">${st.badge}</span>
+            </div>
+            <div class="flow-card-desc">${st.desc}</div>
+            <div class="compare-scaler">
+              <div class="${shellClassFor(st.id)}">${renderDeviceInnerHTML(st.id, currentScene, showRail, showOutline, false)}</div>
+            </div>
+          </div>
+        `).join("");
+        flowStage.querySelectorAll(".flow-card").forEach(card => {
+          card.addEventListener("click", () => { stopDemo(); currentView = card.dataset.open; render(); });
+        });
+        requestAnimationFrame(scaleScalers);
       } else {
         compareStage.classList.remove("active");
+        flowStage.classList.remove("active");
         singleStage.style.display = "flex";
-        mainShell.className = `device-shell mode-${currentView}`;
+        mainShell.className = shellClassFor(currentView);
         mainShell.innerHTML = renderDeviceInnerHTML(currentView, currentScene, showRail, showOutline, true);
         if (demoT !== null) applyDemo(demoT);
       }
     }
 
     // ================= DEMO TIMELINE =================
-    // A pure function of time: seek(t) puts the page in the exact state for second t.
-    // Browser playback and the video recorder (record_video.py) both just call seek(t),
-    // so videos are frame-exact and independent of machine speed.
-    // Step = [selector, nth, appearAt, typeUntil?]  (typeUntil => typewriter from appearAt to typeUntil)
-    // Edit this table to change what the demo shows; text itself comes from SCENES.
     const DEMO = {
       frozen: {
         duration: 12,
-        selAt: 0.8,      // text selection (white cutout + blue handles) appears
-        pillAt: 1.6,     // floating "AI解读 复制 全选 …" capsule appears
+        selAt: 0.8,
+        pillAt: 1.6,
         steps: [
           [".yoyo-quote-card", 0, 2.6],
           [".yoyo-user-bubble", 0, 3.4],
@@ -1570,7 +1942,7 @@
     let demoT = null, demoRaf = 0;
     function stopDemo() { cancelAnimationFrame(demoRaf); demoT = null; }
     function playDemo() {
-      if (currentView === "compare") currentView = "frozen";
+      if (currentView !== "normal" && currentView !== "frozen") currentView = "frozen";
       stopDemo();
       render();
       const dur = DEMO[currentView].duration, t0 = performance.now();
@@ -1583,19 +1955,19 @@
     }
     document.getElementById("btnPlay").addEventListener("click", playDemo);
 
-    // Contract used by record_video.py
     window.__demo = {
       durations: { normal: DEMO.normal.duration, frozen: DEMO.frozen.duration },
       seek(t) { demoT = t; return applyDemo(t); },
     };
 
+    btnFlow.addEventListener("click", () => { stopDemo(); currentView = "flow"; render(); });
     btnNormal.addEventListener("click", () => { stopDemo(); currentView = "normal"; render(); });
     btnFrozen.addEventListener("click", () => { stopDemo(); currentView = "frozen"; render(); });
     btnCompare.addEventListener("click", () => { stopDemo(); currentView = "compare"; render(); });
     sceneSelect.addEventListener("change", (e) => { stopDemo(); currentScene = e.target.value; render(); });
     toggleRail.addEventListener("change", (e) => { stopDemo(); showRail = e.target.checked; render(); });
     toggleOutline.addEventListener("change", (e) => { stopDemo(); showOutline = e.target.checked; render(); });
-    window.addEventListener("resize", scaleCompareCards);
+    window.addEventListener("resize", scaleScalers);
 
     const params = new URLSearchParams(location.search);
     if (params.get("scene") && SCENES[params.get("scene")]) {
@@ -1611,7 +1983,8 @@
       toggleOutline.checked = false;
     }
     const captureMode = params.get("capture");
-    if (captureMode === "normal" || captureMode === "frozen") {
+    const validCapture = ["normal", "frozen", ...FLOW_STEPS.map(x => x.id)];
+    if (captureMode && validCapture.includes(captureMode)) {
       document.body.classList.add("capture-only");
       currentView = captureMode;
       if (params.get("demo") === "1") demoT = 0;
