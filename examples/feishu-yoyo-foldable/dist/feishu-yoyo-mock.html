@@ -671,6 +671,65 @@
       display: block;
     }
 
+
+    /* Continuous chat thread scrolling (keeps previous turns visible at top with soft fade) */
+    .yoyo-body.scrolled {
+      justify-content: flex-end;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.72) 12%, #000 22%, #000 100%);
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.72) 12%, #000 22%, #000 100%);
+    }
+
+    .yoyo-body.scrolled > * {
+      flex-shrink: 0;
+    }
+
+    .yoyo-turn-sep {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      margin: 2px 0;
+      flex-shrink: 0;
+    }
+
+    /* Pending selection quote preview bar above the voice capsule in Step 4 */
+    .yoyo-draft-quote {
+      background: rgba(226, 232, 240, 0.84);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: #27272a;
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 500;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .yoyo-draft-quote-text {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .yoyo-draft-quote-x {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.10);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #3f3f46;
+      font-size: 11px;
+    }
+
     .yoyo-idle-hint {
       margin-top: 22px;
       padding: 13px 14px;
@@ -1466,44 +1525,44 @@
     const FLOW_STEPS = [
       {
         id: "step1", num: "环节 1", badge: "白色正常态",
-        title: "伴随态初始待命",
-        desc: "飞书文档正常浏览，右侧 YOYO 伴随栏待命；状态栏 5G / Wi-Fi / 电量位于整屏右上角，输入框左侧按钮透明。",
+        title: "伴随态开启 · 初始待命",
+        desc: "左侧飞书云文档正常浏览，右侧 YOYO 伴随栏初始待命；整屏状态栏 5G / Wi-Fi / 电量位于屏幕右上角，输入框左钮透明。",
         shellMode: "normal",
       },
       {
-        id: "step2", num: "环节 2", badge: "白色正常态",
-        title: "伴随态直接提问 · 改写对比",
-        desc: "用户直接发出「扩展第一段」，YOYO 输出扩写前/后对比，右下为停止生成钮，左侧文档保持浏览态。",
+        id: "step2", num: "环节 2", badge: "白色正常态 · 第 1 轮",
+        title: "直接提问「扩展第一段」· 生成改写对比",
+        desc: "第 1 轮对话：用户发出「扩展第一段」，YOYO 输出扩写前/后对比，右下为停止生成钮，左侧文档保持浏览态。",
         shellMode: "normal",
       },
       {
-        id: "step3", num: "环节 3", badge: "灰色定帧页",
-        title: "进入定帧问屏（未选字）",
-        desc: "左侧文档冻结并覆盖灰膜 + 电光蓝外框与悬浮 < / ⋮；右侧切为「AI 伴随中」，底部左钮保持透明。",
+        id: "step3", num: "环节 3", badge: "灰色定帧页 · 承接第 1 轮",
+        title: "进入定帧问屏（保留第 1 轮对话上下文）",
+        desc: "点击左下透明按钮进入定帧问屏，左侧蒙灰膜 + 蓝框；右侧切为「AI 伴随中」并完整保留第 1 轮上下文。",
         shellMode: "frozen",
       },
       {
-        id: "step4", num: "环节 4", badge: "灰色定帧页",
-        title: "定帧划词选区 · 浮出工具条",
-        desc: "选中第一段形成白色挖洞选区 + 蓝色光标条与上下水滴把手，下方浮出「AI解读 复制 全选 翻译 分享 搜索」。",
+        id: "step4", num: "环节 4", badge: "灰色定帧页 · 承接第 1 轮",
+        title: "定帧划选第一段 · 输入框上方预览引用",
+        desc: "左侧划选第一段并浮出工具条；右侧继续保留第 1 轮上下文，输入框上方出现待发送选文引用条。",
         shellMode: "frozen",
       },
       {
-        id: "step5", num: "环节 5", badge: "灰色定帧页",
-        title: "引用选文并发送指令（生成中）",
-        desc: "右侧生成浅灰毛玻璃引用卡 + 「扩写详细计划」气泡，YOYO 开始流式生成，右下切为停止圆钮。",
+        id: "step5", num: "环节 5", badge: "灰色定帧页 · 第 2 轮生成中",
+        title: "引用选文追问「扩写详细计划」（上文上滚）",
+        desc: "第 2 轮紧接上文：顶部仍可见第 1 轮尾部，下方发出选文引用卡 + 「扩写详细计划」，YOYO 流式生成中。",
         shellMode: "frozen",
       },
       {
-        id: "step6", num: "环节 6", badge: "灰色定帧页",
-        title: "AI 完成扩写 · 请求二次确认",
-        desc: "右侧输出完整详细计划 + 写入确认追问 + 反馈按钮；左侧仍保留定帧选区（写入前）。",
+        id: "step6", num: "环节 6", badge: "灰色定帧页 · 第 2 轮待确认",
+        title: "输出详细计划 · 请求二次确认",
+        desc: "第 2 轮生成完毕，YOYO 输出完整详细计划并追问「要按这版写入文档吗？」，左侧仍保持定帧选区（写入前）。",
         shellMode: "frozen",
       },
       {
-        id: "step7", num: "环节 7", badge: "白色正常态",
-        title: "确认写入 · 退出定帧并更新文档",
-        desc: "用户确认后退出灰膜定帧，左侧飞书文档第一段替换为扩写结果并提示「页面内容已更新」，右侧保留确认回执。",
+        id: "step7", num: "环节 7", badge: "白色正常态 · 第 3 轮写入完成",
+        title: "确认写入并退出定帧 · 保留上文并刷新文档",
+        desc: "第 3 轮紧承第 2 轮确认追问：用户确认「好的，按这版写入文档」，左侧退出定帧并更新第一段，右侧保留完整上下文与回执。",
         shellMode: "normal",
       },
     ];
@@ -1548,151 +1607,179 @@
         </div>
       `;
 
+      const feedbackRow = `
+        <div class="yoyo-feedback-row">
+          <span class="yoyo-sq-btn">${SVG.copyRects}</span>
+          <span class="yoyo-sq-btn">${SVG.speakerMute}</span>
+          <span class="yoyo-sq-btn">${SVG.thumbUp}</span>
+          <span class="yoyo-sq-btn">${SVG.thumbDown}</span>
+        </div>
+      `;
+
+      // Reusable turn blocks from the SAME continuous conversation
+      const turn1HTML = (streaming) => `
+        <div class="yoyo-user-bubble" ${ed}>${s.normal.userBubble}</div>
+        <div class="yoyo-sec-title">${s.normal.beforeLabel}</div>
+        <div class="yoyo-diff-block" ${ed}>${s.normal.beforeText}</div>
+        <div class="yoyo-sec-title">${s.normal.afterLabel}</div>
+        <div class="yoyo-diff-block" ${ed}>${s.normal.afterText}</div>
+        ${streaming
+          ? `<div class="yoyo-fade-heading">${s.normal.tailHint}</div>`
+          : `<div class="yoyo-disclaimer">${s.frozen.disclaimer}</div>${feedbackRow}`}
+      `;
+
+      const turn2PartialHTML = () => {
+        const partialLen = Math.round(s.frozen.aiBody.length * 0.42);
+        return `
+          <div class="yoyo-turn-sep"></div>
+          <div class="yoyo-quote-card">
+            ${SVG.quoteForward}
+            <div ${ed}>${s.frozen.quoteText}</div>
+          </div>
+          <div class="yoyo-user-bubble" ${ed}>${s.frozen.userBubble}</div>
+          <div class="yoyo-prose" ${ed}>${s.frozen.aiLead}</div>
+          <div class="yoyo-prose" ${ed}>${s.frozen.aiBody.slice(0, partialLen)}…</div>
+          <div class="yoyo-status-chip"><span class="yoyo-pulse-dot"></span><span>${isEn ? "Generating expanded plan…" : "正在生成扩写内容…"}</span></div>
+        `;
+      };
+
+      const turn2CompleteHTML = `
+        <div class="yoyo-turn-sep"></div>
+        <div class="yoyo-quote-card">
+          ${SVG.quoteForward}
+          <div ${ed}>${s.frozen.quoteText}</div>
+        </div>
+        <div class="yoyo-user-bubble" ${ed}>${s.frozen.userBubble}</div>
+        <div class="yoyo-prose" ${ed}>${s.frozen.aiLead}</div>
+        <div class="yoyo-prose" ${ed}>${s.frozen.aiBody}</div>
+        <div class="yoyo-confirm-line" ${ed}>${s.frozen.aiConfirm}</div>
+        <div class="yoyo-disclaimer">${s.frozen.disclaimer}</div>
+        ${feedbackRow}
+      `;
+
+      const turn3ConfirmHTML = `
+        <div class="yoyo-turn-sep"></div>
+        <div class="yoyo-user-bubble" ${ed}>${isEn ? "Yes, write it into the doc" : "好的，按这版写入文档"}</div>
+        <div class="yoyo-confirm-line" ${ed}>${isEn
+          ? "Updated paragraph 1 and synced to Lark Docs."
+          : "已将这版详细计划替换到原文档第一段，并自动保存。"}</div>
+        <div class="yoyo-diff-block" ${ed}>${isEn
+          ? "Location: Paragraph 1 · History preserved. Say \"Undo\" anytime to revert."
+          : "变更位置：预算与资源 · 第一段。已保留历史版本，随时可说「撤销刚才的修改」。"}</div>
+        <div class="yoyo-disclaimer">${s.frozen.disclaimer}</div>
+        ${feedbackRow}
+      `;
+
+      const normalHeader = `
+        <div class="yoyo-header">
+          <div class="yoyo-brand">
+            <img class="yoyo-orb-img" src="${ASSETS.yoyo_orb}" alt="YOYO" />
+            <span>YOYO</span>
+          </div>
+          <span class="glass-circle-close">${SVG.closeX}</span>
+        </div>
+      `;
+
+      const frozenHeader = `
+        <div class="yoyo-header">
+          <div class="yoyo-brand" style="font-size:18px;font-weight:700;">${s.frozen.headerTitle}</div>
+          <span class="glass-circle-close">${SVG.closeX}</span>
+        </div>
+      `;
+
+      const serviceRow = `
+        <div class="yoyo-service-row">
+          <span class="glass-service-pill">${SVG.grid4}<span>${s.normal.serviceLabel}</span></span>
+          <span class="glass-chevron-circle">${SVG.chevDown}</span>
+        </div>
+      `;
+
       let rightContentHTML = "";
       if (stepId === "step1") {
         rightContentHTML = `
-          <div class="yoyo-header">
-            <div class="yoyo-brand">
-              <img class="yoyo-orb-img" src="${ASSETS.yoyo_orb}" alt="YOYO" />
-              <span>YOYO</span>
-            </div>
-            <span class="glass-circle-close">${SVG.closeX}</span>
-          </div>
+          ${normalHeader}
           <div class="yoyo-body">
             <div class="yoyo-idle-hint">${isEn
               ? "Ready to assist with your current Lark Doc. Hold to speak, or tap the bottom-left Ask-Screen icon to freeze and select text."
               : "已识别当前飞书文档《" + s.title + "》。可直接按住说话提出修改意见，或点击左下角透明按钮进入定帧问屏选字。"}</div>
           </div>
           <div class="yoyo-footer">
-            <div class="yoyo-service-row">
-              <span class="glass-service-pill">${SVG.grid4}<span>${s.normal.serviceLabel}</span></span>
-              <span class="glass-chevron-circle">${SVG.chevDown}</span>
-            </div>
+            ${serviceRow}
             ${voiceCapsule(s.normal.holdSpeak, false)}
           </div>
         `;
       } else if (stepId === "step2") {
         rightContentHTML = `
-          <div class="yoyo-header">
-            <div class="yoyo-brand">
-              <img class="yoyo-orb-img" src="${ASSETS.yoyo_orb}" alt="YOYO" />
-              <span>YOYO</span>
-            </div>
-            <span class="glass-circle-close">${SVG.closeX}</span>
-          </div>
+          ${normalHeader}
           <div class="yoyo-body">
-            <div class="yoyo-user-bubble" ${ed}>${s.normal.userBubble}</div>
-            <div class="yoyo-sec-title">${s.normal.beforeLabel}</div>
-            <div class="yoyo-diff-block" ${ed}>${s.normal.beforeText}</div>
-            <div class="yoyo-sec-title">${s.normal.afterLabel}</div>
-            <div class="yoyo-diff-block" ${ed}>${s.normal.afterText}</div>
-            <div class="yoyo-fade-heading">${s.normal.tailHint}</div>
+            ${turn1HTML(true)}
           </div>
           <div class="yoyo-footer">
-            <div class="yoyo-service-row">
-              <span class="glass-service-pill">${SVG.grid4}<span>${s.normal.serviceLabel}</span></span>
-              <span class="glass-chevron-circle">${SVG.chevDown}</span>
-            </div>
+            ${serviceRow}
             ${voiceCapsule(s.normal.holdSpeak, true)}
           </div>
         `;
-      } else if (stepId === "step3" || stepId === "step4") {
+      } else if (stepId === "step3") {
+        // Enter Frozen Ask-Screen: KEEP Turn 1 intact!
         rightContentHTML = `
-          <div class="yoyo-header">
-            <div class="yoyo-brand" style="font-size:18px;font-weight:700;">${s.frozen.headerTitle}</div>
-            <span class="glass-circle-close">${SVG.closeX}</span>
-          </div>
+          ${frozenHeader}
           <div class="yoyo-body">
-            <div class="yoyo-idle-hint">${stepId === "step3"
-              ? (isEn ? "Screen frozen. Drag to select text on the left, or hold to speak directly." : "已定帧当前页面。请在左侧划选目标段落，或直接按住说话提问。")
-              : (isEn ? "Text selected. Tap Ask AI or hold to speak to send the quoted selection." : "已选中第一段原文。点击「AI解读」或直接按住说话，将引用选文发起编辑。")}</div>
+            ${turn1HTML(false)}
           </div>
           <div class="yoyo-footer">
             ${voiceCapsule(s.frozen.holdSpeak, false)}
           </div>
         `;
-      } else if (stepId === "step5") {
-        const partialLen = Math.round(s.frozen.aiBody.length * 0.42);
+      } else if (stepId === "step4") {
+        // Selected paragraph on Frozen screen: KEEP Turn 1 intact + show pending draft quote bar above voice capsule!
         rightContentHTML = `
-          <div class="yoyo-header">
-            <div class="yoyo-brand" style="font-size:18px;font-weight:700;">${s.frozen.headerTitle}</div>
-            <span class="glass-circle-close">${SVG.closeX}</span>
-          </div>
+          ${frozenHeader}
           <div class="yoyo-body">
-            <div class="yoyo-quote-card">
-              ${SVG.quoteForward}
-              <div ${ed}>${s.frozen.quoteText}</div>
+            ${turn1HTML(false)}
+          </div>
+          <div class="yoyo-footer">
+            <div class="yoyo-draft-quote">
+              <span class="yoyo-draft-quote-text">${SVG.quoteForward}<span>${s.frozen.quoteText}</span></span>
+              <span class="yoyo-draft-quote-x">×</span>
             </div>
-            <div class="yoyo-user-bubble" ${ed}>${s.frozen.userBubble}</div>
-            <div class="yoyo-prose" ${ed}>${s.frozen.aiLead}</div>
-            <div class="yoyo-prose" ${ed}>${s.frozen.aiBody.slice(0, partialLen)}…</div>
-            <div class="yoyo-status-chip"><span class="yoyo-pulse-dot"></span><span>${isEn ? "Generating expanded plan…" : "正在生成扩写内容…"}</span></div>
+            ${voiceCapsule(s.frozen.holdSpeak, false)}
+          </div>
+        `;
+      } else if (stepId === "step5") {
+        // Turn 2 streaming: full thread [Turn 1 + Turn 2 partial] scrolled to bottom so Turn 1 tail stays visible!
+        rightContentHTML = `
+          ${frozenHeader}
+          <div class="yoyo-body scrolled">
+            ${turn1HTML(false)}
+            ${turn2PartialHTML()}
           </div>
           <div class="yoyo-footer">
             ${voiceCapsule(s.frozen.holdSpeak, true)}
           </div>
         `;
       } else if (stepId === "step6") {
+        // Turn 2 complete: full thread [Turn 1 + Turn 2 complete] scrolled to bottom (matches reference image_2 while keeping Turn 1 above!)
+        const isDirectFrozen = modeOrStep === "frozen";
         rightContentHTML = `
-          <div class="yoyo-header">
-            <div class="yoyo-brand" style="font-size:18px;font-weight:700;">${s.frozen.headerTitle}</div>
-            <span class="glass-circle-close">${SVG.closeX}</span>
-          </div>
-          <div class="yoyo-body">
-            <div class="yoyo-quote-card">
-              ${SVG.quoteForward}
-              <div ${ed}>${s.frozen.quoteText}</div>
-            </div>
-            <div class="yoyo-user-bubble" ${ed}>${s.frozen.userBubble}</div>
-            <div class="yoyo-prose" ${ed}>${s.frozen.aiLead}</div>
-            <div class="yoyo-prose" ${ed}>${s.frozen.aiBody}</div>
-            <div class="yoyo-confirm-line" ${ed}>${s.frozen.aiConfirm}</div>
-            <div class="yoyo-disclaimer">${s.frozen.disclaimer}</div>
-            <div class="yoyo-feedback-row">
-              <span class="yoyo-sq-btn">${SVG.copyRects}</span>
-              <span class="yoyo-sq-btn">${SVG.speakerMute}</span>
-              <span class="yoyo-sq-btn">${SVG.thumbUp}</span>
-              <span class="yoyo-sq-btn">${SVG.thumbDown}</span>
-            </div>
+          ${frozenHeader}
+          <div class="yoyo-body ${isDirectFrozen ? "" : "scrolled"}">
+            ${isDirectFrozen ? turn2CompleteHTML.replace('<div class="yoyo-turn-sep"></div>', '') : turn1HTML(false) + turn2CompleteHTML}
           </div>
           <div class="yoyo-footer">
             ${voiceCapsule(s.frozen.holdSpeak, false)}
           </div>
         `;
       } else if (stepId === "step7") {
+        // Turn 3 confirmed & written back: full thread [Turn 1 + Turn 2 complete + Turn 3 confirm] scrolled to bottom so Turn 2 confirm prompt stays visible above Turn 3!
         rightContentHTML = `
-          <div class="yoyo-header">
-            <div class="yoyo-brand">
-              <img class="yoyo-orb-img" src="${ASSETS.yoyo_orb}" alt="YOYO" />
-              <span>YOYO</span>
-            </div>
-            <span class="glass-circle-close">${SVG.closeX}</span>
-          </div>
-          <div class="yoyo-body">
-            <div class="yoyo-quote-card">
-              ${SVG.quoteForward}
-              <div ${ed}>${s.frozen.quoteText}</div>
-            </div>
-            <div class="yoyo-user-bubble" ${ed}>${isEn ? "Yes, write it into the doc" : "好的，按这版写入文档"}</div>
-            <div class="yoyo-confirm-line" ${ed}>${isEn
-              ? "Updated paragraph 1 and synced to Lark Docs."
-              : "已将扩写后的详细计划替换到原文档第一段，并自动保存。"}</div>
-            <div class="yoyo-diff-block" ${ed}>${isEn
-              ? "Replaced original budget line with full R&D, Ops, Reserve, and monthly review plan. Say \"Undo\" anytime to revert."
-              : "变更位置：预算与资源 · 第一段。已保留文档历史版本，如需恢复可随时说「撤销刚才的修改」。"}</div>
-            <div class="yoyo-disclaimer">${s.frozen.disclaimer}</div>
-            <div class="yoyo-feedback-row">
-              <span class="yoyo-sq-btn">${SVG.copyRects}</span>
-              <span class="yoyo-sq-btn">${SVG.speakerMute}</span>
-              <span class="yoyo-sq-btn">${SVG.thumbUp}</span>
-              <span class="yoyo-sq-btn">${SVG.thumbDown}</span>
-            </div>
+          ${normalHeader}
+          <div class="yoyo-body scrolled">
+            ${turn1HTML(false)}
+            ${turn2CompleteHTML}
+            ${turn3ConfirmHTML}
           </div>
           <div class="yoyo-footer">
-            <div class="yoyo-service-row">
-              <span class="glass-service-pill">${SVG.grid4}<span>${s.normal.serviceLabel}</span></span>
-              <span class="glass-chevron-circle">${SVG.chevDown}</span>
-            </div>
+            ${serviceRow}
             ${voiceCapsule(s.normal.holdSpeak, false)}
           </div>
         `;
