@@ -406,7 +406,7 @@
     /* MagicOS Luminous Glass Voice Bar ("按住说话") matching close-up reference */
     .yoyo-voice-capsule {
       position: relative;
-      height: 56px;
+      height: 54px;
       border-radius: 999px;
       background: linear-gradient(108deg, rgba(132, 124, 174, 0.24) 0%, rgba(96, 122, 176, 0.28) 52%, rgba(84, 140, 166, 0.26) 100%);
       backdrop-filter: blur(12px);
@@ -1109,9 +1109,13 @@
 
     .voice-typing-text {
       flex: 1;
+      min-width: 0;
       text-align: left;
-      padding-left: 6px;
-      font-size: 14.5px;
+      padding: 0 6px;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       font-weight: 500;
       color: rgba(255, 255, 255, 0.96);
       letter-spacing: 0.01em;
@@ -1135,6 +1139,112 @@
       font-weight: 500;
       color: rgba(246, 246, 248, 0.88);
       margin-top: 2px;
+    }
+
+
+    /* Typing cursor inside unified input bar (before send) */
+    .voice-caret {
+      display: inline-block;
+      width: 1.6px;
+      height: 15px;
+      background: rgba(255, 255, 255, 0.92);
+      vertical-align: -2px;
+      margin-left: 2px;
+      border-radius: 1px;
+    }
+
+    /* Progressive AI thinking steps (steps 3-4, restrained style matching R6) */
+    .yoyo-think-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 2px;
+      padding-left: 11px;
+      border-left: 1.5px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .yoyo-think-step {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.54);
+    }
+
+    .yoyo-think-step.active {
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 500;
+    }
+
+    .yoyo-think-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #93c5fd;
+      box-shadow: 0 0 8px rgba(147, 197, 253, 0.85);
+      flex-shrink: 0;
+    }
+
+    .yoyo-think-check {
+      font-size: 11px;
+      color: rgba(186, 230, 253, 0.78);
+      flex-shrink: 0;
+    }
+
+    .yoyo-think-summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.56);
+      margin-bottom: -4px;
+    }
+
+    /* Compact translucent table inside YOYO right chat pane */
+    .yoyo-mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.4px;
+      line-height: 1.42;
+      color: rgba(248, 250, 252, 0.94);
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .yoyo-mini-table th,
+    .yoyo-mini-table td {
+      padding: 5.5px 6px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      vertical-align: top;
+    }
+
+    .yoyo-mini-table th {
+      background: rgba(255, 255, 255, 0.11);
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .yoyo-mini-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Updated Feishu table highlight wrapper in Step 8 */
+    .feishu-updated-table-wrap {
+      background: rgba(51, 112, 255, 0.06);
+      border-left: 2.5px solid #3370ff;
+      padding: 6px 8px 8px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 4px;
+    }
+
+    .feishu-updated-table-wrap .feishu-table {
+      margin-top: 0;
+      background: #ffffff;
     }
 
     /* Continuous chat thread scrolling (keeps previous turns visible at top with soft fade) */
@@ -2057,67 +2167,69 @@
 
     const FLOW_STEPS = [
       {
-        id: "step1", num: "环节 1", badge: "白色正常态 · 对话前",
-        title: "伴随态初始待命",
-        desc: "左侧飞书云文档正常浏览（柔和粉紫蓝边缘光晕，无粗蓝框）；右侧 YOYO 欢迎与文档建议；整屏右上角显示新版状态栏，左钮透明。",
+        id: "step1", num: "环节 1", badge: "白色正常态 · 空白页",
+        title: "初始空白对话页（未输入）",
+        desc: "左侧飞书文档正常浏览；右侧为干净的空白伴随页（无多余假卡片），底部为统一玻璃输入框（透明左钮 + 按住说话 + 键盘）。",
         shellMode: "normal",
       },
       {
-        id: "step2", num: "环节 2", badge: "白色正常态 · 第 1 轮思考中",
-        title: "发出「扩展第一段」· 正在理解任务",
-        desc: "对齐 R6：左侧保持白色文档 + 边缘柔光；右侧用户气泡「扩展第一段」→「正在理解任务」，底部左钮透明、右为停止方块圆钮。",
+        id: "step2", num: "环节 2", badge: "白色正常态 · 输入中未发送",
+        title: "输入框键入「把第一段改成表格」（未发送）",
+        desc: "提示词仍在底部输入框内（带输入光标），右侧按钮切为 ↑ 发送圆钮；此时对话区保持空白，尚未出现 query 气泡。",
         shellMode: "normal",
       },
       {
-        id: "step3", num: "环节 3", badge: "白色正常态 · 第 1 轮完成",
-        title: "输出改写对比（扩写前 / 扩展后）",
-        desc: "对齐 R1：右侧流式输出「扩写前（文档现状）」「扩展后」与渐隐「改动点」，底部带「服务推荐」与停止方块圆钮。",
+        id: "step3", num: "环节 3", badge: "白色正常态 · 思考第 1 步",
+        title: "点击发送 → 出现气泡 · 正在理解任务",
+        desc: "对齐 R6：对话区首次出现用户气泡「把第一段改成表格」，下方先进入思考第 1 步「正在理解任务」，输入框恢复按住说话 + ■ 停止圆钮。",
         shellMode: "normal",
       },
       {
-        id: "step4", num: "环节 4", badge: "灰色定帧页 · 未选区",
-        title: "进入定帧页（保留第 1 轮上下文）",
-        desc: "对齐 R2/R5：左侧灰膜 + 柔和彩光边（无粗蓝框）+ 顶部渐变胶囊「试试圈选文字或物体」+ 底部快捷胶囊；右侧保留第 1 轮 + 新版 4 钮 +「识别屏幕」。",
-        shellMode: "frozen",
-      },
-      {
-        id: "step5", num: "环节 5", badge: "灰色定帧页 · 圈选发消息前",
-        title: "圈选目标段落 · 预览缩略图并输入指令",
-        desc: "对齐 R7：左侧 8 控点微光白框 + 两排胶囊（问 YOYO 保存 分享 / 选文本），无粗蓝框；右侧保留第 1 轮 + 透明玻璃预览框（带 × 缩略图）+「扩写详细计划」与 ↑ 发送钮。",
-        shellMode: "frozen",
-      },
-      {
-        id: "step6", num: "环节 6", badge: "灰色定帧页 · 圈选发消息后",
-        title: "第 2 轮完成：缩略图上屏 + 详细计划与确认",
-        desc: "对齐 R8：左侧保持 8 控点白框与两排胶囊；右侧上滚露第 1 轮尾部 → 右对齐局部截图缩略图 →「扩写详细计划」→ 完整方案、确认追问与新版 4 钮。",
-        shellMode: "frozen",
-      },
-      {
-        id: "step7", num: "环节 7", badge: "白色正常态 · 第 3 轮写入完成",
-        title: "确认写入并退出定帧 · 原文档更新",
-        desc: "第 3 轮紧承第 2 轮确认追问（顶部可见确认句与 4 钮），确认后左侧退出定帧刷新第一段并轻提示「页面内容已更新」，右侧保留回执。",
+        id: "step4", num: "环节 4", badge: "白色正常态 · 思考第 2–3 步",
+        title: "递进思考（定位原文 → 规划表格结构）",
+        desc: "不直接跳出结果，依次经历 3 个思考步骤：已理解意图 → 已定位第一段预算数据 → 正在规划表格列与占比，右下仍为 ■ 停止钮。",
         shellMode: "normal",
       },
       {
-        id: "step5b", num: "附 · 5B", badge: "灰色定帧页 · 划字选区备选",
-        title: "备选交互：定帧划字选区 + 文字引用",
-        desc: "对齐 R3（已去除旧版粗蓝框，统一为柔和定帧边）：白色矩形挖洞 + 蓝水滴把手 +「AI解读 复制 全选 翻译 分享 搜索」，右侧保留第 1 轮 + 灰底文字引用。",
+        id: "step5", num: "环节 5", badge: "白色正常态 · 流式输出结果",
+        title: "第 1 轮流式完成：修改前/后表格与确认追问",
+        desc: "思考收起为「已完成思考（3 步）」，流式输出「修改前」原文与「修改后」3 列预算表 + 确认追问 + 新版 4 个圆润方圆钮，右下恢复键盘。",
+        shellMode: "normal",
+      },
+      {
+        id: "step6", num: "环节 6", badge: "灰色定帧页 · 圈选发消息前",
+        title: "进入定帧圈选第一段 · 预览缩略图并输入追问",
+        desc: "对齐 R7：左侧 8 控点微光白框 + 两排胶囊（无粗蓝框）；右侧保留第 1 轮上文 + 玻璃预览框（带 × 缩略图）+ 输入框键入「补充每项预算用途」与 ↑ 发送。",
         shellMode: "frozen",
+      },
+      {
+        id: "step7", num: "环节 7", badge: "灰色定帧页 · 圈选发消息后",
+        title: "第 2 轮完成：缩略图上屏 + 思考后流式输出 4 列表格",
+        desc: "对齐 R8：同一对话上滚露第 1 轮尾部 → 右对齐局部截图缩略图 → 用户气泡 → 思考折叠 → 4 列含用途说明表格 + 二次确认与新版 4 钮。",
+        shellMode: "frozen",
+      },
+      {
+        id: "step8", num: "环节 8", badge: "白色正常态 · 确认写入完成",
+        title: "第 3 轮确认写入并退出定帧 · 文档已更新为表格",
+        desc: "承接第 2 轮确认追问（顶部可见确认句与 4 钮），用户确认后左侧退出定帧并将第一段替换为 4 列原生飞书表格 + 底部「✓ 页面内容已更新」。",
+        shellMode: "normal",
       },
     ];
 
     function renderDeviceInnerHTML(modeOrStep, sceneKey, showRail, showOutline, editable) {
       const s = SCENES[sceneKey];
       const ed = editable ? 'contenteditable="true" spellcheck="false"' : '';
-      const stepId = modeOrStep === "normal" ? "step3" : modeOrStep === "frozen" ? "step6" : modeOrStep;
-      const stepMeta = FLOW_STEPS.find(x => x.id === stepId) || FLOW_STEPS[2];
+      const stepId = modeOrStep === "normal" ? "step5" : modeOrStep === "frozen" ? "step7" : modeOrStep;
+      const stepMeta = FLOW_STEPS.find(x => x.id === stepId) || FLOW_STEPS[0];
       const isFrozen = stepMeta.shellMode === "frozen";
       const isEn = sceneKey === "aurora_en";
 
-      const isRegionLasso = stepId === "step5" || stepId === "step6";
-      const isTextSel = stepId === "step5b";
-      const showFrozenChromePills = stepId === "step4";
-      const isUpdatedDoc = stepId === "step7";
+      const isRegionLasso = stepId === "step6" || stepId === "step7";
+      const isUpdatedDoc = stepId === "step8";
+
+      const q1 = isEn ? "Convert the first paragraph into a table" : "把第一段改成表格";
+      const q2 = isEn ? "Add a Purpose column" : "补充每项预算用途";
+      const q3 = isEn ? "Yes, write it into the doc" : "好的，写入文档";
 
       const railItemsHTML = RAIL_KEYS.map((rk, idx) => `
         <div class="rail-item ${rk === "docs" ? "active" : ""}">
@@ -2138,11 +2250,12 @@
         ? `<table class="feishu-table"><thead><tr>${s.table[0].map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${s.table.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`
         : "";
 
+      // Unified bottom input capsule across ALL 8 steps (identical shell + transparent left gesture icon)
       const voiceCapsule = (label, rightMode) => `
         <div class="yoyo-voice-capsule">
           <span class="voice-left-bare">${SVG.honorTouchSparkle}</span>
           ${rightMode === "send"
-            ? `<span class="voice-typing-text" ${ed}>${label}</span><span class="voice-send-circle">${SVG.sendArrowUp}</span>`
+            ? `<span class="voice-typing-text" ${ed}>${label}<span class="voice-caret"></span></span><span class="voice-send-circle">${SVG.sendArrowUp}</span>`
             : `<span class="voice-center-label">${label}</span>${rightMode === "stop"
                 ? `<span class="voice-stop-circle">${SVG.stopSquare}</span>`
                 : `<span class="voice-kbd-bare">${SVG.keyboard}</span>`}`}
@@ -2158,41 +2271,77 @@
         </div>
       `;
 
-      const scanScreenPill = `<div class="glass-scan-pill">${SVG.scanScreen}<span>${isEn ? "Scan Screen" : "识别屏幕"}</span></div>`;
-
-      const turn1HTML = (streaming) => `
-        <div class="yoyo-user-bubble" ${ed}>${s.normal.userBubble}</div>
-        <div class="yoyo-sec-title">${s.normal.beforeLabel}</div>
-        <div class="yoyo-diff-block" ${ed}>${s.normal.beforeText}</div>
-        <div class="yoyo-sec-title">${s.normal.afterLabel}</div>
-        <div class="yoyo-diff-block" ${ed}>${s.normal.afterText}</div>
-        ${streaming
-          ? `<div class="yoyo-fade-heading">${s.normal.tailHint}</div>`
-          : `<div class="yoyo-disclaimer">${s.frozen.disclaimer}</div>${feedbackRow}`}
+      const table3ColHTML = `
+        <table class="yoyo-mini-table">
+          <thead><tr><th>预算项</th><th>金额</th><th>占比</th></tr></thead>
+          <tbody>
+            <tr><td>研发</td><td>30 万元</td><td>60%</td></tr>
+            <tr><td>运营</td><td>15 万元</td><td>30%</td></tr>
+            <tr><td>预留</td><td>5 万元</td><td>10%</td></tr>
+            <tr><td><b>合计</b></td><td><b>50 万元</b></td><td><b>100%</b></td></tr>
+          </tbody>
+        </table>
       `;
 
-      const turn2LassoCompleteHTML = `
+      const table4ColHTML = `
+        <table class="yoyo-mini-table">
+          <thead><tr><th>预算项</th><th>金额</th><th>占比</th><th>用途说明</th></tr></thead>
+          <tbody>
+            <tr><td>研发</td><td>30 万</td><td>60%</td><td>核心功能开发与测试</td></tr>
+            <tr><td>运营</td><td>15 万</td><td>30%</td><td>推广、用户维护及支持</td></tr>
+            <tr><td>预留</td><td>5 万</td><td>10%</td><td>应对临时需求与风险</td></tr>
+          </tbody>
+        </table>
+      `;
+
+      const feishuUpdatedTableHTML = `
+        <div class="feishu-updated-table-wrap">
+          <table class="feishu-table">
+            <thead><tr><th>预算项</th><th>预算金额</th><th>占比</th><th>用途说明</th></tr></thead>
+            <tbody>
+              <tr><td>研发</td><td>30 万元</td><td>60%</td><td>核心功能开发与测试</td></tr>
+              <tr><td>运营</td><td>15 万元</td><td>30%</td><td>推广、用户维护及日常支持</td></tr>
+              <tr><td>预留</td><td>5 万元</td><td>10%</td><td>应对临时需求与潜在风险，按需审批</td></tr>
+              <tr><td><b>合计</b></td><td><b>50 万元</b></td><td><b>100%</b></td><td>各负责人按月跟踪支出与执行进度</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      // Reusable turns from ONE continuous conversation
+      const turn1DoneHTML = `
+        <div class="yoyo-user-bubble" ${ed}>${q1}</div>
+        <div class="yoyo-think-summary"><span>✓ ${isEn ? "Thought for 3 steps" : "已完成思考（3 步）"}</span><span>⌄</span></div>
+        <div class="yoyo-prose" ${ed}>${isEn ? "Converted paragraph 1 into a budget table:" : "已将第一段整理为预算分配表："}</div>
+        ${table3ColHTML}
+        <div class="yoyo-confirm-line" ${ed}>${isEn ? "Replace paragraph 1 with this table?" : "要按这版表格替换原文档第一段吗？"}</div>
+        <div class="yoyo-disclaimer">${s.frozen.disclaimer}</div>
+        ${feedbackRow}
+      `;
+
+      const turn2DoneHTML = `
         <div class="yoyo-turn-sep"></div>
         <div class="yoyo-crop-thumb">
           <div class="ct-h">${s.h1}</div>
           <div class="ct-p">${s.targetParagraph}</div>
         </div>
-        <div class="yoyo-user-bubble" ${ed}>${s.frozen.userBubble}</div>
-        <div class="yoyo-prose" ${ed}>${s.frozen.aiLead}</div>
-        <div class="yoyo-prose" ${ed}>${s.frozen.aiBody}</div>
-        <div class="yoyo-confirm-line" ${ed}>${s.frozen.aiConfirm}</div>
+        <div class="yoyo-user-bubble" ${ed}>${q2}</div>
+        <div class="yoyo-think-summary"><span>✓ ${isEn ? "Thought for 2 steps" : "已完成思考（2 步）"}</span><span>⌄</span></div>
+        <div class="yoyo-prose" ${ed}>${isEn ? "Added a Purpose column for each item:" : "已补充「用途说明」列，共 3 项预算："}</div>
+        ${table4ColHTML}
+        <div class="yoyo-confirm-line" ${ed}>${isEn ? "Write this detailed table into paragraph 1?" : "要按这版详细表格写入文档第一段吗？"}</div>
         <div class="yoyo-disclaimer">${s.frozen.disclaimer}</div>
         ${feedbackRow}
       `;
 
-      const turn3ConfirmHTML = `
+      const turn3DoneHTML = `
         <div class="yoyo-turn-sep"></div>
-        <div class="yoyo-user-bubble" ${ed}>${isEn ? "Yes, write it into the doc" : "好的，按这版写入文档"}</div>
+        <div class="yoyo-user-bubble" ${ed}>${q3}</div>
         <div class="yoyo-confirm-line" ${ed}>${isEn
-          ? "Updated paragraph 1 and synced to Lark Docs."
-          : "已将这版详细计划替换到原文档第一段，并自动保存。"}</div>
+          ? "Replaced paragraph 1 with the 4-column table and saved."
+          : "已将原文档第一段替换为 4 列预算分配表，并自动保存。"}</div>
         <div class="yoyo-diff-block" ${ed}>${isEn
-          ? "Location: Paragraph 1 · History preserved. Say \"Undo\" anytime to revert."
+          ? "Location: Paragraph 1 · Revision history kept. Say \"Undo\" anytime."
           : "变更位置：预算与资源 · 第一段。已保留历史版本，随时可说「撤销刚才的修改」。"}</div>
         <div class="yoyo-disclaimer">${s.frozen.disclaimer}</div>
         ${feedbackRow}
@@ -2215,83 +2364,70 @@
         </div>
       `;
 
-      const serviceRow = `
-        <div class="yoyo-service-row">
-          <span class="glass-service-pill">${SVG.grid4}<span>${s.normal.serviceLabel}</span></span>
-          <span class="glass-chevron-circle">${SVG.chevDown}</span>
-        </div>
-      `;
-
       let rightContentHTML = "";
       if (stepId === "step1") {
+        // Blank right chat page, idle unified input capsule
         rightContentHTML = `
           ${normalHeader}
-          <div class="yoyo-body">
-            <div class="yoyo-greet-title">${isEn ? "Good afternoon, ready to edit~" : "下午好，已读取当前文档~"}</div>
-            <div class="yoyo-doc-card">
-              <div class="yoyo-doc-card-head"><span>飞书云文档 · 在线协作</span><span>刚刚同步</span></div>
-              <div class="yoyo-doc-card-main">《${s.title}》</div>
-              <div class="yoyo-doc-card-foot"><span>已定位 2 个章节</span><span class="yoyo-doc-card-cta">${isEn ? "Summarize" : "快速解读"}</span></div>
-            </div>
-            <div class="yoyo-other-label">${isEn ? "Quick Actions" : "其他功能"}</div>
-            <div class="yoyo-suggest-row">
-              <span class="yoyo-suggest-icon">✨</span>
-              <span style="flex:1;">${isEn ? "Expand the budget breakdown in section 1" : "扩展「预算与资源」第一段，细化预算用途"}</span>
-              <span style="opacity:.65;">→</span>
-            </div>
-            <div class="yoyo-suggest-row">
-              <span class="yoyo-suggest-icon">📋</span>
-              <span style="flex:1;">${isEn ? "Extract action items and owners into a table" : "按交付说明梳理负责人分工与复盘节点"}</span>
-              <span style="opacity:.65;">→</span>
-            </div>
-          </div>
+          <div class="yoyo-body"></div>
           <div class="yoyo-footer">
-            ${serviceRow}
             ${voiceCapsule(s.normal.holdSpeak, "kbd")}
           </div>
         `;
       } else if (stepId === "step2") {
-        // Align to R6 (ref_06_normal_thinking.png): "正在理解任务" + stop button
+        // User typed prompt "把第一段改成表格" in input box, NOT yet sent -> chat pane stays completely blank, right button is ↑ send!
         rightContentHTML = `
           ${normalHeader}
-          <div class="yoyo-body">
-            <div class="yoyo-user-bubble" ${ed}>${s.normal.userBubble}</div>
-            <div class="yoyo-thinking-line">${isEn ? "Understanding your request..." : "正在理解任务"}</div>
-          </div>
+          <div class="yoyo-body"></div>
           <div class="yoyo-footer">
-            ${voiceCapsule(s.normal.holdSpeak, "stop")}
+            ${voiceCapsule(q1, "send")}
           </div>
         `;
       } else if (stepId === "step3") {
-        // Align to R1 (ref_01_normal_chat.png)
+        // Clicked send -> query bubble appears + Step 1 thinking ("正在理解任务"), input clears + ■ stop button (matches R6)
         rightContentHTML = `
           ${normalHeader}
           <div class="yoyo-body">
-            ${turn1HTML(true)}
+            <div class="yoyo-user-bubble" ${ed}>${q1}</div>
+            <div class="yoyo-thinking-line">${isEn ? "Understanding your request" : "正在理解任务"}</div>
           </div>
           <div class="yoyo-footer">
-            ${serviceRow}
             ${voiceCapsule(s.normal.holdSpeak, "stop")}
           </div>
         `;
       } else if (stepId === "step4") {
-        // Align to R2 / R5: Frozen page before new selection, keeping Turn 1 context + 识别屏幕
+        // Thinking steps 2-3 before streaming the result
         rightContentHTML = `
-          ${frozenHeader}
+          ${normalHeader}
           <div class="yoyo-body">
-            ${turn1HTML(false)}
+            <div class="yoyo-user-bubble" ${ed}>${q1}</div>
+            <div class="yoyo-think-stack">
+              <div class="yoyo-think-step"><span class="yoyo-think-check">✓</span><span>${isEn ? "Understood intent: convert paragraph to table" : "已理解任务：将第一段转为表格"}</span></div>
+              <div class="yoyo-think-step"><span class="yoyo-think-check">✓</span><span>${isEn ? "Located paragraph 1 budget figures (500k total)" : "已定位《季度项目资源计划》第一段预算数据"}</span></div>
+              <div class="yoyo-think-step active"><span class="yoyo-think-dot"></span><span>${isEn ? "Structuring columns & percentages…" : "正在规划表格列与占比结构…"}</span></div>
+            </div>
           </div>
           <div class="yoyo-footer">
-            ${scanScreenPill}
-            ${voiceCapsule(s.frozen.holdSpeak, "kbd")}
+            ${voiceCapsule(s.normal.holdSpeak, "stop")}
           </div>
         `;
       } else if (stepId === "step5") {
-        // Align to R7 (ref_07_frozen_lasso_before_send.png): Turn 1 context preserved + glass attach preview panel with × thumb + typed text + ↑ send button!
+        // Streaming completed -> Turn 1 result + confirm ask + new 4 buttons
+        rightContentHTML = `
+          ${normalHeader}
+          <div class="yoyo-body">
+            ${turn1DoneHTML}
+          </div>
+          <div class="yoyo-footer">
+            ${voiceCapsule(s.normal.holdSpeak, "kbd")}
+          </div>
+        `;
+      } else if (stepId === "step6") {
+        // Entered frozen mode + region lasso before sending Turn 2 (keeps Turn 1 scrolled above + glass attach preview + typing q2 + ↑ send, matches R7!)
         rightContentHTML = `
           ${frozenHeader}
           <div class="yoyo-body scrolled">
-            ${turn1HTML(false)}
+            ${turn1DoneHTML}
           </div>
           <div class="yoyo-footer">
             <div class="yoyo-attach-panel">
@@ -2301,48 +2437,32 @@
                 <div class="ct-p">${s.targetParagraph}</div>
               </div>
             </div>
-            ${voiceCapsule(s.frozen.userBubble, "send")}
+            ${voiceCapsule(q2, "send")}
           </div>
         `;
-      } else if (stepId === "step6") {
-        // Align to R8 (ref_08_frozen_lasso_after_send.png): Turn 1 scrolled up + right-aligned cropped thumb + user bubble + full reply + confirm + new 4 buttons!
+      } else if (stepId === "step7") {
+        // Sent Turn 2 -> scrolled Turn 1 tail + right-aligned thumb + q2 + collapsed thinking + 4-col table + confirm ask + new 4 buttons (matches R8!)
         const isDirectFrozen = modeOrStep === "frozen";
         rightContentHTML = `
           ${frozenHeader}
           <div class="yoyo-body ${isDirectFrozen ? "" : "scrolled"}">
-            ${isDirectFrozen ? turn2LassoCompleteHTML.replace('<div class="yoyo-turn-sep"></div>', '') : turn1HTML(false) + turn2LassoCompleteHTML}
+            ${isDirectFrozen ? turn2DoneHTML.replace('<div class="yoyo-turn-sep"></div>', '') : turn1DoneHTML + turn2DoneHTML}
           </div>
           <div class="yoyo-footer">
             ${voiceCapsule(s.frozen.holdSpeak, "kbd")}
           </div>
         `;
-      } else if (stepId === "step7") {
-        // Turn 3 confirmed & written back, exiting frozen mode
+      } else if (stepId === "step8") {
+        // Turn 3 confirmed & written back, exiting frozen mode -> Feishu doc first paragraph becomes a real 4-column table!
         rightContentHTML = `
           ${normalHeader}
           <div class="yoyo-body scrolled">
-            ${turn1HTML(false)}
-            ${turn2LassoCompleteHTML}
-            ${turn3ConfirmHTML}
+            ${turn1DoneHTML}
+            ${turn2DoneHTML}
+            ${turn3DoneHTML}
           </div>
           <div class="yoyo-footer">
-            ${serviceRow}
             ${voiceCapsule(s.normal.holdSpeak, "kbd")}
-          </div>
-        `;
-      } else if (stepId === "step5b") {
-        // Alternative text-selection frozen state (R3, without thick blue border)
-        rightContentHTML = `
-          ${frozenHeader}
-          <div class="yoyo-body">
-            ${turn1HTML(false)}
-          </div>
-          <div class="yoyo-footer">
-            <div class="yoyo-draft-quote">
-              <span class="yoyo-draft-quote-text">${SVG.quoteForward}<span>${s.frozen.quoteText}</span></span>
-              <span class="yoyo-draft-quote-x">×</span>
-            </div>
-            ${voiceCapsule(s.frozen.holdSpeak, "kbd")}
           </div>
         `;
       }
@@ -2370,39 +2490,19 @@
         `
         : `
           <h2 class="feishu-h2 first" ${ed}>${s.h1}</h2>
-          <div class="feishu-p">
-            ${isUpdatedDoc
-              ? `<span class="feishu-updated-span" ${ed}>${s.frozen.aiBody}</span>`
-              : `<span class="sel-cutout-box">
+          ${isUpdatedDoc
+            ? feishuUpdatedTableHTML
+            : `<div class="feishu-p">
+                 <span class="sel-cutout-box">
                    <span class="cursor-bar start"></span>
                    <span class="sel-highlight-span" ${ed}>${s.targetParagraph}</span>
                    <span class="cursor-bar end"></span>
-                 </span>`}
-          </div>
-          ${isTextSel ? `<div class="sel-mini-dash"></div>
-          <div class="magicos-sel-pill">
-            <span class="ai-read-item">${SVG.aiSparkleDual}<span>${s.toolbarItems[0]}</span></span>
-            ${s.toolbarItems.slice(1).map(t => `<span>${t}</span>`).join("")}
-          </div>` : ""}
+                 </span>
+               </div>`}
         `;
 
       const updatedToastHTML = isUpdatedDoc
         ? `<div class="feishu-updated-pill"><span style="color:#4ade80;">✓</span><span>${isEn ? "Document updated" : "页面内容已更新"}</span></div>`
-        : "";
-
-      const frozenTopHintHTML = showFrozenChromePills
-        ? `<div class="frozen-hint-pill"><span>${isEn ? "Try circling text or objects" : "试试圈选文字或物体"}</span></div>`
-        : "";
-
-      const frozenBottomPillsHTML = showFrozenChromePills
-        ? `<div class="frozen-bottom-pills">
-            <span class="frozen-qpill">${SVG.qpAsk}<span>${isEn ? "Ask Screen" : "屏幕问答"}</span><span style="font-size:10px;opacity:.6;">⌃</span></span>
-            <span class="frozen-qpill">${SVG.qpTrans}<span>${isEn ? "Translate" : "帮我翻译"}</span></span>
-            <span class="frozen-qpill">${SVG.qpImg}<span>${isEn ? "Extract Image" : "提取原图"}</span></span>
-            <span class="frozen-qpill">${SVG.qpScan}<span>${isEn ? "Scan Doc" : "文档扫描"}</span></span>
-            <span class="frozen-qpill">${SVG.qpCal}<span>${isEn ? "Schedule" : "创建日程"}</span></span>
-            <span class="frozen-qpill"><span>${isEn ? "Select All" : "全选"}</span></span>
-          </div>`
         : "";
 
       const leftSysBtns = `<span class="frozen-sys-btn left">${SVG.sysBack}</span>
@@ -2420,9 +2520,7 @@
             <div class="normal-aura"></div>
             <div class="frozen-veil"></div>
             ${updatedToastHTML}
-            ${frozenTopHintHTML}
             ${leftSysBtns}
-            ${frozenBottomPillsHTML}
 
             <div class="pad-status-spacer ${showRail ? "with-rail" : ""}"></div>
 
@@ -2459,7 +2557,7 @@
 
                     ${section1HTML}
 
-                    <h2 class="feishu-h2" style="margin-top:${isTextSel ? "26px" : isRegionLasso ? "18px" : isUpdatedDoc ? "22px" : "56px"};" ${ed}>${s.h2}</h2>
+                    <h2 class="feishu-h2" style="margin-top:${isRegionLasso ? "18px" : isUpdatedDoc ? "20px" : "56px"};" ${ed}>${s.h2}</h2>
                     <p class="feishu-p" ${ed}>${s.secondParagraph}</p>
                     ${tableHTML}
                   </article>
@@ -2529,7 +2627,7 @@
       if (viewId === "frozen") return "device-shell mode-frozen tl-nosel";
       const st = FLOW_STEPS.find(x => x.id === viewId);
       if (!st) return "device-shell mode-normal";
-      const noSel = (st.shellMode === "frozen" && st.id !== "step5b") ? " tl-nosel" : "";
+      const noSel = st.shellMode === "frozen" ? " tl-nosel" : "";
       return `device-shell mode-${st.shellMode}${noSel}`;
     }
 
