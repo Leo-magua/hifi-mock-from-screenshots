@@ -337,27 +337,29 @@
 
     .yoyo-disclaimer {
       font-size: 11.2px;
-      color: rgba(255, 255, 255, 0.35);
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.34);
+      letter-spacing: 0.015em;
       margin-top: 2px;
     }
 
-    /* 4 Frosted Rounded-Square Feedback Buttons (Frozen Mode) */
+    /* 4 MagicOS Squircle Feedback Buttons matching el_03_reply_footer.png */
     .yoyo-feedback-row {
       display: flex;
       align-items: center;
-      gap: 9px;
-      margin-top: 1px;
+      gap: 10px;
+      margin-top: 2px;
     }
 
     .yoyo-sq-btn {
-      width: 33px;
-      height: 30px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.105);
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.13);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: rgba(255, 255, 255, 0.68);
+      color: rgba(255, 255, 255, 0.78);
     }
 
     .yoyo-footer {
@@ -672,11 +674,342 @@
     }
 
 
+
+    /* Soft pink-purple-blue frosted border for non-text-selected Frozen Mode (ref_02 & ref_05) */
+    .device-shell.mode-frozen.frozen-soft .left-pane {
+      border: 2.5px solid rgba(226, 232, 240, 0.55);
+      box-shadow:
+        inset 10px 0 22px -6px rgba(244, 114, 182, 0.35),
+        inset 0 10px 22px -8px rgba(167, 139, 250, 0.32),
+        inset -12px 0 24px -6px rgba(96, 175, 255, 0.42),
+        inset 0 -14px 24px -6px rgba(96, 175, 255, 0.45),
+        0 0 14px rgba(147, 197, 253, 0.25);
+    }
+
+    /* Dark translucent frosted system circles for Region-Lasso Mode (ref_04) */
+    .frozen-sys-btn.dark {
+      background: rgba(92, 96, 106, 0.56);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Top-center dark capsule with gradient text: "试试圈选文字或物体" (ref_02 & ref_05) */
+    .frozen-hint-pill {
+      position: absolute;
+      top: 34px;
+      left: calc(50% + 16px);
+      transform: translateX(-50%);
+      z-index: 27;
+      height: 34px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: rgba(56, 58, 66, 0.88);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .frozen-hint-pill span {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, #ff8b6a 0%, #f5b4d6 45%, #8bbdff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Bottom horizontal floating quick-action capsules on Frozen Page (ref_02 & ref_05) */
+    .frozen-bottom-pills {
+      position: absolute;
+      left: 36px;
+      right: 26px;
+      bottom: 20px;
+      z-index: 27;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%);
+    }
+
+    .frozen-qpill {
+      flex-shrink: 0;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: rgba(248, 249, 251, 0.94);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.6px;
+      font-weight: 500;
+      color: #1f2329;
+    }
+
+    /* Right-side "识别屏幕" frosted pill above voice bar (ref_02 & ref_05) */
+    .glass-scan-pill {
+      height: 33px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.34),
+        inset -1px -1px 0 rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.92);
+      width: fit-content;
+    }
+
+    /* Right Header Dual Glass Circles (↻ + ✕ in ref_04) */
+    .yoyo-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* Region Lasso 8-Handle White Viewfinder Box (ref_04) */
+    .region-crop-box {
+      position: relative;
+      z-index: 25;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: -10px -14px 10px;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85), 0 8px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    /* 4 White Rounded L-Corner Handles */
+    .rc-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: #ffffff;
+      border-style: solid;
+      border-width: 0;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
+      pointer-events: none;
+    }
+    .rc-corner.tl { top: -2px; left: -2px; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 6px; }
+    .rc-corner.tr { top: -2px; right: -2px; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 6px; }
+    .rc-corner.bl { bottom: -2px; left: -2px; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 6px; }
+    .rc-corner.br { bottom: -2px; right: -2px; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 6px; }
+
+    /* 4 White Edge Midpoint Drag Bars */
+    .rc-mid {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 99px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+    .rc-mid.t { top: -2px; left: 50%; transform: translateX(-50%); width: 18px; height: 3px; }
+    .rc-mid.b { bottom: -2px; left: 50%; transform: translateX(-50%); width: 18px; height: 3px; }
+    .rc-mid.l { left: -2px; top: 50%; transform: translateY(-50%); width: 3px; height: 18px; }
+    .rc-mid.r { right: -2px; top: 50%; transform: translateY(-50%); width: 3px; height: 18px; }
+
+    /* Region Lasso Action Pill ("翻译 分享" in ref_04) */
+    .region-action-pill {
+      position: relative;
+      z-index: 26;
+      margin-top: 4px;
+      height: 36px;
+      padding: 0 18px;
+      border-radius: 18px;
+      background: rgba(235, 238, 242, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1f2329;
+    }
+
+    /* Right-aligned Cropped Region Thumbnail in Chat (ref_04) */
+    .yoyo-crop-thumb {
+      align-self: flex-end;
+      width: 96px;
+      border-radius: 13px;
+      background: #ffffff;
+      padding: 8px 9px;
+      color: #1f2329;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.32);
+      overflow: hidden;
+    }
+    .yoyo-crop-thumb .ct-h {
+      font-size: 7.8px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      color: #1f2329;
+    }
+    .yoyo-crop-thumb .ct-p {
+      font-size: 6.8px;
+      line-height: 1.45;
+      color: #374151;
+    }
+
+    /* YOYO Orbital Star Icon above AI reply card (ref_04) */
+    .yoyo-star-badge {
+      display: inline-flex;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: -4px;
+    }
+
+    .yoyo-reply-card {
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.94);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Separated Bottom Input Bar for Region-Lasso Active Mode (ref_04) */
+    .yoyo-voice-split {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .voice-split-circle {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.24),
+        0 4px 12px rgba(0, 0, 0, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .voice-split-blue-pill {
+      flex: 1;
+      height: 50px;
+      border-radius: 999px;
+      background: linear-gradient(100deg, rgba(114, 152, 232, 0.62) 0%, rgba(100, 178, 224, 0.68) 58%, rgba(118, 200, 222, 0.72) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.42),
+        0 6px 16px rgba(15, 23, 42, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 14px;
+    }
+
+    .voice-split-blue-pill .voice-kbd-bare {
+      position: absolute;
+      right: 10px;
+      margin-right: 0;
+    }
+
+    /* Welcome & Suggestion Cards (matching ref_02 visual grammar for Step 1) */
+    .yoyo-greet-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .yoyo-doc-card {
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .yoyo-doc-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.76);
+    }
+    .yoyo-doc-card-main {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+    .yoyo-doc-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.70);
+    }
+    .yoyo-doc-card-cta {
+      background: rgba(255, 255, 255, 0.92);
+      color: #1f2329;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .yoyo-other-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 4px;
+    }
+
+    .yoyo-suggest-row {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.6px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .yoyo-suggest-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(125, 211, 252, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12px;
+    }
+
     /* Continuous chat thread scrolling (keeps previous turns visible at top with soft fade) */
     .yoyo-body.scrolled {
       justify-content: flex-end;
-      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.72) 12%, #000 22%, #000 100%);
-      mask-image: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.72) 12%, #000 22%, #000 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.85) 6%, #000 11%, #000 100%);
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.85) 6%, #000 11%, #000 100%);
     }
 
     .yoyo-body.scrolled > * {
@@ -1317,7 +1650,7 @@
       <div class="ctrl-group">
         <span class="ctrl-label">显示状态</span>
         <div class="seg-tabs">
-          <button id="btnFlow" type="button" class="seg-btn">全流程分镜 (7步)</button>
+          <button id="btnFlow" type="button" class="seg-btn">全流程分镜 (8步)</button>
           <button id="btnNormal" type="button" class="seg-btn">白色正常态</button>
           <button id="btnFrozen" type="button" class="seg-btn">灰色定帧页</button>
           <button id="btnCompare" type="button" class="seg-btn">双态对比</button>
@@ -1362,53 +1695,119 @@
   <script>
     const ASSETS = __ASSETS_JSON__;
 
-    // Exact pixel-traced MagicOS & System SVG Icons
+    // Pixel-faithful MagicOS & System SVG Icons (aligned to reference/elements/el_01..03 & ref_04)
+    let svgUid = 0;
     const SVG = {
-      // Exact Honor MagicOS Swirl + 4-Point Sparkle + Pointing Hand icon (traced 1:1 from hand_icon_zoom.png)
+      // Honor MagicOS Swirl + 4-Point Sparkle + Pointing Hand (white stroke for normal/integrated bar)
       honorTouchSparkle: `<svg width="25" height="26" viewBox="0 0 28 29" fill="none">
         <path d="M9.6 15.8C5.9 15.2 3.8 12.9 3.8 10.1C3.8 6.4 8.2 3.8 14.2 3.8C17.2 3.8 19.8 4.4 21.5 5.4" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/>
         <path d="M16.8 7.5C20.4 7.9 22.8 9.9 22.8 12.4C22.8 14.3 21.4 15.8 19.3 16.5" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/>
         <path d="M10.4 7.1L11.2 9.1L13.2 9.9L11.2 10.7L10.4 12.7L9.6 10.7L7.6 9.9L9.6 9.1L10.4 7.1Z" fill="currentColor"/>
         <path d="M14.2 20.6V13.4C14.2 12.3 15.0 11.6 16.0 11.6C17.0 11.6 17.8 12.3 17.8 13.4V18.2H22.0C23.4 18.2 24.4 19.2 24.4 20.6V22.5C24.4 25.1 22.3 27.0 19.6 27.0H17.3C15.3 27.0 13.8 25.9 12.6 24.2L11.3 22.4C10.7 21.6 11.0 20.5 11.9 20.1C12.6 19.8 13.4 20.0 14.2 20.6Z" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>`,
+      // Pink-Purple-Cyan gradient active Ask-Screen gesture icon (ref_04 bottom-left transparent circle)
+      honorTouchSparkleColor: () => {
+        const gid = "htGrad_" + (++svgUid);
+        return `<svg width="24" height="25" viewBox="0 0 28 29" fill="none">
+          <defs>
+            <linearGradient id="${gid}" x1="3" y1="4" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff8da1"/>
+              <stop offset="50%" stop-color="#b49bff"/>
+              <stop offset="100%" stop-color="#60d5ff"/>
+            </linearGradient>
+          </defs>
+          <path d="M9.6 15.8C5.9 15.2 3.8 12.9 3.8 10.1C3.8 6.4 8.2 3.8 14.2 3.8C17.2 3.8 19.8 4.4 21.5 5.4" stroke="url(#${gid})" stroke-width="1.9" stroke-linecap="round"/>
+          <path d="M16.8 7.5C20.4 7.9 22.8 9.9 22.8 12.4C22.8 14.3 21.4 15.8 19.3 16.5" stroke="url(#${gid})" stroke-width="1.9" stroke-linecap="round"/>
+          <path d="M10.4 7.1L11.2 9.1L13.2 9.9L11.2 10.7L10.4 12.7L9.6 10.7L7.6 9.9L9.6 9.1L10.4 7.1Z" fill="url(#${gid})"/>
+          <path d="M14.2 20.6V13.4C14.2 12.3 15.0 11.6 16.0 11.6C17.0 11.6 17.8 12.3 17.8 13.4V18.2H22.0C23.4 18.2 24.4 19.2 24.4 20.6V22.5C24.4 25.1 22.3 27.0 19.6 27.0H17.3C15.3 27.0 13.8 25.9 12.6 24.2L11.3 22.4C10.7 21.6 11.0 20.5 11.9 20.1C12.6 19.8 13.4 20.0 14.2 20.6Z" stroke="url(#${gid})" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      },
       closeX: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`,
+      refreshCircle: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>`,
+      scanScreen: `<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.8" width="14" height="14.4" rx="2.6"/><path d="M10 6.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" fill="currentColor" stroke="none"/></svg>`,
+      yoyoStarOrbit: `<svg width="20" height="18" viewBox="0 0 24 20" fill="none"><path d="M11.2 2.4l1.6 4.7 4.7 1.6-4.7 1.6-1.6 4.7-1.6-4.7-4.7-1.6 4.7-1.6 1.6-4.7z" fill="currentColor"/><path d="M17.2 2.2l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5.5-1.4z" fill="currentColor"/><path d="M4.2 13.8c1.5 1.3 5.2.9 9.2-.9 4-1.8 6.4-4.1 5.6-5.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/></svg>`,
       grid4: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55"><rect x="2" y="2" width="4.6" height="4.6" rx="1.2"/><rect x="9.4" y="2" width="4.6" height="4.6" rx="1.2"/><rect x="2" y="9.4" width="4.6" height="4.6" rx="1.2"/><rect x="9.4" y="9.4" width="4.6" height="4.6" rx="1.2"/></svg>`,
       chevDown: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 5.5 6-5.5"/></svg>`,
       stopSquare: `<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><rect x="2.2" y="2.2" width="11.6" height="11.6" rx="2.6"/></svg>`,
       keyboard: `<svg width="24" height="18" viewBox="0 0 26 19" fill="none"><rect x="1.5" y="1.5" width="23" height="16" rx="3" stroke="currentColor" stroke-width="1.9"/><circle cx="6" cy="6.2" r="1.05" fill="currentColor"/><circle cx="9.5" cy="6.2" r="1.05" fill="currentColor"/><circle cx="13" cy="6.2" r="1.05" fill="currentColor"/><circle cx="16.5" cy="6.2" r="1.05" fill="currentColor"/><circle cx="20" cy="6.2" r="1.05" fill="currentColor"/><circle cx="6" cy="9.8" r="1.05" fill="currentColor"/><circle cx="9.5" cy="9.8" r="1.05" fill="currentColor"/><circle cx="13" cy="9.8" r="1.05" fill="currentColor"/><circle cx="16.5" cy="9.8" r="1.05" fill="currentColor"/><circle cx="20" cy="9.8" r="1.05" fill="currentColor"/><line x1="7.5" y1="13.8" x2="18.5" y2="13.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
       quoteForward: `<svg class="yoyo-quote-arrow" width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M11.6 3.6l5.6 5.4-5.6 5.4v-3.3H10c-3.3 0-5.7 1.3-7.3 3.8.5-4.6 3.3-7.6 8.3-7.9h.6V3.6z"/></svg>`,
-      copyRects: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.2"/><path d="M5.5 15.5H4.8A1.8 1.8 0 0 1 3 13.7V4.8A1.8 1.8 0 0 1 4.8 3h8.9a1.8 1.8 0 0 1 1.8 1.8v.7"/></svg>`,
-      speakerMute: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6.5 9H3v6h3.5L11 19V5z"/><path d="M3.5 3.5l17 17"/><path d="M15.5 9.5c1.2 1.2 1.2 3.8 0 5"/></svg>`,
-      thumbUp: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5.5a2.5 2.5 0 0 0-2.5-2.5L7.5 11v9h9.8a2 2 0 0 0 2-1.6l1.1-7A2 2 0 0 0 18.4 9H14z"/><path d="M7.5 20H4.5A1.5 1.5 0 0 1 3 18.5v-6A1.5 1.5 0 0 1 4.5 11h3"/></svg>`,
-      thumbDown: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v3.5A2.5 2.5 0 0 0 12.5 21l4-8V4H6.7a2 2 0 0 0-2 1.6l-1.1 7A2 2 0 0 0 5.6 15H10z"/><path d="M16.5 4h3A1.5 1.5 0 0 1 21 5.5v6a1.5 1.5 0 0 1-1.5 1.5h-3"/></svg>`,
-      sysBack: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 18l-6-6 6-6"/></svg>`,
-      sysMoreV: `<svg width="20" height="20" viewBox="0 0 24 24" fill="#111827"><circle cx="12" cy="6" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="12" cy="18" r="1.75"/></svg>`,
+      // 4 MagicOS Reply Footer Icons — pixel-matched to reference/elements/el_03_reply_footer.png
+      copyRects: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4.4" y="7.6" width="11.6" height="11.6" rx="2.8"/>
+        <path d="M8.3 7.6V6.8A2.8 2.8 0 0 1 11.1 4.0h5.7a2.8 2.8 0 0 1 2.8 2.8v5.7a2.8 2.8 0 0 1-2.8 2.8h-.8"/>
+      </svg>`,
+      speakerMute: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.4 8.0L14.9 4.9C15.7 4.4 16.7 5.0 16.7 5.9V13.8"/>
+        <path d="M16.7 17.8V18.1C16.7 19.0 15.7 19.6 14.9 19.1L10.2 15.6H7.5A2.3 2.3 0 0 1 5.2 13.3V10.7A2.3 2.3 0 0 1 7.5 8.4H8.4"/>
+        <path d="M4.4 4.4L19.6 19.6"/>
+      </svg>`,
+      thumbUp: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7.5 11.4C5.4 11.9 4.4 13.6 4.6 15.7C4.8 17.7 6.2 19.1 8.2 19.3"/>
+        <path d="M8.4 18.8C7.5 17.3 7.4 13.8 8.0 11.8C8.4 10.4 9.5 9.5 10.4 8.4C11.4 7.1 12.1 5.3 13.0 4.5C13.8 3.8 15.1 4.0 15.4 5.1C15.7 6.3 15.0 8.2 14.5 9.3H17.7C19.1 9.3 20.0 10.3 19.8 11.6C19.7 12.1 19.4 12.5 19.1 12.9C19.6 13.3 19.7 14.2 19.3 14.9C19.1 15.3 18.8 15.6 18.5 15.8C18.9 16.3 18.9 17.2 18.4 17.8C18.0 18.3 17.5 18.6 17.0 18.7C16.8 19.4 16.1 19.8 15.0 19.8H10.6C9.5 19.8 8.8 19.5 8.4 18.8Z"/>
+      </svg>`,
+      thumbDown: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="rotate(180 12 12)">
+          <path d="M7.5 11.4C5.4 11.9 4.4 13.6 4.6 15.7C4.8 17.7 6.2 19.1 8.2 19.3"/>
+          <path d="M8.4 18.8C7.5 17.3 7.4 13.8 8.0 11.8C8.4 10.4 9.5 9.5 10.4 8.4C11.4 7.1 12.1 5.3 13.0 4.5C13.8 3.8 15.1 4.0 15.4 5.1C15.7 6.3 15.0 8.2 14.5 9.3H17.7C19.1 9.3 20.0 10.3 19.8 11.6C19.7 12.1 19.4 12.5 19.1 12.9C19.6 13.3 19.7 14.2 19.3 14.9C19.1 15.3 18.8 15.6 18.5 15.8C18.9 16.3 18.9 17.2 18.4 17.8C18.0 18.3 17.5 18.6 17.0 18.7C16.8 19.4 16.1 19.8 15.0 19.8H10.6C9.5 19.8 8.8 19.5 8.4 18.8Z"/>
+        </g>
+      </svg>`,
+      sysBack: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 18l-6-6 6-6"/></svg>`,
+      sysCloseWhite: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`,
+      sysMoreV: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="12" cy="18" r="1.75"/></svg>`,
       aiSparkleDual: `<svg width="15" height="15" viewBox="0 0 20 20" fill="#111827"><path d="M9.2 2.2l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8 1.8-5.2z"/><path d="M16.2 1.8l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7.7-1.9z"/></svg>`,
       tocGray: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2b2f36" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="margin-left:12px;"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><circle cx="8" cy="9.5" r="1" fill="#2b2f36" stroke="none"/><line x1="11" y1="9.5" x2="16.5" y2="9.5"/><circle cx="8" cy="14.5" r="1" fill="#2b2f36" stroke="none"/><line x1="11" y1="14.5" x2="16.5" y2="14.5"/></svg>`,
-      statusRightGlobal: (pct) => `<span class="global-status-right">
-        <span class="status-5g-tag">5G</span>
-        <svg width="13" height="10" viewBox="0 0 16 12" fill="currentColor" aria-label="Cellular">
-          <rect x="0.5" y="8.2" width="2.5" height="3.3" rx="0.7"/>
-          <rect x="4.5" y="5.8" width="2.5" height="5.7" rx="0.7"/>
-          <rect x="8.5" y="3.2" width="2.5" height="8.3" rx="0.7"/>
-          <rect x="12.5" y="0.6" width="2.5" height="10.9" rx="0.7"/>
-        </svg>
-        <svg width="13" height="10" viewBox="0 0 16 12" fill="currentColor" aria-label="Wi-Fi">
-          <path d="M8 9.4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm-3.3-2a4.9 4.9 0 0 1 6.6 0l1.1-1.2a6.6 6.6 0 0 0-8.8 0l1.1 1.2zm-2.5-2.6a8.5 8.5 0 0 1 11.6 0L15 3.6a10.2 10.2 0 0 0-14 0l1.2 1.2z"/>
-        </svg>
-        <span>${pct}</span>
-        <svg width="20" height="10.5" viewBox="0 0 23 11.5" fill="none" aria-label="Battery">
-          <rect x="0.8" y="1.2" width="18.6" height="9" rx="2.5" stroke="currentColor" stroke-width="1.25"/>
-          <rect x="2.4" y="2.8" width="13.2" height="5.8" rx="1.2" fill="currentColor"/>
-          <path d="M21 3.8v3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-      </span>`,
+      // MagicOS Bottom Quick-Action Pill Icons (ref_02 & ref_05)
+      qpAsk: `<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="2.5" width="13" height="15" rx="2.4"/><circle cx="10" cy="9.5" r="2.3"/><path d="M11.6 11.1l1.8 1.8"/></svg>`,
+      qpTrans: `<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h6M6 4v1.5M4 9.5c1.5-.8 3-2.3 4-4M4.8 6.8c.7 1 1.7 2 2.8 2.6"/><path d="M11.2 15.5l2.7-7 2.7 7M12.1 13.2h3.6"/></svg>`,
+      qpImg: `<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="3.4" width="14.4" height="13.2" rx="2.4"/><circle cx="7.2" cy="7.6" r="1.2" fill="currentColor" stroke="none"/><path d="M3.5 14l4-4 3 3 2.5-2.5 3.5 3.5"/></svg>`,
+      qpScan: `<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="M3 7V4.5A1.5 1.5 0 0 1 4.5 3H7M13 3h2.5A1.5 1.5 0 0 1 17 4.5V7M17 13v2.5a1.5 1.5 0 0 1-1.5 1.5H13M7 17H4.5A1.5 1.5 0 0 1 3 15.5V13"/><line x1="6" y1="10" x2="14" y2="10"/></svg>`,
+      qpCal: `<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.2" width="14" height="12.6" rx="2.3"/><path d="M6.5 2.5v2.8M13.5 2.5v2.8M3 8.2h14"/></svg>`,
+      // MagicOS Top-Right Full-Screen Status Bar — pixel-matched to reference/elements/el_02_status_bar_right.png
+      statusRightGlobal: (pct) => {
+        const num = String(pct).replace("%", "");
+        const mid = "batMask_" + (++svgUid);
+        return `<span class="global-status-right">
+          <svg width="17" height="13" viewBox="0 0 24 18" fill="none" aria-label="Wi-Fi">
+            <path d="M2.0 5.7C4.8 3.0 8.2 1.7 12 1.7s7.2 1.3 10 4.0l-2.0 2.0C17.8 5.5 15.1 4.4 12 4.4S6.2 5.5 4.0 7.7L2.0 5.7Z" fill="currentColor"/>
+            <path d="M5.5 9.2C7.3 7.5 9.6 6.6 12 6.6s4.7.9 6.5 2.6l-2.0 2.0C15.2 9.9 13.7 9.3 12 9.3S8.8 9.9 7.5 11.2L5.5 9.2Z" fill="currentColor"/>
+            <path d="M9.0 12.7c.9-.8 1.9-1.2 3-1.2s2.1.4 3 1.2L12 15.9l-3-3.2Z" fill="currentColor"/>
+            <path d="M19.3 10.6l2.1 2.2h-4.2l2.1-2.2Z" fill="currentColor"/>
+            <path d="M19.3 16.1l2.1-2.2h-4.2l2.1 2.2Z" fill="currentColor"/>
+          </svg>
+          <svg width="19" height="13" viewBox="0 0 26 18" fill="currentColor" aria-label="4G">
+            <text x="0.2" y="8.4" font-size="9.0" font-weight="700" font-family="sans-serif" letter-spacing="-0.4">4G</text>
+            <rect x="2.2" y="13.0" width="2.9" height="3.2" rx="0.9"/>
+            <rect x="6.7" y="10.7" width="2.9" height="5.5" rx="0.9"/>
+            <rect x="11.2" y="8.1" width="2.9" height="8.1" rx="0.9"/>
+            <rect x="15.7" y="5.4" width="2.9" height="10.8" rx="0.9"/>
+            <rect x="20.2" y="2.6" width="2.9" height="13.6" rx="0.9"/>
+          </svg>
+          <svg width="19" height="13" viewBox="0 0 26 18" fill="currentColor" aria-label="5G">
+            <text x="0.2" y="8.4" font-size="9.0" font-weight="700" font-family="sans-serif" letter-spacing="-0.4">5G</text>
+            <rect x="2.2" y="13.0" width="2.9" height="3.2" rx="0.9"/>
+            <rect x="6.7" y="10.7" width="2.9" height="5.5" rx="0.9"/>
+            <rect x="11.2" y="8.1" width="2.9" height="8.1" rx="0.9"/>
+            <rect x="15.7" y="5.4" width="2.9" height="10.8" rx="0.9"/>
+            <rect x="20.2" y="2.6" width="2.9" height="13.6" rx="0.9"/>
+          </svg>
+          <svg width="27" height="14" viewBox="0 0 36 18" fill="none" aria-label="Battery ${num}%">
+            <defs>
+              <mask id="${mid}">
+                <rect x="0.6" y="1.2" width="31.0" height="15.6" rx="5.0" fill="white"/>
+                <text x="16.1" y="13.1" text-anchor="middle" font-size="11.8" font-weight="700" font-family="sans-serif" fill="black" letter-spacing="-0.4">${num}</text>
+              </mask>
+            </defs>
+            <rect x="0.6" y="1.2" width="31.0" height="15.6" rx="5.0" fill="currentColor" mask="url(#${mid})"/>
+            <path d="M33.0 6.2a2.2 2.8 0 0 1 0 5.6V6.2Z" fill="currentColor"/>
+          </svg>
+        </span>`;
+      },
     };
 
     const SCENES = {
       budget: {
         statusTime: "02:14 11月11日周三",
-        battery: "81%",
+        battery: "100%",
         title: "季度项目资源计划",
         authorName: "张文弟",
         authorTime: "今天修改",
@@ -1524,45 +1923,54 @@
 
     const FLOW_STEPS = [
       {
-        id: "step1", num: "环节 1", badge: "白色正常态",
-        title: "伴随态开启 · 初始待命",
-        desc: "左侧飞书云文档正常浏览，右侧 YOYO 伴随栏初始待命；整屏状态栏 5G / Wi-Fi / 电量位于屏幕右上角，输入框左钮透明。",
+        id: "step1", num: "环节 1", badge: "白色正常态 · 初始",
+        title: "伴随态初始待命（对话前）",
+        desc: "左侧飞书云文档正常浏览；右侧 YOYO 伴随欢迎与文档快捷建议；整屏右上角显示新版 Wi-Fi + 4G/5G + 100 电池，输入框左钮透明。",
         shellMode: "normal",
       },
       {
         id: "step2", num: "环节 2", badge: "白色正常态 · 第 1 轮",
-        title: "直接提问「扩展第一段」· 生成改写对比",
-        desc: "第 1 轮对话：用户发出「扩展第一段」，YOYO 输出扩写前/后对比，右下为停止生成钮，左侧文档保持浏览态。",
+        title: "直接提问「扩展第一段」· 改写对比",
+        desc: "第 1 轮对话：用户发出「扩展第一段」，YOYO 流式输出扩写前/后对比，右下为停止生成圆钮，左钮透明。",
         shellMode: "normal",
       },
       {
-        id: "step3", num: "环节 3", badge: "灰色定帧页 · 承接第 1 轮",
-        title: "进入定帧问屏（保留第 1 轮对话上下文）",
-        desc: "点击左下透明按钮进入定帧问屏，左侧蒙灰膜 + 蓝框；右侧切为「AI 伴随中」并完整保留第 1 轮上下文。",
+        id: "step3", num: "环节 3", badge: "灰色定帧页 · 未选区",
+        title: "进入定帧页（对话前/承接第 1 轮上下文）",
+        desc: "按定帧真机样式：顶部渐变胶囊「试试圈选文字或物体」、底部快捷胶囊排、右侧保留第 1 轮对话 + 新版 4 按钮 + 「识别屏幕」胶囊。",
+        shellMode: "frozen",
+        softFrozen: true,
+      },
+      {
+        id: "step4a", num: "环节 4A", badge: "灰色定帧页 · 划字选区",
+        title: "方式一：划选第一段文字 + 浮出工具条",
+        desc: "第一段形成白色矩形挖洞 + 蓝光标条与上下水滴把手 +「AI解读 复制 全选 翻译 分享 搜索」；右侧保留第 1 轮 + 输入框上方待发引用条。",
         shellMode: "frozen",
       },
       {
-        id: "step4", num: "环节 4", badge: "灰色定帧页 · 承接第 1 轮",
-        title: "定帧划选第一段 · 输入框上方预览引用",
-        desc: "左侧划选第一段并浮出工具条；右侧继续保留第 1 轮上下文，输入框上方出现待发送选文引用条。",
+        id: "step4b", num: "环节 4B", badge: "灰色定帧页 · 区域圈选",
+        title: "方式二：8 控点白色取景框圈选 + 局部截图发送",
+        desc: "完整复刻真机圈选态：四角 L 标+四边中点白框 +「翻译 分享」+ 深灰 ✕/⋮；右侧 ↻/✕ 双圆钮 + 局部截图缩略图 + 分离式透明彩光左钮与浅蓝胶囊。",
         shellMode: "frozen",
+        softFrozen: true,
       },
       {
         id: "step5", num: "环节 5", badge: "灰色定帧页 · 第 2 轮生成中",
         title: "引用选文追问「扩写详细计划」（上文上滚）",
-        desc: "第 2 轮紧接上文：顶部仍可见第 1 轮尾部，下方发出选文引用卡 + 「扩写详细计划」，YOYO 流式生成中。",
+        desc: "第 2 轮紧接上文：顶部柔隐保留第 1 轮尾部与新版 4 按钮，下方发出引用卡 +「扩写详细计划」，YOYO 流式生成中（右下停止钮）。",
         shellMode: "frozen",
       },
       {
-        id: "step6", num: "环节 6", badge: "灰色定帧页 · 第 2 轮待确认",
-        title: "输出详细计划 · 请求二次确认",
-        desc: "第 2 轮生成完毕，YOYO 输出完整详细计划并追问「要按这版写入文档吗？」，左侧仍保持定帧选区（写入前）。",
+        id: "step6", num: "环节 6", badge: "灰色定帧页 · 第 2 轮对话后",
+        title: "输出详细方案并请求确认（对话后定帧态）",
+        desc: "对齐定帧对话后参考图：左侧保持定帧顶部提示与底部快捷胶囊；右侧完整输出详细计划 + 写入确认追问 + 新版 4 按钮 +「识别屏幕」胶囊。",
         shellMode: "frozen",
+        softFrozen: true,
       },
       {
-        id: "step7", num: "环节 7", badge: "白色正常态 · 第 3 轮写入完成",
-        title: "确认写入并退出定帧 · 保留上文并刷新文档",
-        desc: "第 3 轮紧承第 2 轮确认追问：用户确认「好的，按这版写入文档」，左侧退出定帧并更新第一段，右侧保留完整上下文与回执。",
+        id: "step7", num: "环节 7", badge: "白色正常态 · 第 3 轮完成",
+        title: "确认写入并退出定帧 · 原文档更新",
+        desc: "第 3 轮承接第 2 轮确认追问（顶部可见确认句与 4 按钮），用户确认写入后左侧退出定帧刷新第一段并弹「页面内容已更新」轻提示。",
         shellMode: "normal",
       },
     ];
@@ -1575,7 +1983,9 @@
       const isFrozen = stepMeta.shellMode === "frozen";
       const isEn = sceneKey === "aurora_en";
 
-      const showSelection = stepId === "step4" || stepId === "step5" || stepId === "step6";
+      const isTextSel = stepId === "step4a" || stepId === "step5" || modeOrStep === "frozen";
+      const isRegionLasso = stepId === "step4b";
+      const showFrozenChromePills = (stepId === "step3" || (stepId === "step6" && modeOrStep !== "frozen"));
       const isUpdatedDoc = stepId === "step7";
 
       const railItemsHTML = RAIL_KEYS.map((rk, idx) => `
@@ -1607,6 +2017,16 @@
         </div>
       `;
 
+      const voiceSplitLasso = (label) => `
+        <div class="yoyo-voice-split">
+          <span class="voice-split-circle">${SVG.honorTouchSparkleColor()}</span>
+          <div class="voice-split-blue-pill">
+            <span class="voice-center-label" style="margin-right:16px;">${label}</span>
+            <span class="voice-kbd-bare">${SVG.keyboard}</span>
+          </div>
+        </div>
+      `;
+
       const feedbackRow = `
         <div class="yoyo-feedback-row">
           <span class="yoyo-sq-btn">${SVG.copyRects}</span>
@@ -1616,7 +2036,8 @@
         </div>
       `;
 
-      // Reusable turn blocks from the SAME continuous conversation
+      const scanScreenPill = `<div class="glass-scan-pill">${SVG.scanScreen}<span>${isEn ? "Scan Screen" : "识别屏幕"}</span></div>`;
+
       const turn1HTML = (streaming) => `
         <div class="yoyo-user-bubble" ${ed}>${s.normal.userBubble}</div>
         <div class="yoyo-sec-title">${s.normal.beforeLabel}</div>
@@ -1680,10 +2101,13 @@
         </div>
       `;
 
-      const frozenHeader = `
+      const frozenHeader = (withRefresh) => `
         <div class="yoyo-header">
           <div class="yoyo-brand" style="font-size:18px;font-weight:700;">${s.frozen.headerTitle}</div>
-          <span class="glass-circle-close">${SVG.closeX}</span>
+          <div class="yoyo-header-actions">
+            ${withRefresh ? `<span class="glass-circle-close">${SVG.refreshCircle}</span>` : ""}
+            <span class="glass-circle-close">${SVG.closeX}</span>
+          </div>
         </div>
       `;
 
@@ -1699,9 +2123,23 @@
         rightContentHTML = `
           ${normalHeader}
           <div class="yoyo-body">
-            <div class="yoyo-idle-hint">${isEn
-              ? "Ready to assist with your current Lark Doc. Hold to speak, or tap the bottom-left Ask-Screen icon to freeze and select text."
-              : "已识别当前飞书文档《" + s.title + "》。可直接按住说话提出修改意见，或点击左下角透明按钮进入定帧问屏选字。"}</div>
+            <div class="yoyo-greet-title">${isEn ? "Good afternoon, ready to edit~" : "下午好，已读取当前文档~"}</div>
+            <div class="yoyo-doc-card">
+              <div class="yoyo-doc-card-head"><span>飞书云文档 · 在线协作</span><span>刚刚同步</span></div>
+              <div class="yoyo-doc-card-main">《${s.title}》</div>
+              <div class="yoyo-doc-card-foot"><span>已定位 2 个章节</span><span class="yoyo-doc-card-cta">${isEn ? "Summarize" : "快速解读"}</span></div>
+            </div>
+            <div class="yoyo-other-label">${isEn ? "Quick Actions" : "其他功能"}</div>
+            <div class="yoyo-suggest-row">
+              <span class="yoyo-suggest-icon">✨</span>
+              <span style="flex:1;">${isEn ? "Expand the budget breakdown in section 1" : "扩展「预算与资源」第一段，细化预算用途"}</span>
+              <span style="opacity:.65;">→</span>
+            </div>
+            <div class="yoyo-suggest-row">
+              <span class="yoyo-suggest-icon">📋</span>
+              <span style="flex:1;">${isEn ? "Extract action items and owners into a table" : "按交付说明梳理负责人分工与复盘节点"}</span>
+              <span style="opacity:.65;">→</span>
+            </div>
           </div>
           <div class="yoyo-footer">
             ${serviceRow}
@@ -1720,20 +2158,19 @@
           </div>
         `;
       } else if (stepId === "step3") {
-        // Enter Frozen Ask-Screen: KEEP Turn 1 intact!
         rightContentHTML = `
-          ${frozenHeader}
+          ${frozenHeader(false)}
           <div class="yoyo-body">
             ${turn1HTML(false)}
           </div>
           <div class="yoyo-footer">
+            ${scanScreenPill}
             ${voiceCapsule(s.frozen.holdSpeak, false)}
           </div>
         `;
-      } else if (stepId === "step4") {
-        // Selected paragraph on Frozen screen: KEEP Turn 1 intact + show pending draft quote bar above voice capsule!
+      } else if (stepId === "step4a") {
         rightContentHTML = `
-          ${frozenHeader}
+          ${frozenHeader(false)}
           <div class="yoyo-body">
             ${turn1HTML(false)}
           </div>
@@ -1745,10 +2182,29 @@
             ${voiceCapsule(s.frozen.holdSpeak, false)}
           </div>
         `;
-      } else if (stepId === "step5") {
-        // Turn 2 streaming: full thread [Turn 1 + Turn 2 partial] scrolled to bottom so Turn 1 tail stays visible!
+      } else if (stepId === "step4b") {
         rightContentHTML = `
-          ${frozenHeader}
+          ${frozenHeader(true)}
+          <div class="yoyo-body scrolled">
+            ${turn1HTML(false)}
+            <div class="yoyo-turn-sep"></div>
+            <div class="yoyo-crop-thumb">
+              <div class="ct-h">${s.h1}</div>
+              <div class="ct-p">${s.targetParagraph}</div>
+            </div>
+            <div class="yoyo-user-bubble" ${ed}>${s.frozen.userBubble}</div>
+            <div class="yoyo-star-badge">${SVG.yoyoStarOrbit}</div>
+            <div class="yoyo-reply-card" ${ed}>${s.frozen.aiLead}<br/>${s.frozen.aiBody.slice(0, 86)}…</div>
+            <div class="yoyo-disclaimer">${s.frozen.disclaimer}</div>
+            ${feedbackRow}
+          </div>
+          <div class="yoyo-footer">
+            ${voiceSplitLasso(isEn ? "Hold to speak" : "按住 说话")}
+          </div>
+        `;
+      } else if (stepId === "step5") {
+        rightContentHTML = `
+          ${frozenHeader(false)}
           <div class="yoyo-body scrolled">
             ${turn1HTML(false)}
             ${turn2PartialHTML()}
@@ -1758,19 +2214,18 @@
           </div>
         `;
       } else if (stepId === "step6") {
-        // Turn 2 complete: full thread [Turn 1 + Turn 2 complete] scrolled to bottom (matches reference image_2 while keeping Turn 1 above!)
         const isDirectFrozen = modeOrStep === "frozen";
         rightContentHTML = `
-          ${frozenHeader}
+          ${frozenHeader(false)}
           <div class="yoyo-body ${isDirectFrozen ? "" : "scrolled"}">
             ${isDirectFrozen ? turn2CompleteHTML.replace('<div class="yoyo-turn-sep"></div>', '') : turn1HTML(false) + turn2CompleteHTML}
           </div>
           <div class="yoyo-footer">
+            ${isDirectFrozen ? "" : scanScreenPill}
             ${voiceCapsule(s.frozen.holdSpeak, false)}
           </div>
         `;
       } else if (stepId === "step7") {
-        // Turn 3 confirmed & written back: full thread [Turn 1 + Turn 2 complete + Turn 3 confirm] scrolled to bottom so Turn 2 confirm prompt stays visible above Turn 3!
         rightContentHTML = `
           ${normalHeader}
           <div class="yoyo-body scrolled">
@@ -1785,21 +2240,67 @@
         `;
       }
 
-      const targetParaHTML = isUpdatedDoc
-        ? `<span class="feishu-updated-span" ${ed}>${s.frozen.aiBody}</span>`
-        : `<span class="sel-cutout-box">
-             <span class="cursor-bar start"></span>
-             <span class="sel-highlight-span" ${ed}>${s.targetParagraph}</span>
-             <span class="cursor-bar end"></span>
-           </span>`;
+      const section1HTML = isRegionLasso
+        ? `
+          <div class="region-crop-box">
+            <span class="rc-corner tl"></span><span class="rc-corner tr"></span>
+            <span class="rc-corner bl"></span><span class="rc-corner br"></span>
+            <span class="rc-mid t"></span><span class="rc-mid b"></span>
+            <span class="rc-mid l"></span><span class="rc-mid r"></span>
+            <h2 class="feishu-h2 first" style="margin-top:0;" ${ed}>${s.h1}</h2>
+            <div class="feishu-p" style="margin-bottom:0;" ${ed}>${s.targetParagraph}</div>
+          </div>
+          <div class="region-action-pill">
+            <span>${isEn ? "Translate" : "翻译"}</span>
+            <span>${isEn ? "Share" : "分享"}</span>
+          </div>
+        `
+        : `
+          <h2 class="feishu-h2 first" ${ed}>${s.h1}</h2>
+          <div class="feishu-p">
+            ${isUpdatedDoc
+              ? `<span class="feishu-updated-span" ${ed}>${s.frozen.aiBody}</span>`
+              : `<span class="sel-cutout-box">
+                   <span class="cursor-bar start"></span>
+                   <span class="sel-highlight-span" ${ed}>${s.targetParagraph}</span>
+                   <span class="cursor-bar end"></span>
+                 </span>`}
+          </div>
+          ${isTextSel ? `<div class="sel-mini-dash"></div>
+          <div class="magicos-sel-pill">
+            <span class="ai-read-item">${SVG.aiSparkleDual}<span>${s.toolbarItems[0]}</span></span>
+            ${s.toolbarItems.slice(1).map(t => `<span>${t}</span>`).join("")}
+          </div>` : ""}
+        `;
 
       const updatedToastHTML = isUpdatedDoc
         ? `<div class="feishu-updated-pill"><span style="color:#4ade80;">✓</span><span>${isEn ? "Document updated" : "页面内容已更新"}</span></div>`
         : "";
 
+      const frozenTopHintHTML = showFrozenChromePills
+        ? `<div class="frozen-hint-pill"><span>${isEn ? "Try circling text or objects" : "试试圈选文字或物体"}</span></div>`
+        : "";
+
+      const frozenBottomPillsHTML = showFrozenChromePills
+        ? `<div class="frozen-bottom-pills">
+            <span class="frozen-qpill">${SVG.qpAsk}<span>${isEn ? "Ask Screen" : "屏幕问答"}</span><span style="font-size:10px;opacity:.6;">⌃</span></span>
+            <span class="frozen-qpill">${SVG.qpTrans}<span>${isEn ? "Translate" : "帮我翻译"}</span></span>
+            <span class="frozen-qpill">${SVG.qpImg}<span>${isEn ? "Extract Image" : "提取原图"}</span></span>
+            <span class="frozen-qpill">${SVG.qpScan}<span>${isEn ? "Scan Doc" : "文档扫描"}</span></span>
+            <span class="frozen-qpill">${SVG.qpCal}<span>${isEn ? "Schedule" : "创建日程"}</span></span>
+            <span class="frozen-qpill"><span>${isEn ? "Select All" : "全选"}</span></span>
+          </div>`
+        : "";
+
+      const leftSysBtns = isRegionLasso
+        ? `<span class="frozen-sys-btn left dark">${SVG.sysCloseWhite}</span>
+           <span class="frozen-sys-btn right dark">${SVG.sysMoreV}</span>`
+        : `<span class="frozen-sys-btn left">${SVG.sysBack}</span>
+           <span class="frozen-sys-btn right">${SVG.sysMoreV}</span>`;
+
       return `
         <div class="device-inner">
-          <!-- Full-Screen System Status Bar: Time top-left, 5G + Wi-Fi + Battery top-right of ENTIRE screen -->
+          <!-- Full-Screen System Status Bar: Time top-left, MagicOS Wi-Fi + 4G/5G + Pill Battery at ENTIRE screen top-right -->
           <div class="global-status-bar">
             <span class="global-status-left">${s.statusTime}</span>
             ${SVG.statusRightGlobal(s.battery)}
@@ -1809,10 +2310,9 @@
             <div class="normal-aura"></div>
             <div class="frozen-veil"></div>
             ${updatedToastHTML}
-
-            <!-- Floating MagicOS Ask-Screen System Buttons (only visible in Frozen Mode) -->
-            <span class="frozen-sys-btn left">${SVG.sysBack}</span>
-            <span class="frozen-sys-btn right">${SVG.sysMoreV}</span>
+            ${frozenTopHintHTML}
+            ${leftSysBtns}
+            ${frozenBottomPillsHTML}
 
             <div class="pad-status-spacer ${showRail ? "with-rail" : ""}"></div>
 
@@ -1847,15 +2347,9 @@
                     </div>
                     ${calloutHTML}
 
-                    <h2 class="feishu-h2 first" ${ed}>${s.h1}</h2>
-                    <div class="feishu-p">${targetParaHTML}</div>
-                    ${showSelection ? `<div class="sel-mini-dash"></div>
-                    <div class="magicos-sel-pill">
-                      <span class="ai-read-item">${SVG.aiSparkleDual}<span>${s.toolbarItems[0]}</span></span>
-                      ${s.toolbarItems.slice(1).map(t => `<span>${t}</span>`).join("")}
-                    </div>` : ""}
+                    ${section1HTML}
 
-                    <h2 class="feishu-h2" style="margin-top:${showSelection ? "28px" : isUpdatedDoc ? "22px" : "56px"};" ${ed}>${s.h2}</h2>
+                    <h2 class="feishu-h2" style="margin-top:${isTextSel || isRegionLasso ? "26px" : isUpdatedDoc ? "22px" : "56px"};" ${ed}>${s.h2}</h2>
                     <p class="feishu-p" ${ed}>${s.secondParagraph}</p>
                     ${tableHTML}
                   </article>
@@ -1904,7 +2398,7 @@
       btnCompare.classList.toggle("active", currentView === "compare");
 
       stepBar.classList.toggle("active", currentView === "flow" || isStep);
-      stepBar.innerHTML = `<button type="button" class="step-chip ${currentView === "flow" ? "active" : ""}" data-step="flow">全部 7 步总览</button>` +
+      stepBar.innerHTML = `<button type="button" class="step-chip ${currentView === "flow" ? "active" : ""}" data-step="flow">全部 8 步总览</button>` +
         FLOW_STEPS.map(st => `<button type="button" class="step-chip ${currentView === st.id ? "active" : ""}" data-step="${st.id}">${st.num} · ${st.title}</button>`).join("");
       stepBar.querySelectorAll(".step-chip").forEach(b => {
         b.addEventListener("click", () => { stopDemo(); currentView = b.dataset.step; render(); });
@@ -1925,8 +2419,9 @@
       if (viewId === "frozen") return "device-shell mode-frozen";
       const st = FLOW_STEPS.find(x => x.id === viewId);
       if (!st) return "device-shell mode-normal";
-      const extra = st.id === "step3" ? " tl-nosel" : "";
-      return `device-shell mode-${st.shellMode}${extra}`;
+      const noSel = (st.id === "step3" || st.id === "step6") ? " tl-nosel" : "";
+      const soft = st.softFrozen ? " frozen-soft" : "";
+      return `device-shell mode-${st.shellMode}${soft}${noSel}`;
     }
 
     function render() {

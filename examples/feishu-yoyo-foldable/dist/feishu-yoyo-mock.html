@@ -337,27 +337,29 @@
 
     .yoyo-disclaimer {
       font-size: 11.2px;
-      color: rgba(255, 255, 255, 0.35);
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.34);
+      letter-spacing: 0.015em;
       margin-top: 2px;
     }
 
-    /* 4 Frosted Rounded-Square Feedback Buttons (Frozen Mode) */
+    /* 4 MagicOS Squircle Feedback Buttons matching el_03_reply_footer.png */
     .yoyo-feedback-row {
       display: flex;
       align-items: center;
-      gap: 9px;
-      margin-top: 1px;
+      gap: 10px;
+      margin-top: 2px;
     }
 
     .yoyo-sq-btn {
-      width: 33px;
-      height: 30px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.105);
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.13);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: rgba(255, 255, 255, 0.68);
+      color: rgba(255, 255, 255, 0.78);
     }
 
     .yoyo-footer {
@@ -672,11 +674,342 @@
     }
 
 
+
+    /* Soft pink-purple-blue frosted border for non-text-selected Frozen Mode (ref_02 & ref_05) */
+    .device-shell.mode-frozen.frozen-soft .left-pane {
+      border: 2.5px solid rgba(226, 232, 240, 0.55);
+      box-shadow:
+        inset 10px 0 22px -6px rgba(244, 114, 182, 0.35),
+        inset 0 10px 22px -8px rgba(167, 139, 250, 0.32),
+        inset -12px 0 24px -6px rgba(96, 175, 255, 0.42),
+        inset 0 -14px 24px -6px rgba(96, 175, 255, 0.45),
+        0 0 14px rgba(147, 197, 253, 0.25);
+    }
+
+    /* Dark translucent frosted system circles for Region-Lasso Mode (ref_04) */
+    .frozen-sys-btn.dark {
+      background: rgba(92, 96, 106, 0.56);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Top-center dark capsule with gradient text: "试试圈选文字或物体" (ref_02 & ref_05) */
+    .frozen-hint-pill {
+      position: absolute;
+      top: 34px;
+      left: calc(50% + 16px);
+      transform: translateX(-50%);
+      z-index: 27;
+      height: 34px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: rgba(56, 58, 66, 0.88);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .frozen-hint-pill span {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, #ff8b6a 0%, #f5b4d6 45%, #8bbdff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Bottom horizontal floating quick-action capsules on Frozen Page (ref_02 & ref_05) */
+    .frozen-bottom-pills {
+      position: absolute;
+      left: 36px;
+      right: 26px;
+      bottom: 20px;
+      z-index: 27;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%);
+    }
+
+    .frozen-qpill {
+      flex-shrink: 0;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: rgba(248, 249, 251, 0.94);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.6px;
+      font-weight: 500;
+      color: #1f2329;
+    }
+
+    /* Right-side "识别屏幕" frosted pill above voice bar (ref_02 & ref_05) */
+    .glass-scan-pill {
+      height: 33px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.34),
+        inset -1px -1px 0 rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.92);
+      width: fit-content;
+    }
+
+    /* Right Header Dual Glass Circles (↻ + ✕ in ref_04) */
+    .yoyo-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* Region Lasso 8-Handle White Viewfinder Box (ref_04) */
+    .region-crop-box {
+      position: relative;
+      z-index: 25;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: -10px -14px 10px;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85), 0 8px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    /* 4 White Rounded L-Corner Handles */
+    .rc-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: #ffffff;
+      border-style: solid;
+      border-width: 0;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
+      pointer-events: none;
+    }
+    .rc-corner.tl { top: -2px; left: -2px; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 6px; }
+    .rc-corner.tr { top: -2px; right: -2px; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 6px; }
+    .rc-corner.bl { bottom: -2px; left: -2px; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 6px; }
+    .rc-corner.br { bottom: -2px; right: -2px; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 6px; }
+
+    /* 4 White Edge Midpoint Drag Bars */
+    .rc-mid {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 99px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+    .rc-mid.t { top: -2px; left: 50%; transform: translateX(-50%); width: 18px; height: 3px; }
+    .rc-mid.b { bottom: -2px; left: 50%; transform: translateX(-50%); width: 18px; height: 3px; }
+    .rc-mid.l { left: -2px; top: 50%; transform: translateY(-50%); width: 3px; height: 18px; }
+    .rc-mid.r { right: -2px; top: 50%; transform: translateY(-50%); width: 3px; height: 18px; }
+
+    /* Region Lasso Action Pill ("翻译 分享" in ref_04) */
+    .region-action-pill {
+      position: relative;
+      z-index: 26;
+      margin-top: 4px;
+      height: 36px;
+      padding: 0 18px;
+      border-radius: 18px;
+      background: rgba(235, 238, 242, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1f2329;
+    }
+
+    /* Right-aligned Cropped Region Thumbnail in Chat (ref_04) */
+    .yoyo-crop-thumb {
+      align-self: flex-end;
+      width: 96px;
+      border-radius: 13px;
+      background: #ffffff;
+      padding: 8px 9px;
+      color: #1f2329;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.32);
+      overflow: hidden;
+    }
+    .yoyo-crop-thumb .ct-h {
+      font-size: 7.8px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      color: #1f2329;
+    }
+    .yoyo-crop-thumb .ct-p {
+      font-size: 6.8px;
+      line-height: 1.45;
+      color: #374151;
+    }
+
+    /* YOYO Orbital Star Icon above AI reply card (ref_04) */
+    .yoyo-star-badge {
+      display: inline-flex;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: -4px;
+    }
+
+    .yoyo-reply-card {
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.94);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Separated Bottom Input Bar for Region-Lasso Active Mode (ref_04) */
+    .yoyo-voice-split {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .voice-split-circle {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.24),
+        0 4px 12px rgba(0, 0, 0, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .voice-split-blue-pill {
+      flex: 1;
+      height: 50px;
+      border-radius: 999px;
+      background: linear-gradient(100deg, rgba(114, 152, 232, 0.62) 0%, rgba(100, 178, 224, 0.68) 58%, rgba(118, 200, 222, 0.72) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.42),
+        0 6px 16px rgba(15, 23, 42, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 14px;
+    }
+
+    .voice-split-blue-pill .voice-kbd-bare {
+      position: absolute;
+      right: 10px;
+      margin-right: 0;
+    }
+
+    /* Welcome & Suggestion Cards (matching ref_02 visual grammar for Step 1) */
+    .yoyo-greet-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .yoyo-doc-card {
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .yoyo-doc-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.76);
+    }
+    .yoyo-doc-card-main {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+    .yoyo-doc-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.70);
+    }
+    .yoyo-doc-card-cta {
+      background: rgba(255, 255, 255, 0.92);
+      color: #1f2329;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .yoyo-other-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 4px;
+    }
+
+    .yoyo-suggest-row {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.6px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .yoyo-suggest-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(125, 211, 252, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12px;
+    }
+
     /* Continuous chat thread scrolling (keeps previous turns visible at top with soft fade) */
     .yoyo-body.scrolled {
       justify-content: flex-end;
-      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.72) 12%, #000 22%, #000 100%);
-      mask-image: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.72) 12%, #000 22%, #000 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.85) 6%, #000 11%, #000 100%);
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.85) 6%, #000 11%, #000 100%);
     }
 
     .yoyo-body.scrolled > * {
@@ -1317,7 +1650,7 @@
       <div class="ctrl-group">
         <span class="ctrl-label">显示状态</span>
         <div class="seg-tabs">
-          <button id="btnFlow" type="button" class="seg-btn">全流程分镜 (7步)</button>
+          <button id="btnFlow" type="button" class="seg-btn">全流程分镜 (8步)</button>
           <button id="btnNormal" type="button" class="seg-btn">白色正常态</button>
           <button id="btnFrozen" type="button" class="seg-btn">灰色定帧页</button>
           <button id="btnCompare" type="button" class="seg-btn">双态对比</button>
@@ -1362,53 +1695,119 @@
   <script>
     const ASSETS = {"author_avatar":"data:image/webp;base64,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","fab_docx":"data:image/webp;base64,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","rail_base":"data:image/webp;base64,UklGRiYBAABXRUJQVlA4TBkBAAAvNcALELegoG0byfcjOP5MWxpDobht20h2evff/RdNwzQAgDS4S7PI/6+RfL74n+Ja/Dzboz/QmB0A9E+1oVbm+mRTqxFCBRIg6oV/8Bm5ok44ciNJkbKHebqa/v/VoYaqWThG9J+R2zaOFHm272naG/DHVNPORdU2eShPxeVVDmcYzHlKLNWkaXlo08w8zF8JzYodN3NhttGWkghQOyJXA4eFpAJUIVTAZRnJAF0H3C0inUHr4SkD+pFFE0XkaLbHOVHEjQNTPxKxNiyvuOqWiJVj+lHoNFHELpAYUhdSr0j9iLF3DfHe9cKenLbveUZN0mnfJ5YRmnJ1RG4FRvv2mYdIS83DXwGpVUlqBRRabaVWdqFdxL9SAAA=","rail_cal":"data:image/webp;base64,UklGRvIBAABXRUJQVlA4TOUBAAAvNcALECfDoG0jSe6stAyOP83/SoMg26ZzuL/q3bZtJEj03H/0+fdf6cltJEmKtDUHz8zgv10vMkpHMx3H/kMAYPwGPC0TEzdmwbQ1BXEdxEVMTDgzxSKqyEAFWa0Pfh6VbRJEVmW4EvUaqCAD2/tfHo9pXJy+fayxiulnSHBeBk6amGMPI2CAQE2UISuZQ0MCAAWMHELgzQQhWOAAQKgg5lFbfSgH4CNBVDvSZza6VF9oUQGWbNumnflsxXmObdvJim2j/514POdGnxH9Z+Q2kiIP4wl238A/JiRyRaOQS9THuybjsOath4UkrdUzKishUVvOjlxtRTuKtQW6rYQAPyo41XBqyl/strWnKzKzV7KTiXcFW96smHYBELuQFkcoC1MWLA1D6MsNjVIfhJqywKq5MRiXjl34dA2dB1IDpM19wpWkLji/goikF8iYm+n4OJd2BwlIcVx3+ze9uJYsbXQVhzbpOgmA/1VW7E8EoGtH2s4C4H204i0EZLekvRSeuYWnFMNHFjwNQfhZks7gXdIK5M1tDkD6UiWz5edqHVLmJqHrpSzsn8DAw/lyFJrNFagMhxqlPAwumuuvaqPdA5Ccl7ndrcogSYenr/c3v+wb4tRXyakvoENfW6e+7A79RfxXAgA=","rail_contacts":"data:image/webp;base64,UklGRvABAABXRUJQVlA4TOQBAAAvNUAMEB/DoG0jSW7vQ3D8mW5pEGTbdA73V73btpEkiZo97/zLP8z/ym0kSYp0NUcL2j3678z7gupxd/x7FAAQAHAfAJ1kjshkTiV/KoBEnvKULgoIk0OdNNDhSGYynuRgtjPQMgZIJIi/RyYhgdLAMFoCgRWiHoSF/yfM+LGYMQoZJkfn+B8S62JzbWExA+DNmIHnlEZEe3T1055UBl48xQLMqGuH63XAkerodjvqCLBs2zYdnYfYLsd2cso2o7Li/rfi4Z57i58R/Z8A+Bd1DT+6smhSONNGxObyu1DDIho/KuIEmmg2p4rS2UDzS6LEkPVWDA8yl8SIsKFXiB2CnhBxggMhsgQXQqwQnAlxz9Z2CDGpMT2BmEdMQY0cPtUfWKnUEsMxaFfRuCITwahg6lHSSZhAKxVYFo3W90D/smUUA46vh4VNXM8MpmDsHOrbgLcMwktTa2dsnzicc3Hkm93CFhpvp6JDM5J3aKOR98vI/uwzUOKIGKMYFpH2QdG5Qq2Vzd9E6qxT06kiYkVmemkgfXIGAPAZOR1YgdWdR55rGtoT5PtGNa1y2qHqI+f2HVGaF54TNbg90kyQe4bGw69IM+RX+E46/Io0Up3bAg1c82oHieC6zqUSAnKpM6Tvwp8Z","rail_docs":"data:image/webp;base64,UklGRkQCAABXRUJQVlA4TDgCAAAvNUAMEHfjNrZtVTn7fnf/4R9qpFQyaiB3OW24jWzbafZ+PGQuphWVqtLUglKsq9q2VWU9tz+lCtXJQAJauB7ZjiPZVpXBHUJwXxECCZGgry0Gd/3u/3PDr3JCfN8OIntsB7M51pgSmUZKfXwEciVxqtRQvD80AyswkAIDAgTyxwFAQDSMTBKXh8XlfjwpxfH3AOmTUXpHlJzm/2l3D0udFm9eU3rVOAAgJCJKQc4BQKREEAAIkSP4RlYKH2n9cbH4/ckyKT/8Ja2ftH+vvz8x6wvHSEiGb+HKn+t0HF26apW0baKquyqlEofE/yUqu36YVfUARFakDSEUSFkFkVLWKfxAXCn+4EbKH6VQQCbvmolKKQQ/gkdw55nj8WerH5w+cP6e2zlAytPbtW+YK2M3FzuYANZt28ab5ENsp7Z9aruNahup8f/f2xyVjxH9V+O2bURl6jX1FcY/prenR36vfO9biZikvXWu3Ziwgxeeh5i4DZ6C3CZPUW7nb3Z270RyXMXVlJ14J2r8OMehmuPLG6Tr01/xId3li6NKytdu1ZU/CXzNn7w7R6RrGhrrq4PKRzJNQ/BRb62qqn6orGlbT3YAsJrVhHoANbSiI5JtAKIpDcG6PiAbUZDqBk6LllSkHXiNz9kyNcBu0hbp5INZifCgwJhXIAmSlgUiQxILkuUOiVVCSekajLoIOVy0nW/aIJj7+CS7uCbcBtUzMaG6Po7hGY9BZ+ZKRbT8WksrXtv8ks/4n2QA","rail_minutes":"data:image/webp;base64,UklGRmgCAABXRUJQVlA4TFsCAAAvNcAJEN/DOJKkNr1AkYHyj1Fvh0uCINumc7i/6h21jSRIzuy9DsDxB3o75biRJEXarDmGH/Od/zadB8zYXXnt1wEAgvi2KWFK8qE+JbnTYwJx/jAnI5OxBAwQHgwwrManipISUxSXlMmbATE5M43A5BhpFY7BZJgc/TFgADBUIDBokGGYa7QHoAXoDxcqgAbEAoZhTqEIbwYUXuM7j+yGwQQYoNDGnilOxInfex6uhiuMoMbtcV+MYWJlGM3/CUcZOXL1RPXE7WwpI8czrt4WZwLYsm0Zkk732LZt23aesW3b+PzMvNkYPUb0fwLw/xl9HRUEmX0kR9IC7WiOunoLrJAxmpdiAqqA9vxA8owKqgNpi8KWQFqTbATQPoWr3pgXbat/rO/MX02SQnQcAGil3u6fGwqXYkOm1oF0muP90ilpRwHnQtFlyfLHpRJMHHtGyd0rWj/8UUvhJ7ZI9tXZ3rWcmcXOR7fICYFKxCBJzlqWPTFAEUn2u7VRWI4UyvPR9fQ8o/HUJXZBkoE+2XRIPPOLaUx02aWwF+mUZ6OCIyuGAbjuS5JRJluICVe0bjshqc8yhEsla0UzrSsvbkB6l9I2kUfx4n30uK0Yjt7SzzAACTWL/PIgSolqkEvrzLNLBKkaMwCcvEYD6BFdxU3acuA8TZK9yTCfSbpQQut8tFu3Rg6lG0IWBOl4t1XCfc/EBgNqbH2Ad8ak7nyQauq+M13Y9gFUmerhwzhFsukW9jJTJwBcKU1d+QIjHD6ENKSOpKoL0bAzR45vwaf3qXA9Pd86hfXhfDMa/5gA","rail_msg":"data:image/webp;base64,UklGRpgCAABXRUJQVlA4TIwCAAAvNcALEHfkIJJkV5ndT85ZCv5VIIFCQeZubTBqI8mRe1f3jyCOP7wNN64jyVaV2YO7EwP5F0Hx5345Zx1Hsq0q58p3/5ALeRIfa1bu9u4/cX73NQ56AtpSYyZrO8UCY7NsRDEYZa0r0ZXWlbW1j3QVQ49B/vFIl3M/jI5+k4SNAPdI6t3G5AKH1ukSJGQDQFQQuVuoyBN1hiiqiXqRCT0tckGAARME/AVtyhRKkAGBBkUUAqwDAhcakBM9hSkkCqgFUkY2CAAhP0gBCqSAGBOFQWEqIcbcH8NsPyEMm47f12V6/ZMB/xWuWvSb09l+450x/LlsfSHGWMEACmZMFAQAigkUJvgCggX+gl/wUkXeckfsIQ+9kW/BS+0LBzgPQjIVX5qjoYhkalPt8ko7RLEVP9rv6XVvWEn+5OfjHDfX18Sbd08+nFJJvX7H7WzXBtC3bTufvLOVl23bNb61vGy+2Vq29Vfv2HO/v099jOj/BLB/UK0zJS012aVSlC2vwcujdtXkmJTiKvHzmLsLrUpQ5Xs4uTNbnqWBQyt1kuzNHNxglGJq5PBajYxqLrFAQg6XGUyEmdql8CY1Kp9LzgCpWmXVg9xcugNTKC8HUyevGNMhoWcgPDE5OvgH0XF47/iCiLp68gQww4YXRYxrpz8kAyosiEc/FObFjAjyMakZ0r9ME1eUSsiMAG5/ELIQfQJ6SbD4AGOYQwIrB8xgNr4JcUHaHEa8EVgRbR70SjG3kGZB7xSW5KFMY7YYvZQSxhzQ4gOU0DLkkqRv4+QpxM4XKZ3TQ0uAO0ZOAPChFdI+A2aWV8VaVvGb6zZer1E2nwHYhz2COFMI+7zdjWn9XimMsZebi8h51Mgj+6cE","rail_vc":"data:image/webp;base64,UklGRiwBAABXRUJQVlA4TCABAAAvNcAKEC+hoG0bybufwPFHelcaBNk2ncP9Va/GbdtIdpK1Y///z8tMJElSFMvMDv//qXWnb90xxN2WAACxMPoPWfRF0wgcpBhQfBdSBPHRw04gykUe/YUfDkQKHCAQgOgpnIXtyx3MdlhKj5rdHZH1OIvCbQCwaZMUkzIzw/9HmgTFTZIj+s/AbSNF3mPGzh+KH6VV4wG8aQV32eFaLoG6O2y7A53RVkA3tG2gkbBAM+c53NiqH7Um0Zyaa4+Ya8RMwNpz85xi9oFlR9WOML1svmvM1ndoqarKAWIUeyExO99EvWbIFwJQ+wTpBQapxXRSu9FJfCcczP4j2xSyPzQT3FgNSgOJPg588nClHFOi8qQ3daXgqkpcFZCp2v44TQE=","rail_work":"data:image/webp;base64,UklGRkIBAABXRUJQVlA4TDYBAAAvNQAMEI+goJEUZ+kgAP9Gv9gYCkVt20DtNgYXf5T7Rm0jSc3/Ze8xGc3T6INin0KAgPYBq2oRW8SA/4MdIlNH4R8CAXT6a/LBkSRJbTR4ZAah/z/XTUOvuUb0n4EjSYkahxN0ljfIv3QuJYf2ZoBeNm1Nt9LR3oDkvT3cntHeQFRtL04r2hskr+3VaUZ7Y7+xN8PtHe2NRWmmK2hvLDabDe2NtRPURh3am3dSA1xCezNMFInDOEUZLcg2i8380CyKvbvmsHdgJ5sEkWC3Z+jUGBxexB9WqOAJfWcREVmN1jygBs/8el6c6z1rqAGmMfFywcvD+XDrSHJfp420woRHFvAR2ofm7K6O7C7WTmadGtoJZakBS3lYKsdSVJZ6kywFyyqxLCDJ2pIsO+kWQbqxcG5HP9YJ","sb_avatar":"data:image/webp;base64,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","sb_plus":"data:image/webp;base64,UklGRsoBAABXRUJQVlA4TL4BAAAvM8AMEE+hoG0byb3DcPx5vqVBkG3TOdxf9QratpG83cfg+BO9q5IAABLcvdn/ESSG0DhAokmsXQUJzkpEMeIEMZ5HtjBAoqhW5YYCcAQCglMQPMCSQcsjBz9EMHCKgAJhV1SkRy/+iLGj7vY0Z0KWJMmqQh3c3e2SOOx/i9fPk9+I/jtwG0mRvHwMTW8I/8Ol0Rsvt7f7/bZdjnuNenTmidwlmXeq6x+VWI79aj5rJZf1p4LBRcp+Mvw2f7/mdzjZSS2XQWlPcH288j/M63EFz5KmYNMq/jytDZiWP09GodQySsqeDuDcDiWX9hkGxW90wfkdSi/vMy6fImskqfPSpwnWRSEEo1BpGUE/3wGbkK97OnULPsgGx/zYxrVV4MSp6E2v6ORZYBYKQNEneWCRl3QJXtW9kDSyetiH6sIOvawxJnWYYJy1wrAOQ6yytvjW4Ytt1g3NnHhQuOTERxO3rDt+efFQYs344R5HnIs4D4nyQss4sRQnZuPkRowcnMfO9XDEupaaEqd2RamRcWpxlJofpbdE6WHVeuWsbK+M0pOj9P4/Z8bIjflF0Syz6NQ2M63SM9Nq3GuE/+ASAA==","sb_search":"data:image/webp;base64,UklGRhICAABXRUJQVlA4TAYCAAAvK8AKEI/CoG0jSZ5n744/0yOwpaGobSPJM7PHc/kjXBh13DaSI7Fm/b42/0zdXbmNJEmRduAYVFAvzn+rTn/GgY7vnj0UDIJAQez1R0GWRBtxjZ1EjAYcZQhTISgWMDF+hSoo0pIId/qlHD2jQrW5UIkSCEQJ0n63dT8X85Qq2MW7YQb+fx1ki8xYQcQAgDRhhBDjD+QF1CpWYlUmMCEwWIRKFEkdAJDFL4mo/wDotm0bb2LUtmPeU5u3yYrx/o+jc+r+jOj/BMgf2mX3Lvq9t8fdpeiHlQ66TK7fpj9mroPyJmLnthlfa7fG8Xpi5a4YfVhNOpFSbssDNNNG2wCDI5lcXAdoJUzmAC7DMvV8E7ivGpQ6wKUTZaYB7BscAIOwqJeBYVnlusCR6AN3wIrqFHgQyzzwrNoDVk1cFxoVzQWQNJEd4ETTh5qzOQCONT1oi+0KsKh5g5bRGbCgeQRKNpvAoWYXOLV5AmKaJWDLZLYOb6KN1sEXLc6BdZVcAusGM+9AQZcGmFcFH4AXMbwBmhlF8BqoxS0ir0BjOTDNzAPAmpieNAHu8m7c7Pk7oz5lIukWo92dg5Wzjac6E33KRBL3I1PX1jzgUyZS3R9O9xKXlAd8ykSkvPLcGPe2XRARSXnAp2xEpHJyvLiQj8nElAdaRSt9ygO5zyKpFoPQp5FiLiT/jQ==","tb_left":"data:image/webp;base64,UklGRuYBAABXRUJQVlA4TNkBAAAv88ASEMegoI2kqPcKwQX+lSAEHwratpG87X4Qx5/Q4TkEbdvG/dCcP4ej2nY1kWw178/8luADPKAApYihRwFdDlWIc2/FxSGPP/FJTML3N5/9oo6k6zGdI6tkQRbsCrrDnu8zj4CFhntvDCDItp22+Wa2w5H2v1Oj9PT0XW5E/x24beNIsr17vZdkZl5g/1VQ/x4NQOO7P5dMBqRJDXdlKodKyw7N28D09qXOi8aHtshrlmTipAztEcfoSy6SVO5UiUhOQimOKsGYGY5HV8hin0hBQupKGilNsrJHkobgN2NhdQeHEhGJFFut7fGAQv1mxA/KRLGlaADMPLGpCuDMEbfXNU6AdolaDM/n4AvSx1GL4WbMbfHjavZ1fewA9VH04mmMMc+ZOUfeAev96A7Y+1H9CNrbhAZX8/JeBO1NghN/b4P2OuHB9bC8YL0JAbixipMBJlWOqAjjRdQm9A0px/11dyXyWgj3fgSs/57WrRYKX/NqxmXmYt1qXoLeRmUYeliNj1CMVbAT+CLMY1IRoNPYIz9KjTHTo9VcAjtqzRmRcx5zg6mAlFIT4RxwiaKkJuxcfxNmrr/LMGTdAu1cvxLrN5zHZnjXdJzz2p1zXqN1yvr3n5/9WAA=","tb_left_no_toc":"data:image/webp;base64,UklGRlYBAABXRUJQVlA4TEkBAAAvncASEGdgkG2k3v2TvL/iexBk23Qi97c8gaTNxtO8f8CpCQCkYfUvQhh+Ukz1GgFwe8CFg48GPlqhr03iw00H3Ni2XTUX783lY2IyUiKacIoU+wIYNaChApVACSrBVvbNfefcq1Cjieg/A7eNFGUhx7dHc/MG+VtUPnZaKS/DJG/PfZv3254HezXKT5IbvdhstOXByuKc5E7XXYvXmbY9yCy2Sa4zWxtd9/knJaIqpWKNIDHyrukL9aQ47KHbl8Q8KRRMLpYMBZOHrcEnAWU4AFBVR4Cq4ghQlR0CrJJDgFWYBvy4YRWmAUMPrNw8YGCElZsHC9uxQIWaiYHaJAbuQCGEfj7YhZEfdwRk6ImADYwBsGE7APqn4g3hqrzBbckZ3JbccUhmvAlMtTIFylYkMBFcIZxF2DT1yqSpe4SfX5I6m/+A/waKAAA=","tb_right":"data:image/webp;base64,UklGRuIDAABXRUJQVlA4TNUDAAAvTcESEG/EIJKkRg18ThLev0myCYJsm07k/pZ31EiSI0XVmudCWP4cz5TrSLJVhb2Gu1v+sZABAThfrkc2/701AEACuCdEiRMDiVOhTp1TKQ+fQfXPDEC1yAJQLQAMSNUSR40oSLTazAGq1dgDBOGVMQLLKKQZIYhECv+AUqUKIKKNBAQiARKABKCGhBpTEAZCYXB3CzHydqmE/B3EGGsSAAAAEBABAA1klAAACAjCIETgASvUAnVkAAkAWAAm+1YugYtjlRzrBlsQyqoIAHuBLAe9OmS/Ss7+kh0YVYNwdcnn+TukXdteSJK9tm3btm3b3vGszf7RO6WtpCv1afdN1V2piP5DchvJkURV7/iZ3FP3mBdU/kfb4NFFUZR6m//BoBa+6ABsprP1sHOoMV3v8HRdZ1c6YEf1r5GbSv660lnlGpfhK2vUlyMJln1ALOWK1/g9wf9DOV5Xv7o7qP4bHTHlVMoPvSAkeyg317oSl1Kh4WfA4/IFcXjLhmu7qv9GgHhmU2eM99V2LWgZmKJcgPfFnObLXFpvAZyaIgFNdh2AbdV8GUtvB7BOQioBejVTO/Ft35bj9y4/ednhXYayGGBV+DQWoNDIqGU7nxHWZjP59gjYJxHKgNLp8vhXJwDMaCVwM9JnAuVNYKUWfi+6DyGMduH6H/3RBurX5c3tjK4OvM7vX/ppQnN9+3aT3WUWcCnqSHTAbOXyNb53IXsXtBnxiVYCB6MqdbjYdMb7ZmRFqynfNWwDpkdlgUKx8Z7nfL5qsETYksGsW4RmnWoWGBHVCMCqNe4hwOmxFX22L2eeZl8Cfd9w5dqhhvDBYhRhA6taJ1Ab+YAKcEo13wQ4VlMJslH1BkAWoOYcQE+EwapTHPMCqFRzEmB1yCyXFd96BoAswGs8zQkfTO2F5HIQoE9CrFX8KeBTj6cBVni9Cx9M7V0SyySivbebN19E9P9jJGeBu0MkYtpfbSIfgRdTJXK6P8xEbgNWqjQT+Qw8+ZYe7QGOSGrkXgCj0qMfF2GDpBIG6goBvbx4eFgQ8uxl4Pf4ackmgns41y8vwn5jkqCS5fdPz9773tAVyn//NOXEDTfARcw/Uz5Fv5U4v81bPgANfpt3m5i6o8KsW9bFMFcitPgFwBoROgC7RJR2My6iwi2wMcyVDE17DLA1B5CyotbMq/GwM1Ue/SThnuDrpQ5fl76K8gbFkojZyPALXuIqyRWxJInRzx0DJK+kRCLzD7j5ol1HL97wlR1V71YcrJiteQRWKDcrhmWd4bwJVkjqq253kKJOUmBDBvmykjL7779/5BIA","yoyo_bg":"data:image/webp;base64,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","yoyo_orb":"data:image/webp;base64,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"};
 
-    // Exact pixel-traced MagicOS & System SVG Icons
+    // Pixel-faithful MagicOS & System SVG Icons (aligned to reference/elements/el_01..03 & ref_04)
+    let svgUid = 0;
     const SVG = {
-      // Exact Honor MagicOS Swirl + 4-Point Sparkle + Pointing Hand icon (traced 1:1 from hand_icon_zoom.png)
+      // Honor MagicOS Swirl + 4-Point Sparkle + Pointing Hand (white stroke for normal/integrated bar)
       honorTouchSparkle: `<svg width="25" height="26" viewBox="0 0 28 29" fill="none">
         <path d="M9.6 15.8C5.9 15.2 3.8 12.9 3.8 10.1C3.8 6.4 8.2 3.8 14.2 3.8C17.2 3.8 19.8 4.4 21.5 5.4" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/>
         <path d="M16.8 7.5C20.4 7.9 22.8 9.9 22.8 12.4C22.8 14.3 21.4 15.8 19.3 16.5" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/>
         <path d="M10.4 7.1L11.2 9.1L13.2 9.9L11.2 10.7L10.4 12.7L9.6 10.7L7.6 9.9L9.6 9.1L10.4 7.1Z" fill="currentColor"/>
         <path d="M14.2 20.6V13.4C14.2 12.3 15.0 11.6 16.0 11.6C17.0 11.6 17.8 12.3 17.8 13.4V18.2H22.0C23.4 18.2 24.4 19.2 24.4 20.6V22.5C24.4 25.1 22.3 27.0 19.6 27.0H17.3C15.3 27.0 13.8 25.9 12.6 24.2L11.3 22.4C10.7 21.6 11.0 20.5 11.9 20.1C12.6 19.8 13.4 20.0 14.2 20.6Z" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>`,
+      // Pink-Purple-Cyan gradient active Ask-Screen gesture icon (ref_04 bottom-left transparent circle)
+      honorTouchSparkleColor: () => {
+        const gid = "htGrad_" + (++svgUid);
+        return `<svg width="24" height="25" viewBox="0 0 28 29" fill="none">
+          <defs>
+            <linearGradient id="${gid}" x1="3" y1="4" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff8da1"/>
+              <stop offset="50%" stop-color="#b49bff"/>
+              <stop offset="100%" stop-color="#60d5ff"/>
+            </linearGradient>
+          </defs>
+          <path d="M9.6 15.8C5.9 15.2 3.8 12.9 3.8 10.1C3.8 6.4 8.2 3.8 14.2 3.8C17.2 3.8 19.8 4.4 21.5 5.4" stroke="url(#${gid})" stroke-width="1.9" stroke-linecap="round"/>
+          <path d="M16.8 7.5C20.4 7.9 22.8 9.9 22.8 12.4C22.8 14.3 21.4 15.8 19.3 16.5" stroke="url(#${gid})" stroke-width="1.9" stroke-linecap="round"/>
+          <path d="M10.4 7.1L11.2 9.1L13.2 9.9L11.2 10.7L10.4 12.7L9.6 10.7L7.6 9.9L9.6 9.1L10.4 7.1Z" fill="url(#${gid})"/>
+          <path d="M14.2 20.6V13.4C14.2 12.3 15.0 11.6 16.0 11.6C17.0 11.6 17.8 12.3 17.8 13.4V18.2H22.0C23.4 18.2 24.4 19.2 24.4 20.6V22.5C24.4 25.1 22.3 27.0 19.6 27.0H17.3C15.3 27.0 13.8 25.9 12.6 24.2L11.3 22.4C10.7 21.6 11.0 20.5 11.9 20.1C12.6 19.8 13.4 20.0 14.2 20.6Z" stroke="url(#${gid})" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      },
       closeX: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`,
+      refreshCircle: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>`,
+      scanScreen: `<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.8" width="14" height="14.4" rx="2.6"/><path d="M10 6.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" fill="currentColor" stroke="none"/></svg>`,
+      yoyoStarOrbit: `<svg width="20" height="18" viewBox="0 0 24 20" fill="none"><path d="M11.2 2.4l1.6 4.7 4.7 1.6-4.7 1.6-1.6 4.7-1.6-4.7-4.7-1.6 4.7-1.6 1.6-4.7z" fill="currentColor"/><path d="M17.2 2.2l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5.5-1.4z" fill="currentColor"/><path d="M4.2 13.8c1.5 1.3 5.2.9 9.2-.9 4-1.8 6.4-4.1 5.6-5.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/></svg>`,
       grid4: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55"><rect x="2" y="2" width="4.6" height="4.6" rx="1.2"/><rect x="9.4" y="2" width="4.6" height="4.6" rx="1.2"/><rect x="2" y="9.4" width="4.6" height="4.6" rx="1.2"/><rect x="9.4" y="9.4" width="4.6" height="4.6" rx="1.2"/></svg>`,
       chevDown: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 5.5 6-5.5"/></svg>`,
       stopSquare: `<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><rect x="2.2" y="2.2" width="11.6" height="11.6" rx="2.6"/></svg>`,
       keyboard: `<svg width="24" height="18" viewBox="0 0 26 19" fill="none"><rect x="1.5" y="1.5" width="23" height="16" rx="3" stroke="currentColor" stroke-width="1.9"/><circle cx="6" cy="6.2" r="1.05" fill="currentColor"/><circle cx="9.5" cy="6.2" r="1.05" fill="currentColor"/><circle cx="13" cy="6.2" r="1.05" fill="currentColor"/><circle cx="16.5" cy="6.2" r="1.05" fill="currentColor"/><circle cx="20" cy="6.2" r="1.05" fill="currentColor"/><circle cx="6" cy="9.8" r="1.05" fill="currentColor"/><circle cx="9.5" cy="9.8" r="1.05" fill="currentColor"/><circle cx="13" cy="9.8" r="1.05" fill="currentColor"/><circle cx="16.5" cy="9.8" r="1.05" fill="currentColor"/><circle cx="20" cy="9.8" r="1.05" fill="currentColor"/><line x1="7.5" y1="13.8" x2="18.5" y2="13.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
       quoteForward: `<svg class="yoyo-quote-arrow" width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M11.6 3.6l5.6 5.4-5.6 5.4v-3.3H10c-3.3 0-5.7 1.3-7.3 3.8.5-4.6 3.3-7.6 8.3-7.9h.6V3.6z"/></svg>`,
-      copyRects: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.2"/><path d="M5.5 15.5H4.8A1.8 1.8 0 0 1 3 13.7V4.8A1.8 1.8 0 0 1 4.8 3h8.9a1.8 1.8 0 0 1 1.8 1.8v.7"/></svg>`,
-      speakerMute: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6.5 9H3v6h3.5L11 19V5z"/><path d="M3.5 3.5l17 17"/><path d="M15.5 9.5c1.2 1.2 1.2 3.8 0 5"/></svg>`,
-      thumbUp: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5.5a2.5 2.5 0 0 0-2.5-2.5L7.5 11v9h9.8a2 2 0 0 0 2-1.6l1.1-7A2 2 0 0 0 18.4 9H14z"/><path d="M7.5 20H4.5A1.5 1.5 0 0 1 3 18.5v-6A1.5 1.5 0 0 1 4.5 11h3"/></svg>`,
-      thumbDown: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v3.5A2.5 2.5 0 0 0 12.5 21l4-8V4H6.7a2 2 0 0 0-2 1.6l-1.1 7A2 2 0 0 0 5.6 15H10z"/><path d="M16.5 4h3A1.5 1.5 0 0 1 21 5.5v6a1.5 1.5 0 0 1-1.5 1.5h-3"/></svg>`,
-      sysBack: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 18l-6-6 6-6"/></svg>`,
-      sysMoreV: `<svg width="20" height="20" viewBox="0 0 24 24" fill="#111827"><circle cx="12" cy="6" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="12" cy="18" r="1.75"/></svg>`,
+      // 4 MagicOS Reply Footer Icons — pixel-matched to reference/elements/el_03_reply_footer.png
+      copyRects: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4.4" y="7.6" width="11.6" height="11.6" rx="2.8"/>
+        <path d="M8.3 7.6V6.8A2.8 2.8 0 0 1 11.1 4.0h5.7a2.8 2.8 0 0 1 2.8 2.8v5.7a2.8 2.8 0 0 1-2.8 2.8h-.8"/>
+      </svg>`,
+      speakerMute: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.4 8.0L14.9 4.9C15.7 4.4 16.7 5.0 16.7 5.9V13.8"/>
+        <path d="M16.7 17.8V18.1C16.7 19.0 15.7 19.6 14.9 19.1L10.2 15.6H7.5A2.3 2.3 0 0 1 5.2 13.3V10.7A2.3 2.3 0 0 1 7.5 8.4H8.4"/>
+        <path d="M4.4 4.4L19.6 19.6"/>
+      </svg>`,
+      thumbUp: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7.5 11.4C5.4 11.9 4.4 13.6 4.6 15.7C4.8 17.7 6.2 19.1 8.2 19.3"/>
+        <path d="M8.4 18.8C7.5 17.3 7.4 13.8 8.0 11.8C8.4 10.4 9.5 9.5 10.4 8.4C11.4 7.1 12.1 5.3 13.0 4.5C13.8 3.8 15.1 4.0 15.4 5.1C15.7 6.3 15.0 8.2 14.5 9.3H17.7C19.1 9.3 20.0 10.3 19.8 11.6C19.7 12.1 19.4 12.5 19.1 12.9C19.6 13.3 19.7 14.2 19.3 14.9C19.1 15.3 18.8 15.6 18.5 15.8C18.9 16.3 18.9 17.2 18.4 17.8C18.0 18.3 17.5 18.6 17.0 18.7C16.8 19.4 16.1 19.8 15.0 19.8H10.6C9.5 19.8 8.8 19.5 8.4 18.8Z"/>
+      </svg>`,
+      thumbDown: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="rotate(180 12 12)">
+          <path d="M7.5 11.4C5.4 11.9 4.4 13.6 4.6 15.7C4.8 17.7 6.2 19.1 8.2 19.3"/>
+          <path d="M8.4 18.8C7.5 17.3 7.4 13.8 8.0 11.8C8.4 10.4 9.5 9.5 10.4 8.4C11.4 7.1 12.1 5.3 13.0 4.5C13.8 3.8 15.1 4.0 15.4 5.1C15.7 6.3 15.0 8.2 14.5 9.3H17.7C19.1 9.3 20.0 10.3 19.8 11.6C19.7 12.1 19.4 12.5 19.1 12.9C19.6 13.3 19.7 14.2 19.3 14.9C19.1 15.3 18.8 15.6 18.5 15.8C18.9 16.3 18.9 17.2 18.4 17.8C18.0 18.3 17.5 18.6 17.0 18.7C16.8 19.4 16.1 19.8 15.0 19.8H10.6C9.5 19.8 8.8 19.5 8.4 18.8Z"/>
+        </g>
+      </svg>`,
+      sysBack: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 18l-6-6 6-6"/></svg>`,
+      sysCloseWhite: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`,
+      sysMoreV: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="12" cy="18" r="1.75"/></svg>`,
       aiSparkleDual: `<svg width="15" height="15" viewBox="0 0 20 20" fill="#111827"><path d="M9.2 2.2l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8 1.8-5.2z"/><path d="M16.2 1.8l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7.7-1.9z"/></svg>`,
       tocGray: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2b2f36" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="margin-left:12px;"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><circle cx="8" cy="9.5" r="1" fill="#2b2f36" stroke="none"/><line x1="11" y1="9.5" x2="16.5" y2="9.5"/><circle cx="8" cy="14.5" r="1" fill="#2b2f36" stroke="none"/><line x1="11" y1="14.5" x2="16.5" y2="14.5"/></svg>`,
-      statusRightGlobal: (pct) => `<span class="global-status-right">
-        <span class="status-5g-tag">5G</span>
-        <svg width="13" height="10" viewBox="0 0 16 12" fill="currentColor" aria-label="Cellular">
-          <rect x="0.5" y="8.2" width="2.5" height="3.3" rx="0.7"/>
-          <rect x="4.5" y="5.8" width="2.5" height="5.7" rx="0.7"/>
-          <rect x="8.5" y="3.2" width="2.5" height="8.3" rx="0.7"/>
-          <rect x="12.5" y="0.6" width="2.5" height="10.9" rx="0.7"/>
-        </svg>
-        <svg width="13" height="10" viewBox="0 0 16 12" fill="currentColor" aria-label="Wi-Fi">
-          <path d="M8 9.4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm-3.3-2a4.9 4.9 0 0 1 6.6 0l1.1-1.2a6.6 6.6 0 0 0-8.8 0l1.1 1.2zm-2.5-2.6a8.5 8.5 0 0 1 11.6 0L15 3.6a10.2 10.2 0 0 0-14 0l1.2 1.2z"/>
-        </svg>
-        <span>${pct}</span>
-        <svg width="20" height="10.5" viewBox="0 0 23 11.5" fill="none" aria-label="Battery">
-          <rect x="0.8" y="1.2" width="18.6" height="9" rx="2.5" stroke="currentColor" stroke-width="1.25"/>
-          <rect x="2.4" y="2.8" width="13.2" height="5.8" rx="1.2" fill="currentColor"/>
-          <path d="M21 3.8v3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-      </span>`,
+      // MagicOS Bottom Quick-Action Pill Icons (ref_02 & ref_05)
+      qpAsk: `<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="2.5" width="13" height="15" rx="2.4"/><circle cx="10" cy="9.5" r="2.3"/><path d="M11.6 11.1l1.8 1.8"/></svg>`,
+      qpTrans: `<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h6M6 4v1.5M4 9.5c1.5-.8 3-2.3 4-4M4.8 6.8c.7 1 1.7 2 2.8 2.6"/><path d="M11.2 15.5l2.7-7 2.7 7M12.1 13.2h3.6"/></svg>`,
+      qpImg: `<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="3.4" width="14.4" height="13.2" rx="2.4"/><circle cx="7.2" cy="7.6" r="1.2" fill="currentColor" stroke="none"/><path d="M3.5 14l4-4 3 3 2.5-2.5 3.5 3.5"/></svg>`,
+      qpScan: `<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="M3 7V4.5A1.5 1.5 0 0 1 4.5 3H7M13 3h2.5A1.5 1.5 0 0 1 17 4.5V7M17 13v2.5a1.5 1.5 0 0 1-1.5 1.5H13M7 17H4.5A1.5 1.5 0 0 1 3 15.5V13"/><line x1="6" y1="10" x2="14" y2="10"/></svg>`,
+      qpCal: `<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.2" width="14" height="12.6" rx="2.3"/><path d="M6.5 2.5v2.8M13.5 2.5v2.8M3 8.2h14"/></svg>`,
+      // MagicOS Top-Right Full-Screen Status Bar — pixel-matched to reference/elements/el_02_status_bar_right.png
+      statusRightGlobal: (pct) => {
+        const num = String(pct).replace("%", "");
+        const mid = "batMask_" + (++svgUid);
+        return `<span class="global-status-right">
+          <svg width="17" height="13" viewBox="0 0 24 18" fill="none" aria-label="Wi-Fi">
+            <path d="M2.0 5.7C4.8 3.0 8.2 1.7 12 1.7s7.2 1.3 10 4.0l-2.0 2.0C17.8 5.5 15.1 4.4 12 4.4S6.2 5.5 4.0 7.7L2.0 5.7Z" fill="currentColor"/>
+            <path d="M5.5 9.2C7.3 7.5 9.6 6.6 12 6.6s4.7.9 6.5 2.6l-2.0 2.0C15.2 9.9 13.7 9.3 12 9.3S8.8 9.9 7.5 11.2L5.5 9.2Z" fill="currentColor"/>
+            <path d="M9.0 12.7c.9-.8 1.9-1.2 3-1.2s2.1.4 3 1.2L12 15.9l-3-3.2Z" fill="currentColor"/>
+            <path d="M19.3 10.6l2.1 2.2h-4.2l2.1-2.2Z" fill="currentColor"/>
+            <path d="M19.3 16.1l2.1-2.2h-4.2l2.1 2.2Z" fill="currentColor"/>
+          </svg>
+          <svg width="19" height="13" viewBox="0 0 26 18" fill="currentColor" aria-label="4G">
+            <text x="0.2" y="8.4" font-size="9.0" font-weight="700" font-family="sans-serif" letter-spacing="-0.4">4G</text>
+            <rect x="2.2" y="13.0" width="2.9" height="3.2" rx="0.9"/>
+            <rect x="6.7" y="10.7" width="2.9" height="5.5" rx="0.9"/>
+            <rect x="11.2" y="8.1" width="2.9" height="8.1" rx="0.9"/>
+            <rect x="15.7" y="5.4" width="2.9" height="10.8" rx="0.9"/>
+            <rect x="20.2" y="2.6" width="2.9" height="13.6" rx="0.9"/>
+          </svg>
+          <svg width="19" height="13" viewBox="0 0 26 18" fill="currentColor" aria-label="5G">
+            <text x="0.2" y="8.4" font-size="9.0" font-weight="700" font-family="sans-serif" letter-spacing="-0.4">5G</text>
+            <rect x="2.2" y="13.0" width="2.9" height="3.2" rx="0.9"/>
+            <rect x="6.7" y="10.7" width="2.9" height="5.5" rx="0.9"/>
+            <rect x="11.2" y="8.1" width="2.9" height="8.1" rx="0.9"/>
+            <rect x="15.7" y="5.4" width="2.9" height="10.8" rx="0.9"/>
+            <rect x="20.2" y="2.6" width="2.9" height="13.6" rx="0.9"/>
+          </svg>
+          <svg width="27" height="14" viewBox="0 0 36 18" fill="none" aria-label="Battery ${num}%">
+            <defs>
+              <mask id="${mid}">
+                <rect x="0.6" y="1.2" width="31.0" height="15.6" rx="5.0" fill="white"/>
+                <text x="16.1" y="13.1" text-anchor="middle" font-size="11.8" font-weight="700" font-family="sans-serif" fill="black" letter-spacing="-0.4">${num}</text>
+              </mask>
+            </defs>
+            <rect x="0.6" y="1.2" width="31.0" height="15.6" rx="5.0" fill="currentColor" mask="url(#${mid})"/>
+            <path d="M33.0 6.2a2.2 2.8 0 0 1 0 5.6V6.2Z" fill="currentColor"/>
+          </svg>
+        </span>`;
+      },
     };
 
     const SCENES = {
       budget: {
         statusTime: "02:14 11月11日周三",
-        battery: "81%",
+        battery: "100%",
         title: "季度项目资源计划",
         authorName: "张文弟",
         authorTime: "今天修改",
@@ -1524,45 +1923,54 @@
 
     const FLOW_STEPS = [
       {
-        id: "step1", num: "环节 1", badge: "白色正常态",
-        title: "伴随态开启 · 初始待命",
-        desc: "左侧飞书云文档正常浏览，右侧 YOYO 伴随栏初始待命；整屏状态栏 5G / Wi-Fi / 电量位于屏幕右上角，输入框左钮透明。",
+        id: "step1", num: "环节 1", badge: "白色正常态 · 初始",
+        title: "伴随态初始待命（对话前）",
+        desc: "左侧飞书云文档正常浏览；右侧 YOYO 伴随欢迎与文档快捷建议；整屏右上角显示新版 Wi-Fi + 4G/5G + 100 电池，输入框左钮透明。",
         shellMode: "normal",
       },
       {
         id: "step2", num: "环节 2", badge: "白色正常态 · 第 1 轮",
-        title: "直接提问「扩展第一段」· 生成改写对比",
-        desc: "第 1 轮对话：用户发出「扩展第一段」，YOYO 输出扩写前/后对比，右下为停止生成钮，左侧文档保持浏览态。",
+        title: "直接提问「扩展第一段」· 改写对比",
+        desc: "第 1 轮对话：用户发出「扩展第一段」，YOYO 流式输出扩写前/后对比，右下为停止生成圆钮，左钮透明。",
         shellMode: "normal",
       },
       {
-        id: "step3", num: "环节 3", badge: "灰色定帧页 · 承接第 1 轮",
-        title: "进入定帧问屏（保留第 1 轮对话上下文）",
-        desc: "点击左下透明按钮进入定帧问屏，左侧蒙灰膜 + 蓝框；右侧切为「AI 伴随中」并完整保留第 1 轮上下文。",
+        id: "step3", num: "环节 3", badge: "灰色定帧页 · 未选区",
+        title: "进入定帧页（对话前/承接第 1 轮上下文）",
+        desc: "按定帧真机样式：顶部渐变胶囊「试试圈选文字或物体」、底部快捷胶囊排、右侧保留第 1 轮对话 + 新版 4 按钮 + 「识别屏幕」胶囊。",
+        shellMode: "frozen",
+        softFrozen: true,
+      },
+      {
+        id: "step4a", num: "环节 4A", badge: "灰色定帧页 · 划字选区",
+        title: "方式一：划选第一段文字 + 浮出工具条",
+        desc: "第一段形成白色矩形挖洞 + 蓝光标条与上下水滴把手 +「AI解读 复制 全选 翻译 分享 搜索」；右侧保留第 1 轮 + 输入框上方待发引用条。",
         shellMode: "frozen",
       },
       {
-        id: "step4", num: "环节 4", badge: "灰色定帧页 · 承接第 1 轮",
-        title: "定帧划选第一段 · 输入框上方预览引用",
-        desc: "左侧划选第一段并浮出工具条；右侧继续保留第 1 轮上下文，输入框上方出现待发送选文引用条。",
+        id: "step4b", num: "环节 4B", badge: "灰色定帧页 · 区域圈选",
+        title: "方式二：8 控点白色取景框圈选 + 局部截图发送",
+        desc: "完整复刻真机圈选态：四角 L 标+四边中点白框 +「翻译 分享」+ 深灰 ✕/⋮；右侧 ↻/✕ 双圆钮 + 局部截图缩略图 + 分离式透明彩光左钮与浅蓝胶囊。",
         shellMode: "frozen",
+        softFrozen: true,
       },
       {
         id: "step5", num: "环节 5", badge: "灰色定帧页 · 第 2 轮生成中",
         title: "引用选文追问「扩写详细计划」（上文上滚）",
-        desc: "第 2 轮紧接上文：顶部仍可见第 1 轮尾部，下方发出选文引用卡 + 「扩写详细计划」，YOYO 流式生成中。",
+        desc: "第 2 轮紧接上文：顶部柔隐保留第 1 轮尾部与新版 4 按钮，下方发出引用卡 +「扩写详细计划」，YOYO 流式生成中（右下停止钮）。",
         shellMode: "frozen",
       },
       {
-        id: "step6", num: "环节 6", badge: "灰色定帧页 · 第 2 轮待确认",
-        title: "输出详细计划 · 请求二次确认",
-        desc: "第 2 轮生成完毕，YOYO 输出完整详细计划并追问「要按这版写入文档吗？」，左侧仍保持定帧选区（写入前）。",
+        id: "step6", num: "环节 6", badge: "灰色定帧页 · 第 2 轮对话后",
+        title: "输出详细方案并请求确认（对话后定帧态）",
+        desc: "对齐定帧对话后参考图：左侧保持定帧顶部提示与底部快捷胶囊；右侧完整输出详细计划 + 写入确认追问 + 新版 4 按钮 +「识别屏幕」胶囊。",
         shellMode: "frozen",
+        softFrozen: true,
       },
       {
-        id: "step7", num: "环节 7", badge: "白色正常态 · 第 3 轮写入完成",
-        title: "确认写入并退出定帧 · 保留上文并刷新文档",
-        desc: "第 3 轮紧承第 2 轮确认追问：用户确认「好的，按这版写入文档」，左侧退出定帧并更新第一段，右侧保留完整上下文与回执。",
+        id: "step7", num: "环节 7", badge: "白色正常态 · 第 3 轮完成",
+        title: "确认写入并退出定帧 · 原文档更新",
+        desc: "第 3 轮承接第 2 轮确认追问（顶部可见确认句与 4 按钮），用户确认写入后左侧退出定帧刷新第一段并弹「页面内容已更新」轻提示。",
         shellMode: "normal",
       },
     ];
@@ -1575,7 +1983,9 @@
       const isFrozen = stepMeta.shellMode === "frozen";
       const isEn = sceneKey === "aurora_en";
 
-      const showSelection = stepId === "step4" || stepId === "step5" || stepId === "step6";
+      const isTextSel = stepId === "step4a" || stepId === "step5" || modeOrStep === "frozen";
+      const isRegionLasso = stepId === "step4b";
+      const showFrozenChromePills = (stepId === "step3" || (stepId === "step6" && modeOrStep !== "frozen"));
       const isUpdatedDoc = stepId === "step7";
 
       const railItemsHTML = RAIL_KEYS.map((rk, idx) => `
@@ -1607,6 +2017,16 @@
         </div>
       `;
 
+      const voiceSplitLasso = (label) => `
+        <div class="yoyo-voice-split">
+          <span class="voice-split-circle">${SVG.honorTouchSparkleColor()}</span>
+          <div class="voice-split-blue-pill">
+            <span class="voice-center-label" style="margin-right:16px;">${label}</span>
+            <span class="voice-kbd-bare">${SVG.keyboard}</span>
+          </div>
+        </div>
+      `;
+
       const feedbackRow = `
         <div class="yoyo-feedback-row">
           <span class="yoyo-sq-btn">${SVG.copyRects}</span>
@@ -1616,7 +2036,8 @@
         </div>
       `;
 
-      // Reusable turn blocks from the SAME continuous conversation
+      const scanScreenPill = `<div class="glass-scan-pill">${SVG.scanScreen}<span>${isEn ? "Scan Screen" : "识别屏幕"}</span></div>`;
+
       const turn1HTML = (streaming) => `
         <div class="yoyo-user-bubble" ${ed}>${s.normal.userBubble}</div>
         <div class="yoyo-sec-title">${s.normal.beforeLabel}</div>
@@ -1680,10 +2101,13 @@
         </div>
       `;
 
-      const frozenHeader = `
+      const frozenHeader = (withRefresh) => `
         <div class="yoyo-header">
           <div class="yoyo-brand" style="font-size:18px;font-weight:700;">${s.frozen.headerTitle}</div>
-          <span class="glass-circle-close">${SVG.closeX}</span>
+          <div class="yoyo-header-actions">
+            ${withRefresh ? `<span class="glass-circle-close">${SVG.refreshCircle}</span>` : ""}
+            <span class="glass-circle-close">${SVG.closeX}</span>
+          </div>
         </div>
       `;
 
@@ -1699,9 +2123,23 @@
         rightContentHTML = `
           ${normalHeader}
           <div class="yoyo-body">
-            <div class="yoyo-idle-hint">${isEn
-              ? "Ready to assist with your current Lark Doc. Hold to speak, or tap the bottom-left Ask-Screen icon to freeze and select text."
-              : "已识别当前飞书文档《" + s.title + "》。可直接按住说话提出修改意见，或点击左下角透明按钮进入定帧问屏选字。"}</div>
+            <div class="yoyo-greet-title">${isEn ? "Good afternoon, ready to edit~" : "下午好，已读取当前文档~"}</div>
+            <div class="yoyo-doc-card">
+              <div class="yoyo-doc-card-head"><span>飞书云文档 · 在线协作</span><span>刚刚同步</span></div>
+              <div class="yoyo-doc-card-main">《${s.title}》</div>
+              <div class="yoyo-doc-card-foot"><span>已定位 2 个章节</span><span class="yoyo-doc-card-cta">${isEn ? "Summarize" : "快速解读"}</span></div>
+            </div>
+            <div class="yoyo-other-label">${isEn ? "Quick Actions" : "其他功能"}</div>
+            <div class="yoyo-suggest-row">
+              <span class="yoyo-suggest-icon">✨</span>
+              <span style="flex:1;">${isEn ? "Expand the budget breakdown in section 1" : "扩展「预算与资源」第一段，细化预算用途"}</span>
+              <span style="opacity:.65;">→</span>
+            </div>
+            <div class="yoyo-suggest-row">
+              <span class="yoyo-suggest-icon">📋</span>
+              <span style="flex:1;">${isEn ? "Extract action items and owners into a table" : "按交付说明梳理负责人分工与复盘节点"}</span>
+              <span style="opacity:.65;">→</span>
+            </div>
           </div>
           <div class="yoyo-footer">
             ${serviceRow}
@@ -1720,20 +2158,19 @@
           </div>
         `;
       } else if (stepId === "step3") {
-        // Enter Frozen Ask-Screen: KEEP Turn 1 intact!
         rightContentHTML = `
-          ${frozenHeader}
+          ${frozenHeader(false)}
           <div class="yoyo-body">
             ${turn1HTML(false)}
           </div>
           <div class="yoyo-footer">
+            ${scanScreenPill}
             ${voiceCapsule(s.frozen.holdSpeak, false)}
           </div>
         `;
-      } else if (stepId === "step4") {
-        // Selected paragraph on Frozen screen: KEEP Turn 1 intact + show pending draft quote bar above voice capsule!
+      } else if (stepId === "step4a") {
         rightContentHTML = `
-          ${frozenHeader}
+          ${frozenHeader(false)}
           <div class="yoyo-body">
             ${turn1HTML(false)}
           </div>
@@ -1745,10 +2182,29 @@
             ${voiceCapsule(s.frozen.holdSpeak, false)}
           </div>
         `;
-      } else if (stepId === "step5") {
-        // Turn 2 streaming: full thread [Turn 1 + Turn 2 partial] scrolled to bottom so Turn 1 tail stays visible!
+      } else if (stepId === "step4b") {
         rightContentHTML = `
-          ${frozenHeader}
+          ${frozenHeader(true)}
+          <div class="yoyo-body scrolled">
+            ${turn1HTML(false)}
+            <div class="yoyo-turn-sep"></div>
+            <div class="yoyo-crop-thumb">
+              <div class="ct-h">${s.h1}</div>
+              <div class="ct-p">${s.targetParagraph}</div>
+            </div>
+            <div class="yoyo-user-bubble" ${ed}>${s.frozen.userBubble}</div>
+            <div class="yoyo-star-badge">${SVG.yoyoStarOrbit}</div>
+            <div class="yoyo-reply-card" ${ed}>${s.frozen.aiLead}<br/>${s.frozen.aiBody.slice(0, 86)}…</div>
+            <div class="yoyo-disclaimer">${s.frozen.disclaimer}</div>
+            ${feedbackRow}
+          </div>
+          <div class="yoyo-footer">
+            ${voiceSplitLasso(isEn ? "Hold to speak" : "按住 说话")}
+          </div>
+        `;
+      } else if (stepId === "step5") {
+        rightContentHTML = `
+          ${frozenHeader(false)}
           <div class="yoyo-body scrolled">
             ${turn1HTML(false)}
             ${turn2PartialHTML()}
@@ -1758,19 +2214,18 @@
           </div>
         `;
       } else if (stepId === "step6") {
-        // Turn 2 complete: full thread [Turn 1 + Turn 2 complete] scrolled to bottom (matches reference image_2 while keeping Turn 1 above!)
         const isDirectFrozen = modeOrStep === "frozen";
         rightContentHTML = `
-          ${frozenHeader}
+          ${frozenHeader(false)}
           <div class="yoyo-body ${isDirectFrozen ? "" : "scrolled"}">
             ${isDirectFrozen ? turn2CompleteHTML.replace('<div class="yoyo-turn-sep"></div>', '') : turn1HTML(false) + turn2CompleteHTML}
           </div>
           <div class="yoyo-footer">
+            ${isDirectFrozen ? "" : scanScreenPill}
             ${voiceCapsule(s.frozen.holdSpeak, false)}
           </div>
         `;
       } else if (stepId === "step7") {
-        // Turn 3 confirmed & written back: full thread [Turn 1 + Turn 2 complete + Turn 3 confirm] scrolled to bottom so Turn 2 confirm prompt stays visible above Turn 3!
         rightContentHTML = `
           ${normalHeader}
           <div class="yoyo-body scrolled">
@@ -1785,21 +2240,67 @@
         `;
       }
 
-      const targetParaHTML = isUpdatedDoc
-        ? `<span class="feishu-updated-span" ${ed}>${s.frozen.aiBody}</span>`
-        : `<span class="sel-cutout-box">
-             <span class="cursor-bar start"></span>
-             <span class="sel-highlight-span" ${ed}>${s.targetParagraph}</span>
-             <span class="cursor-bar end"></span>
-           </span>`;
+      const section1HTML = isRegionLasso
+        ? `
+          <div class="region-crop-box">
+            <span class="rc-corner tl"></span><span class="rc-corner tr"></span>
+            <span class="rc-corner bl"></span><span class="rc-corner br"></span>
+            <span class="rc-mid t"></span><span class="rc-mid b"></span>
+            <span class="rc-mid l"></span><span class="rc-mid r"></span>
+            <h2 class="feishu-h2 first" style="margin-top:0;" ${ed}>${s.h1}</h2>
+            <div class="feishu-p" style="margin-bottom:0;" ${ed}>${s.targetParagraph}</div>
+          </div>
+          <div class="region-action-pill">
+            <span>${isEn ? "Translate" : "翻译"}</span>
+            <span>${isEn ? "Share" : "分享"}</span>
+          </div>
+        `
+        : `
+          <h2 class="feishu-h2 first" ${ed}>${s.h1}</h2>
+          <div class="feishu-p">
+            ${isUpdatedDoc
+              ? `<span class="feishu-updated-span" ${ed}>${s.frozen.aiBody}</span>`
+              : `<span class="sel-cutout-box">
+                   <span class="cursor-bar start"></span>
+                   <span class="sel-highlight-span" ${ed}>${s.targetParagraph}</span>
+                   <span class="cursor-bar end"></span>
+                 </span>`}
+          </div>
+          ${isTextSel ? `<div class="sel-mini-dash"></div>
+          <div class="magicos-sel-pill">
+            <span class="ai-read-item">${SVG.aiSparkleDual}<span>${s.toolbarItems[0]}</span></span>
+            ${s.toolbarItems.slice(1).map(t => `<span>${t}</span>`).join("")}
+          </div>` : ""}
+        `;
 
       const updatedToastHTML = isUpdatedDoc
         ? `<div class="feishu-updated-pill"><span style="color:#4ade80;">✓</span><span>${isEn ? "Document updated" : "页面内容已更新"}</span></div>`
         : "";
 
+      const frozenTopHintHTML = showFrozenChromePills
+        ? `<div class="frozen-hint-pill"><span>${isEn ? "Try circling text or objects" : "试试圈选文字或物体"}</span></div>`
+        : "";
+
+      const frozenBottomPillsHTML = showFrozenChromePills
+        ? `<div class="frozen-bottom-pills">
+            <span class="frozen-qpill">${SVG.qpAsk}<span>${isEn ? "Ask Screen" : "屏幕问答"}</span><span style="font-size:10px;opacity:.6;">⌃</span></span>
+            <span class="frozen-qpill">${SVG.qpTrans}<span>${isEn ? "Translate" : "帮我翻译"}</span></span>
+            <span class="frozen-qpill">${SVG.qpImg}<span>${isEn ? "Extract Image" : "提取原图"}</span></span>
+            <span class="frozen-qpill">${SVG.qpScan}<span>${isEn ? "Scan Doc" : "文档扫描"}</span></span>
+            <span class="frozen-qpill">${SVG.qpCal}<span>${isEn ? "Schedule" : "创建日程"}</span></span>
+            <span class="frozen-qpill"><span>${isEn ? "Select All" : "全选"}</span></span>
+          </div>`
+        : "";
+
+      const leftSysBtns = isRegionLasso
+        ? `<span class="frozen-sys-btn left dark">${SVG.sysCloseWhite}</span>
+           <span class="frozen-sys-btn right dark">${SVG.sysMoreV}</span>`
+        : `<span class="frozen-sys-btn left">${SVG.sysBack}</span>
+           <span class="frozen-sys-btn right">${SVG.sysMoreV}</span>`;
+
       return `
         <div class="device-inner">
-          <!-- Full-Screen System Status Bar: Time top-left, 5G + Wi-Fi + Battery top-right of ENTIRE screen -->
+          <!-- Full-Screen System Status Bar: Time top-left, MagicOS Wi-Fi + 4G/5G + Pill Battery at ENTIRE screen top-right -->
           <div class="global-status-bar">
             <span class="global-status-left">${s.statusTime}</span>
             ${SVG.statusRightGlobal(s.battery)}
@@ -1809,10 +2310,9 @@
             <div class="normal-aura"></div>
             <div class="frozen-veil"></div>
             ${updatedToastHTML}
-
-            <!-- Floating MagicOS Ask-Screen System Buttons (only visible in Frozen Mode) -->
-            <span class="frozen-sys-btn left">${SVG.sysBack}</span>
-            <span class="frozen-sys-btn right">${SVG.sysMoreV}</span>
+            ${frozenTopHintHTML}
+            ${leftSysBtns}
+            ${frozenBottomPillsHTML}
 
             <div class="pad-status-spacer ${showRail ? "with-rail" : ""}"></div>
 
@@ -1847,15 +2347,9 @@
                     </div>
                     ${calloutHTML}
 
-                    <h2 class="feishu-h2 first" ${ed}>${s.h1}</h2>
-                    <div class="feishu-p">${targetParaHTML}</div>
-                    ${showSelection ? `<div class="sel-mini-dash"></div>
-                    <div class="magicos-sel-pill">
-                      <span class="ai-read-item">${SVG.aiSparkleDual}<span>${s.toolbarItems[0]}</span></span>
-                      ${s.toolbarItems.slice(1).map(t => `<span>${t}</span>`).join("")}
-                    </div>` : ""}
+                    ${section1HTML}
 
-                    <h2 class="feishu-h2" style="margin-top:${showSelection ? "28px" : isUpdatedDoc ? "22px" : "56px"};" ${ed}>${s.h2}</h2>
+                    <h2 class="feishu-h2" style="margin-top:${isTextSel || isRegionLasso ? "26px" : isUpdatedDoc ? "22px" : "56px"};" ${ed}>${s.h2}</h2>
                     <p class="feishu-p" ${ed}>${s.secondParagraph}</p>
                     ${tableHTML}
                   </article>
@@ -1904,7 +2398,7 @@
       btnCompare.classList.toggle("active", currentView === "compare");
 
       stepBar.classList.toggle("active", currentView === "flow" || isStep);
-      stepBar.innerHTML = `<button type="button" class="step-chip ${currentView === "flow" ? "active" : ""}" data-step="flow">全部 7 步总览</button>` +
+      stepBar.innerHTML = `<button type="button" class="step-chip ${currentView === "flow" ? "active" : ""}" data-step="flow">全部 8 步总览</button>` +
         FLOW_STEPS.map(st => `<button type="button" class="step-chip ${currentView === st.id ? "active" : ""}" data-step="${st.id}">${st.num} · ${st.title}</button>`).join("");
       stepBar.querySelectorAll(".step-chip").forEach(b => {
         b.addEventListener("click", () => { stopDemo(); currentView = b.dataset.step; render(); });
@@ -1925,8 +2419,9 @@
       if (viewId === "frozen") return "device-shell mode-frozen";
       const st = FLOW_STEPS.find(x => x.id === viewId);
       if (!st) return "device-shell mode-normal";
-      const extra = st.id === "step3" ? " tl-nosel" : "";
-      return `device-shell mode-${st.shellMode}${extra}`;
+      const noSel = (st.id === "step3" || st.id === "step6") ? " tl-nosel" : "";
+      const soft = st.softFrozen ? " frozen-soft" : "";
+      return `device-shell mode-${st.shellMode}${soft}${noSel}`;
     }
 
     function render() {
