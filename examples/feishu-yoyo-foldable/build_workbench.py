@@ -6,27 +6,17 @@ Outputs a single self-contained offline HTML:
   examples/feishu-yoyo-foldable/dist/yoyo-feishu-workbench.html
 """
 import base64
-import io
-import json
-import re
+import sys
 from pathlib import Path
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
+SCRIPTS_DIR = ROOT.parents[1] / "skills" / "hifi-mock-from-screenshots" / "scripts"
+sys.path.insert(0, str(SCRIPTS_DIR))
+import workbench_pack as wp  # noqa: E402
+
 TEMPLATE = ROOT / "template.html"
 ASSETS_DIR = ROOT / "assets"
-REF_DIR = ROOT / "reference"
 OUT_HTML = ROOT / "dist" / "yoyo-feishu-workbench.html"
-
-
-def img_to_webp_uri(path: Path, max_w: int = 760, quality: int = 84) -> str:
-    im = Image.open(path)
-    if im.width > max_w:
-        nh = round(im.height * max_w / im.width)
-        im = im.resize((max_w, nh), Image.LANCZOS)
-    buf = io.BytesIO()
-    im.save(buf, "WEBP", quality=quality, method=5)
-    return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
 def raw_data_uri(path: Path) -> str:
@@ -54,36 +44,31 @@ def main():
 
     assets = {p.stem: raw_data_uri(p) for p in sorted(ASSETS_DIR.iterdir()) if p.is_file()}
 
-    ref_files = {
-        "R1": REF_DIR / "ref_01_normal_chat.png",
-        "R2": REF_DIR / "ref_02_frozen_before_chat.png",
-        "R3": REF_DIR / "ref_03_frozen_text_selected.png",
-        "R4": REF_DIR / "ref_04_frozen_region_lasso.png",
-        "R5": REF_DIR / "ref_05_frozen_after_chat.png",
-        "R6": REF_DIR / "ref_06_normal_thinking.png",
-        "R7": REF_DIR / "ref_07_frozen_lasso_before_send.png",
-        "R8": REF_DIR / "ref_08_frozen_lasso_after_send.png",
-        "E1": REF_DIR / "elements" / "el_01_voice_capsule.png",
-        "E2": REF_DIR / "elements" / "el_02_status_bar_right.png",
-        "E3": REF_DIR / "elements" / "el_03_reply_footer.png",
-        "E4": REF_DIR / "elements" / "el_04_status_understanding.png",
-        "E5": REF_DIR / "elements" / "el_05_status_executing.png",
-        "E6": REF_DIR / "elements" / "el_06_status_completed.png",
+    ref_manifest = {
+        "R1": "reference/ref_01_normal_chat.png",
+        "R2": "reference/ref_02_frozen_before_chat.png",
+        "R3": "reference/ref_03_frozen_text_selected.png",
+        "R4": "reference/ref_04_frozen_region_lasso.png",
+        "R5": "reference/ref_05_frozen_after_chat.png",
+        "R6": "reference/ref_06_normal_thinking.png",
+        "R7": "reference/ref_07_frozen_lasso_before_send.png",
+        "R8": "reference/ref_08_frozen_lasso_after_send.png",
+        "E1": {"file": "reference/elements/el_01_voice_capsule.png", "kind": "detail"},
+        "E2": {"file": "reference/elements/el_02_status_bar_right.png", "kind": "detail"},
+        "E3": {"file": "reference/elements/el_03_reply_footer.png", "kind": "detail"},
+        "E4": {"file": "reference/elements/el_04_status_understanding.png", "kind": "detail"},
+        "E5": {"file": "reference/elements/el_05_status_executing.png", "kind": "detail"},
+        "E6": {"file": "reference/elements/el_06_status_completed.png", "kind": "detail"},
     }
-    refs = {}
-    for k, rp in ref_files.items():
-        if rp.exists():
-            refs[k] = img_to_webp_uri(rp, max_w=720 if k.startswith("R") else 480)
-
-    html = WORKBENCH_HTML
-    html = html.replace("__DEVICE_CSS__", device_css)
-    html = html.replace("__ASSETS_JSON__", json.dumps(assets, ensure_ascii=False, separators=(",", ":")))
-    html = html.replace("__REFS_JSON__", json.dumps(refs, ensure_ascii=False, separators=(",", ":")))
-    html = html.replace("__SVG_AND_SCENES__", svg_and_scenes)
-
-    OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
-    OUT_HTML.write_text(html, encoding="utf-8")
-    print(f"WORKBENCH {OUT_HTML}  {len(html):,} bytes  ({len(refs)} refs embedded)")
+    refs = wp.collect_refs(ROOT, ref_manifest, full_max_w=720, detail_max_w=480)
+    res = wp.pack_workbench(
+        WORKBENCH_HTML,
+        assets,
+        refs,
+        OUT_HTML,
+        extra={"__DEVICE_CSS__": device_css, "__SVG_AND_SCENES__": svg_and_scenes},
+    )
+    print(f"WORKBENCH {res['out']}  {res['bytes']:,} bytes  ({res['refs']} refs embedded)")
 
 
 WORKBENCH_HTML = r"""<!DOCTYPE html>

@@ -1,11 +1,11 @@
 ---
 name: hifi-mock-from-screenshots
-description: Rebuild design assets and screenshots as high-fidelity offline HTML prototypes, compare rendered pages with references, and export scene videos. Use for 截图还原、设计稿还原、页面视觉验收、高保真交互原型、按场景录制演示、保留多版本试片 or when a draft 长得不像.
+description: Rebuild design assets and screenshots as high-fidelity offline HTML prototypes, stage branching review workbenches with reference-gap tracking, compare rendered pages with references, and export scene videos. Use for 截图还原、设计稿还原、页面视觉验收、高保真交互原型、分阶段工作台、分支流程对齐、缺参考图对照、按场景录制演示、保留多版本试片 or when a draft 长得不像.
 ---
 
 # 从截图还原高保真交互原型
 
-先判断用户要看什么。只要求静态还原时，交付重点是像素和版式。要求演示流程时，用同一份状态数据驱动手动操作、关键帧和视频。用户指定的平台、已有原型、原始截图和演示脚本决定范围。
+先判断用户要看什么。只要求静态还原时，交付重点是像素和版式。要求演示流程或对齐多分支交互时，用同一份状态数据驱动手动操作、分阶段工作台、关键帧和视频。用户指定的平台、已有原型、原始截图和演示脚本决定范围。
 
 以下命令从本技能目录执行，项目路径可使用绝对路径。完整仓库含[阔折分屏示例](https://github.com/Leo-magua/hifi-mock-from-screenshots/tree/main/examples/feishu-yoyo-foldable)。安装时只复制技能目录也能运行脚本。
 
@@ -54,6 +54,7 @@ python3 scripts/build_mock.py PROJECT --diff
 
 ## 按用户目标选择扩展
 
+- **搭建分阶段分支交互工作台与参考图缺口对照**。读 [分阶段工作台与参考图缺口对照](references/staged-workbench.md)。把顶部实时模拟器与单节点起播、中部「阶段 × 启动节点」分支矩阵、底部「当前 Mock vs 真机参考图 / 待补参考图缺口 + 可编辑组件文案」收在同一离线页面中，复用 `scripts/workbench_pack.py` 压图、校验路径并打包。
 - **串联场景、演示手势、录制单片或横屏合辑**。读 [场景、时间轴与录制](references/scene-video.md)。复用交互页面的渲染函数，提供可重复的 `window.__demo.seek(t)`。录制器负责取帧，触点、圈选、文字和状态切换由页面驱动。
 - **保留原型并新增降级版本**。读 [多版本和文本确认](references/variants.md)。区分产品支持的能力和拟议交互。确认卡无法实现时，可用自然语言说明和两段 Markdown 引用，按实际可用的输入方式完成确认。保留旧版独立入口。
 - **只改文案或增加同类案例**。沿用现有视觉组件，更新场景表和必要的字幕、语音时间窗。若演示口径与原评测数据有差异，分开记录，避免改写基线。
