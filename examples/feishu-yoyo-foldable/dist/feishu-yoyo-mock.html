@@ -1872,6 +1872,37 @@
       line-height: 1.3;
     }
 
+    .yoyo-rec-times {
+      display: flex;
+      align-items: flex-end;
+      gap: 22px;
+      margin: 2px 0 1px;
+    }
+
+    .yoyo-rec-time-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .yoyo-rec-time-lbl {
+      font-size: 9.8px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .yoyo-rec-time-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .yoyo-rec-time-sub {
+      font-size: 10.6px;
+      color: rgba(255, 255, 255, 0.80);
+    }
+
     .yoyo-rec-hero-desc {
       font-size: 11.4px;
       line-height: 1.45;
@@ -2212,9 +2243,11 @@
         </span>`;
       },
       recDocBadge: `<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect width="16" height="16" rx="4" fill="#3370ff"/><path d="M4.5 5.2h7M4.5 8h7M4.5 10.8h4.5" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+      recCalBadge: `<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" fill="#22c55e"/><rect x="4.5" y="5" width="7" height="6.5" rx="1.4" stroke="#fff" stroke-width="1.25"/><path d="M4.5 7.4h7M6.3 4.2v1.4M9.7 4.2v1.4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>`,
       recTable: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2.5" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.2h12M6.2 6.2v7.3M10.2 6.2v7.3" stroke="currentColor" stroke-width="1.3"/></svg>`,
       recExpand: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 13l2.2-.5 6.9-6.9-1.7-1.7-6.9 6.9L3 13z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.6 4.7l1.7 1.7M2.8 4.2h3.5M2.8 6.8h2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`,
       recSummary: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 4.5h10M3 8h7.5M3 11.5h5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11.2 10.8l1.2 1.2 2.2-2.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      recCalendar: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2.2" y="3.2" width="11.6" height="10.4" rx="2" stroke="currentColor" stroke-width="1.45"/><path d="M2.2 6.6h11.6M5.4 2v2.2M10.6 2v2.2M5.5 9.8h2.2M9.5 9.8h1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>`,
       recArrowRight: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     };
 
@@ -2565,32 +2598,45 @@
       let bodyClass = "yoyo-body";
 
       if (stage === 1) {
-        const recGreeting = isEn ? "Good afternoon, ready to edit this doc~" : "下午好，可以帮你直接编辑文档~";
-        const recMeta = isEn ? "Feishu Docs · Current page" : "飞书云文档 · 当前页";
-        const recDesc = isEn ? "Detected budget figures in section 1 — convert into a structured table." : "检测到「预算与资源」含多组金额，可一键整理为结构化表格";
-        const recSub = isEn ? "Confirm before writing" : "确认后再写回文档";
-        const recCta = isEn ? "To Table" : "转为表格";
-        const recSec = isEn ? "Recommended editing actions" : "推荐编辑指令";
+        const recGreeting = isEn ? "Good afternoon, grab a coffee~ ☕" : "下午好，喝杯咖啡~ ☕";
+        const recMeta = isEn ? "Today · Feishu Meeting" : "今日日程 · 飞书会议";
+        const recStartLbl = isEn ? "Start" : "开始";
+        const recEndLbl = isEn ? "End" : "结束";
+        const recStartSub = isEn ? "Resource Review" : "项目资源评审会";
+        const recEndSub = isEn ? "Room A302" : "会议室 A302";
+        const recFoot = isEn ? "Starts in 15 min · 6 attendees" : "15 分钟后开始 · 6 人参会";
+        const recCta = isEn ? "Join Now" : "一键入会";
+        const recSec = isEn ? "Other features" : "其他功能";
         const recItems = isEn
           ? [
               ["blue", SVG.recTable, "Convert paragraph 1 budget into a table with shares"],
-              ["indigo", SVG.recExpand, "Expand R&D, Ops, and Reserve into an action plan"],
-              ["amber", SVG.recSummary, "Add a key summary at the top and list deliverables"],
+              ["indigo", SVG.recSummary, "Summarize key takeaways and flag open questions"],
+              ["amber", SVG.recCalendar, "Create a review schedule from deliverables & notify owners"],
             ]
           : [
               ["blue", SVG.recTable, "把第一段预算内容改成表格，并补充各项占比"],
-              ["indigo", SVG.recExpand, "扩写研发、运营与预留预算的详细执行计划"],
-              ["amber", SVG.recSummary, "在文首提炼核心结论，并整理交付待办清单"],
+              ["indigo", SVG.recSummary, "快速总结当前文档要点，标出待确认事项"],
+              ["amber", SVG.recCalendar, "根据交付说明创建评审日程，并提醒负责人"],
             ];
         bodyHTML = `
           <div class="yoyo-stage1-rec">
             <div class="yoyo-rec-greeting" ${ed}>${recGreeting}</div>
             <div class="yoyo-rec-hero">
-              <div class="yoyo-rec-hero-meta">${SVG.recDocBadge}<span>${recMeta}</span></div>
-              <div class="yoyo-rec-hero-title" ${ed}>《${s.title}》</div>
-              <div class="yoyo-rec-hero-desc" ${ed}>${recDesc}</div>
+              <div class="yoyo-rec-hero-meta">${SVG.recCalBadge}<span>${recMeta}</span></div>
+              <div class="yoyo-rec-times">
+                <div class="yoyo-rec-time-col">
+                  <span class="yoyo-rec-time-lbl">${recStartLbl}</span>
+                  <span class="yoyo-rec-time-val">15:00</span>
+                  <span class="yoyo-rec-time-sub" ${ed}>${recStartSub}</span>
+                </div>
+                <div class="yoyo-rec-time-col">
+                  <span class="yoyo-rec-time-lbl">${recEndLbl}</span>
+                  <span class="yoyo-rec-time-val">16:00</span>
+                  <span class="yoyo-rec-time-sub" ${ed}>${recEndSub}</span>
+                </div>
+              </div>
               <div class="yoyo-rec-hero-foot">
-                <span class="yoyo-rec-hero-sub">${recSub}</span>
+                <span class="yoyo-rec-hero-sub" ${ed}>${recFoot}</span>
                 <span class="yoyo-rec-cta">${recCta}</span>
               </div>
             </div>

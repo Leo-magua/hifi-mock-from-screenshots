@@ -2347,6 +2347,37 @@
       line-height: 1.3;
     }
 
+    .yoyo-rec-times {
+      display: flex;
+      align-items: flex-end;
+      gap: 22px;
+      margin: 2px 0 1px;
+    }
+
+    .yoyo-rec-time-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .yoyo-rec-time-lbl {
+      font-size: 9.8px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .yoyo-rec-time-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .yoyo-rec-time-sub {
+      font-size: 10.6px;
+      color: rgba(255, 255, 255, 0.80);
+    }
+
     .yoyo-rec-hero-desc {
       font-size: 11.4px;
       line-height: 1.45;
@@ -2681,9 +2712,11 @@
         </span>`;
       },
       recDocBadge: `<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect width="16" height="16" rx="4" fill="#3370ff"/><path d="M4.5 5.2h7M4.5 8h7M4.5 10.8h4.5" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+      recCalBadge: `<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" fill="#22c55e"/><rect x="4.5" y="5" width="7" height="6.5" rx="1.4" stroke="#fff" stroke-width="1.25"/><path d="M4.5 7.4h7M6.3 4.2v1.4M9.7 4.2v1.4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>`,
       recTable: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2.5" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.2h12M6.2 6.2v7.3M10.2 6.2v7.3" stroke="currentColor" stroke-width="1.3"/></svg>`,
       recExpand: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 13l2.2-.5 6.9-6.9-1.7-1.7-6.9 6.9L3 13z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.6 4.7l1.7 1.7M2.8 4.2h3.5M2.8 6.8h2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`,
       recSummary: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 4.5h10M3 8h7.5M3 11.5h5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11.2 10.8l1.2 1.2 2.2-2.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      recCalendar: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2.2" y="3.2" width="11.6" height="10.4" rx="2" stroke="currentColor" stroke-width="1.45"/><path d="M2.2 6.6h11.6M5.4 2v2.2M10.6 2v2.2M5.5 9.8h2.2M9.5 9.8h1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>`,
       recArrowRight: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     };
 
@@ -2807,7 +2840,7 @@
 
 
     // ================= COMPONENT SPECS (Editable & synced to localStorage like YOYOCall) =================
-    const SPEC_KEY = "feishu-yoyo-wb-specs-v3";
+    const SPEC_KEY = "feishu-yoyo-wb-specs-v4";
     const SPEC_DEFAULTS = {
       "CMP-01": { statusTime: "02:14 11月11日周三", battery: "100" },
       "CMP-02": { holdSpeak: "按住说话", queryDirect: "把第一段改成表格", queryText: "把这段改成表格", queryLasso: "把框选内容改成表格" },
@@ -2817,19 +2850,24 @@
       "CMP-06": { doneReceipt: "已将原文档第一段替换为预算分配表，并自动保存。" },
       "CMP-07": { cancelReply: "取消，先不改", cancelOutcome: "已取消本次写入，原文档内容保持不变。" },
       "CMP-08": {
-        greeting: "下午好，可以帮你直接编辑文档~",
-        heroDesc: "检测到「预算与资源」含多组金额，可一键整理为结构化表格",
-        heroCta: "转为表格",
-        sectionTitle: "推荐编辑指令",
+        greeting: "下午好，喝杯咖啡~ ☕",
+        heroMeta: "今日日程 · 飞书会议",
+        heroStart: "15:00",
+        heroStartSub: "项目资源评审会",
+        heroEnd: "16:00",
+        heroEndSub: "会议室 A302",
+        heroFoot: "15 分钟后开始 · 6 人参会",
+        heroCta: "一键入会",
+        sectionTitle: "其他功能",
         rec1: "把第一段预算内容改成表格，并补充各项占比",
-        rec2: "扩写研发、运营与预留预算的详细执行计划",
-        rec3: "在文首提炼核心结论，并整理交付待办清单"
+        rec2: "快速总结当前文档要点，标出待确认事项",
+        rec3: "根据交付说明创建评审日程，并提醒负责人"
       }
     };
 
     const SPEC_META = [
       { id: "CMP-01", name: "整屏顶部状态栏", where: "整屏左上时间 + 整屏右上 Wi-Fi(双向三角) / 4G / 5G / 实心胶囊电量", fields: [["statusTime", "左上时间日期"], ["battery", "右上胶囊电量数字"]] },
-      { id: "CMP-08", name: "阶段一 · 编辑动作推荐卡片", where: "阶段 1（A1 / B1 / C1）右侧对话页：问候语 + 文档上下文推荐卡 + 3 条可一键触发的编辑指令（对齐 R2 视觉样式）", fields: [["greeting", "顶部问候语"], ["heroDesc", "文档主卡说明"], ["heroCta", "主卡白色胶囊按钮"], ["sectionTitle", "推荐列表小标题"], ["rec1", "推荐编辑指令 1"], ["rec2", "推荐编辑指令 2"], ["rec3", "推荐编辑指令 3"]] },
+      { id: "CMP-08", name: "阶段一 · YOYO 伴随推荐卡片", where: "阶段 1（A1 / B1 / C1）右侧对话页：问候语 + 日程/生活主卡 + 「其他功能」综合推荐（编辑只是其中之一，另含总结、建日程等，对齐 R2）", fields: [["greeting", "顶部问候语"], ["heroMeta", "主卡来源标签"], ["heroStart", "主卡左侧时间"], ["heroStartSub", "主卡左侧副标题"], ["heroEnd", "主卡右侧时间"], ["heroEndSub", "主卡右侧副标题"], ["heroFoot", "主卡底部提示"], ["heroCta", "主卡白色按钮"], ["sectionTitle", "推荐区小标题"], ["rec1", "推荐 1（文档编辑）"], ["rec2", "推荐 2（阅读总结）"], ["rec3", "推荐 3（创建日程）"]] },
       { id: "CMP-02", name: "统一玻璃输入框（透明左钮）", where: "全流程统一 54px 玻璃胶囊，左钮恒透明，右钮按空闲/待发/生成切换 ⌨ / ↑ / ■", fields: [["holdSpeak", "语音占位文案"], ["queryDirect", "分支 A 提示词"], ["queryText", "分支 B 提示词"], ["queryLasso", "分支 C 提示词"]] },
       { id: "CMP-03", name: "三段就地执行态（理解/执行中/已完成）", where: "同一位置原地切换：正在理解任务 → 执行中⌄+虚线+单行进度 → 已完成⌄+虚线", fields: [["understanding", "状态 1 文案"], ["execLabel", "状态 2 标题"], ["execLineDoc", "文本分支进度行"], ["execLineImg", "圈选分支进度行"], ["doneLabel", "状态 3 标题"]] },
       { id: "CMP-04", name: "定帧页提示与快捷胶囊（无选中定帧态）", where: "进入定帧未选区，以及划字/圈选发送后选区消失时：左侧顶部渐变胶囊 + 底部快捷排 + 右侧「识别屏幕」", fields: [["hintPill", "顶部渐变提示"], ["scanPill", "右侧扫描胶囊"]] },
@@ -2850,8 +2888,8 @@
 
     const NODES = [
       // Stage 1
-      { id: "n1_direct", stage: 1, kind: "main", cmp: "CMP-08", state: "A1", title: "1.1 白色伴随态（含编辑推荐卡）", desc: "飞书白页 + 右侧文档主卡与 3 条推荐编辑指令，无定帧灰膜。", next: "点选推荐或键入提示词", path: ["A1", "A2", "A3", "A4", "A5", "A6", "A7"] },
-      { id: "n1_frozen", stage: 1, kind: "branch", cmp: "CMP-04", state: "B1", title: "1.2 进入定帧问屏（含编辑推荐卡）", desc: "灰膜定帧 + 顶部「试试圈选文字或物体」+ 右侧编辑推荐卡与「识别屏幕」（对齐 R2）。", next: "划选文字或圈选区域", path: ["B1", "B2", "B3", "B4", "B5", "B6"] },
+      { id: "n1_direct", stage: 1, kind: "main", cmp: "CMP-08", state: "A1", title: "1.1 白色伴随态（含综合推荐卡）", desc: "飞书白页 + 右侧日程主卡与「其他功能」（含编辑/总结/建日程），无定帧灰膜。", next: "点选编辑或键入提示词", path: ["A1", "A2", "A3", "A4", "A5", "A6", "A7"] },
+      { id: "n1_frozen", stage: 1, kind: "branch", cmp: "CMP-04", state: "B1", title: "1.2 进入定帧问屏（含综合推荐卡）", desc: "灰膜定帧 + 顶部「试试圈选文字或物体」+ 右侧日程主卡、其他功能与「识别屏幕」（对齐 R2）。", next: "划选文字或圈选区域", path: ["B1", "B2", "B3", "B4", "B5", "B6"] },
       // Stage 2
       { id: "n2_direct_type", stage: 2, kind: "main", cmp: "CMP-02", state: "A2", title: "2.1 不圈选 · 键入未发送", desc: "提示词「把第一段改成表格」留在输入框（带光标 + ↑），对话区保持空白。", next: "发送进入理解态", path: ["A1", "A2", "A3", "A4", "A5", "A6", "A7"] },
       { id: "n2_text_sel", stage: 2, kind: "branch", cmp: "CMP-02", state: "B2", title: "2.2 划选文字 · 文字引用条", desc: "白矩形挖洞 + 蓝水滴把手 + 工具条；右侧挂出文字引用条 + 键入未发送。", next: "发送后选区消失", path: ["B1", "B2", "B3", "B4", "B5", "B6"] },
@@ -2873,7 +2911,7 @@
     ];
 
     const STEP_META = {
-      A1: { title: "A1 · 不圈选 · 伴随初始页（含编辑推荐卡）", cmp: "CMP-08", desc: "刚打开伴随态：左侧飞书云文档正常浏览，右侧展示 MagicOS 文档主卡与 3 条推荐编辑指令（转表格 / 扩写计划 / 提炼结论），底部为统一透明左钮输入框。" },
+      A1: { title: "A1 · 不圈选 · 伴随初始页（含综合推荐卡）", cmp: "CMP-08", desc: "刚打开伴随态：左侧飞书云文档正常浏览，右侧为 MagicOS 伴随首页（今日日程主卡 + 「其他功能」含文档编辑、要点总结、创建日程），编辑只是其中一种推荐操作。" },
       A2: { title: "A2 · 不圈选 · 输入框键入未发送", cmp: "CMP-02", desc: "用户在底部统一输入框键入「把第一段改成表格」（带输入光标），右钮切为 ↑ 发送圆钮；此时对话区仍为空白，尚未上屏气泡。" },
       A3: { title: "A3 · 不圈选 · 状态 1 正在理解任务", cmp: "CMP-03", desc: "点击发送后首次上屏用户气泡（无引用卡/缩略图），下方显示纯单行「正在理解任务」，右钮切为 ■ 停止生成。" },
       A4: { title: "A4 · 不圈选 · 状态 2 执行中 ⌄", cmp: "CMP-03", desc: "同一位置就地切为「执行中 ⌄」+ 横向虚线 + 当前单行进度「正在读取飞书文档技能 >」，过程不全部摊开；点击 ⌄ 可展开查看过程明细。" },
@@ -2882,14 +2920,14 @@
       A7: { title: "A7 · 多轮继续追问 · 扩为 4 列详细表", cmp: "CMP-06", desc: "继续在同一对话内追问补充每项预算用途，飞书原生表格无缝更新为 4 列详细表，保留完整历史上下文。" },
       X6: { title: "X6 · 取消写入 · 保留原文不变", cmp: "CMP-07", desc: "用户在确认阶段回复「取消，先不改」，右侧记录已取消本次写入，左侧飞书文档第一段保持原文不变。" },
 
-      B1: { title: "B1 · 定帧问屏 · 进入定帧页（对话前）", cmp: "CMP-08", desc: "对齐 R2：左侧柔和灰膜（无粗蓝框）+ 顶部渐变胶囊「试试圈选文字或物体」+ 底部快捷胶囊排；右侧「AI 伴随中」+ 文档主卡与 3 条推荐编辑指令 +「识别屏幕」。" },
+      B1: { title: "B1 · 定帧问屏 · 进入定帧页（对话前）", cmp: "CMP-08", desc: "对齐 R2：左侧柔和灰膜（无粗蓝框）+ 顶部渐变胶囊「试试圈选文字或物体」+ 底部快捷胶囊排；右侧「AI 伴随中」+ 日程主卡 +「其他功能」（编辑/总结/建日程）+「识别屏幕」。" },
       B2: { title: "B2 · 划选文字 · 文字引用条 + 键入未发送", cmp: "CMP-02", desc: "左侧划选第一段呈白色矩形挖洞 + 蓝水滴把手 +「AI解读 复制 全选 翻译 分享 搜索」；右侧输入框上方挂出文字引用条 + 键入「把这段改成表格」与 ↑ 发送。" },
       B3: { title: "B3 · 划选文字 · 发后选区消失 + 正在理解任务", cmp: "CMP-03", desc: "点击发送后左侧划字选区立即消失，回到无选中的灰色定帧态（顶部「试试圈选文字或物体」+ 底部快捷胶囊，对齐 R5）；右侧上屏灰底文字引用卡 + 用户气泡 + 单行「正在理解任务」。" },
       B4: { title: "B4 · 划选文字 · 状态 2 执行中 ⌄", cmp: "CMP-03", desc: "左侧保持无选中灰膜定帧态；右侧保留灰底文字引用卡与气泡，下方就地切为「执行中 ⌄」+ 虚线 + 单行「正在读取飞书文档技能 >」。" },
       B5: { title: "B5 · 划选文字 · 状态 3 已完成 ⌄ 待确认", cmp: "CMP-05", desc: "对齐 R5：左侧保持无选中灰膜定帧态（无蓝水滴选区）；右侧保留文字引用卡，切为「已完成 ⌄」+ 3 列预算表 + 确认追问 + 新版 4 钮 +「识别屏幕」。" },
       B6: { title: "B6 · 划选文字 · 确认写入并退出定帧", cmp: "CMP-06", desc: "同一对话上滚保留确认句，确认写入后退出灰膜定帧恢复白页与 YOYO 3D 球，左侧更新为原生表格（无「页面内容已更新」轻提示）。" },
 
-      C1: { title: "C1 · 定帧问屏 · 进入定帧页（对话前）", cmp: "CMP-08", desc: "对齐 R2：进入定帧问屏，左侧柔和灰膜 + 顶部渐变胶囊 + 底部快捷胶囊排；右侧「AI 伴随中」+ 文档主卡与 3 条推荐编辑指令 +「识别屏幕」。" },
+      C1: { title: "C1 · 定帧问屏 · 进入定帧页（对话前）", cmp: "CMP-08", desc: "对齐 R2：进入定帧问屏，左侧柔和灰膜 + 顶部渐变胶囊 + 底部快捷胶囊排；右侧「AI 伴随中」+ 日程主卡 +「其他功能」（编辑/总结/建日程）+「识别屏幕」。" },
       C2: { title: "C2 · 圈选区域 · 玻璃缩略图预览 + 键入未发送", cmp: "CMP-02", desc: "左侧 8 控点微光白框框选区域 + 两排胶囊（问 YOYO 保存 分享 / 选文本）；右侧透明玻璃预览框内含带 × 局部截图 + 输入框键入「把框选内容改成表格」与 ↑。" },
       C3: { title: "C3 · 圈选区域 · 发后框选消失 + 正在理解任务", cmp: "CMP-03", desc: "点击发送后左侧 8 控点白框与两排胶囊立即消失，回到无选中的灰色定帧态（对齐 R5）；右侧上屏右对齐圆角局部截图（无 ×）+ 用户气泡 + 单行「正在理解任务」。" },
       C4: { title: "C4 · 圈选区域 · 状态 2 执行中 ⌄", cmp: "CMP-03", desc: "左侧保持无选中灰膜定帧态；右侧保留局部截图与气泡，下方就地切为「执行中 ⌄」+ 虚线 + 单行「正在识别截图并读取文档技能 >」。" },
@@ -2901,7 +2939,7 @@
     const PAGES = [
       {
         id: "p_blank", state: "A1", name: "白色伴随态 · 初始推荐页（分支 A）",
-        when: "阶段 1 主线：刚唤起伴随态，右侧展示文档上下文主卡与 3 条推荐编辑指令，全程无定帧页",
+        when: "阶段 1 主线：刚唤起伴随态，右侧展示日程主卡与「其他功能」（编辑只是其中之一，另含总结/建日程），全程无定帧页",
         components: ["CMP-08", "CMP-01", "CMP-02"],
         refs: [] // Explicitly marks missing P0 reference for white initial state!
       },
@@ -2938,11 +2976,11 @@
         ]
       },
       {
-        id: "p_frozen_idle", state: "B1", name: "定帧页 · 对话前（含编辑推荐卡，分支 B / C 共用入口）",
-        when: "阶段 1 分支：灰膜定帧 + 顶部渐变「试试圈选文字或物体」+ 右侧文档主卡与 3 条推荐编辑指令 +「识别屏幕」",
+        id: "p_frozen_idle", state: "B1", name: "定帧页 · 对话前（含综合推荐卡，分支 B / C 共用入口）",
+        when: "阶段 1 分支：灰膜定帧 + 顶部渐变「试试圈选文字或物体」+ 右侧日程主卡与「其他功能」（编辑/总结/建日程）+「识别屏幕」",
         components: ["CMP-08", "CMP-04", "CMP-01"],
         refs: [
-          { key: "R2", note: "R2 整页参考：定帧页对话前推荐卡片样式（已替换为飞书编辑推荐指令，忽略橙色标注线）" }
+          { key: "R2", note: "R2 整页参考：定帧页对话前推荐卡片样式（编辑只是其中之一，另含日程主卡与总结/建日程，忽略橙线）" }
         ]
       },
       {
@@ -3241,39 +3279,54 @@
           bodyHTML = turn1Done + turnCancel;
           footerHTML = voiceCapsule(holdSpeak, "kbd");
         } else if (stage === 1) {
-          const recGreeting = isEn ? "Good afternoon, ready to edit this doc~" : this.spec("CMP-08", "greeting");
-          const recMeta = isEn ? "Feishu Docs · Current page" : "飞书云文档 · 当前页";
-          const recDesc = isEn ? "Detected budget figures in section 1 — convert into a structured table." : this.spec("CMP-08", "heroDesc");
-          const recSub = isEn ? "Confirm before writing" : "确认后再写回文档";
-          const recCta = isEn ? "To Table" : this.spec("CMP-08", "heroCta");
-          const recSec = isEn ? "Recommended editing actions" : this.spec("CMP-08", "sectionTitle");
+          const recGreeting = isEn ? "Good afternoon, grab a coffee~ ☕" : this.spec("CMP-08", "greeting");
+          const recMeta = isEn ? "Today · Feishu Meeting" : this.spec("CMP-08", "heroMeta");
+          const recStartLbl = isEn ? "Start" : "开始";
+          const recEndLbl = isEn ? "End" : "结束";
+          const recStartVal = this.spec("CMP-08", "heroStart");
+          const recStartSub = isEn ? "Resource Review" : this.spec("CMP-08", "heroStartSub");
+          const recEndVal = this.spec("CMP-08", "heroEnd");
+          const recEndSub = isEn ? "Room A302" : this.spec("CMP-08", "heroEndSub");
+          const recFoot = isEn ? "Starts in 15 min · 6 attendees" : this.spec("CMP-08", "heroFoot");
+          const recCta = isEn ? "Join Now" : this.spec("CMP-08", "heroCta");
+          const recSec = isEn ? "Other features" : this.spec("CMP-08", "sectionTitle");
           const recItems = isEn
             ? [
-                ["blue", SVG.recTable, "Convert paragraph 1 budget into a table with shares"],
-                ["indigo", SVG.recExpand, "Expand R&D, Ops, and Reserve into an action plan"],
-                ["amber", SVG.recSummary, "Add a key summary at the top and list deliverables"]
+                ["blue", SVG.recTable, "Convert paragraph 1 budget into a table with shares", true],
+                ["indigo", SVG.recSummary, "Summarize key takeaways and flag open questions", false],
+                ["amber", SVG.recCalendar, "Create a review schedule from deliverables & notify owners", false]
               ]
             : [
-                ["blue", SVG.recTable, this.spec("CMP-08", "rec1")],
-                ["indigo", SVG.recExpand, this.spec("CMP-08", "rec2")],
-                ["amber", SVG.recSummary, this.spec("CMP-08", "rec3")]
+                ["blue", SVG.recTable, this.spec("CMP-08", "rec1"), true],
+                ["indigo", SVG.recSummary, this.spec("CMP-08", "rec2"), false],
+                ["amber", SVG.recCalendar, this.spec("CMP-08", "rec3"), false]
               ];
           bodyHTML = `
             <div class="yoyo-stage1-rec">
               <div class="yoyo-rec-greeting" ${ed}>${recGreeting}</div>
               <div class="yoyo-rec-hero">
-                <div class="yoyo-rec-hero-meta">${SVG.recDocBadge}<span>${recMeta}</span></div>
-                <div class="yoyo-rec-hero-title" ${ed}>《${s.title}》</div>
-                <div class="yoyo-rec-hero-desc" ${ed}>${recDesc}</div>
+                <div class="yoyo-rec-hero-meta">${SVG.recCalBadge}<span>${recMeta}</span></div>
+                <div class="yoyo-rec-times">
+                  <div class="yoyo-rec-time-col">
+                    <span class="yoyo-rec-time-lbl">${recStartLbl}</span>
+                    <span class="yoyo-rec-time-val">${recStartVal}</span>
+                    <span class="yoyo-rec-time-sub" ${ed}>${recStartSub}</span>
+                  </div>
+                  <div class="yoyo-rec-time-col">
+                    <span class="yoyo-rec-time-lbl">${recEndLbl}</span>
+                    <span class="yoyo-rec-time-val">${recEndVal}</span>
+                    <span class="yoyo-rec-time-sub" ${ed}>${recEndSub}</span>
+                  </div>
+                </div>
                 <div class="yoyo-rec-hero-foot">
-                  <span class="yoyo-rec-hero-sub">${recSub}</span>
-                  <span class="yoyo-rec-cta" data-rec-go="1">${recCta}</span>
+                  <span class="yoyo-rec-hero-sub" ${ed}>${recFoot}</span>
+                  <span class="yoyo-rec-cta">${recCta}</span>
                 </div>
               </div>
               <div class="yoyo-rec-section-title">${recSec}</div>
               <div class="yoyo-rec-list">
-                ${recItems.map(([tone, icon, txt]) => `
-                  <div class="yoyo-rec-item" data-rec-go="1">
+                ${recItems.map(([tone, icon, txt, go]) => `
+                  <div class="yoyo-rec-item" ${go ? 'data-rec-go="1"' : ""}>
                     <span class="yoyo-rec-icon ${tone}">${icon}</span>
                     <span class="yoyo-rec-text" ${ed}>${txt}</span>
                     <span class="yoyo-rec-arrow">${SVG.recArrowRight}</span>
