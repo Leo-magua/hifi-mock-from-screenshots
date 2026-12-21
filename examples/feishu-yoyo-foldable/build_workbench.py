@@ -794,13 +794,13 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
           <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">三条编辑输入分支核心差异（同一任务：把第一段改成表格）</div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;font-size:11.5px;line-height:1.5;color:var(--muted);">
             <div style="padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--border);">
-              <b style="color:var(--blue);">分支 A · 不圈选</b><br/>全程白页无定帧；直接输入发送，无引用卡/缩略图；确认后原地刷新表格。
+              <b style="color:var(--blue);">分支 A · 不圈选</b><br/>全程白页无定帧；直接输入发送，无引用卡/缩略图；确认后左侧直接更新表格（无「页面内容已更新」提示条）。
             </div>
             <div style="padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--border);">
-              <b style="color:var(--indigo);">分支 B · 划选文字</b><br/>灰膜定帧 + 蓝水滴把手；发前出文字引用条，发后出灰底文字引用卡；写回后退定帧。
+              <b style="color:var(--indigo);">分支 B · 划选文字</b><br/>灰膜定帧 + 蓝水滴把手 + 发前文字引用条；点击发送后选区立即消失，回到无选中定帧态（对齐 R5）；写回后退定帧更新表格。
             </div>
             <div style="padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--border);">
-              <b style="color:#7c3aed;">分支 C · 圈选区域/图片</b><br/>灰膜定帧 + 8 控点微光白框；发前出玻璃缩略图预览框(带×)，发后出右对齐截图；写回后退定帧。
+              <b style="color:#7c3aed;">分支 C · 圈选区域/图片</b><br/>灰膜定帧 + 8 控点微光白框 + 发前玻璃预览框(带×)；点击发送后框选立即消失，回到无选中定帧态（对齐 R5）；写回后退定帧更新表格。
             </div>
           </div>
         </div>
@@ -825,14 +825,14 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
     __SVG_AND_SCENES__
 
     // ================= COMPONENT SPECS (Editable & synced to localStorage like YOYOCall) =================
-    const SPEC_KEY = "feishu-yoyo-wb-specs-v1";
+    const SPEC_KEY = "feishu-yoyo-wb-specs-v2";
     const SPEC_DEFAULTS = {
       "CMP-01": { statusTime: "02:14 11月11日周三", battery: "100" },
       "CMP-02": { holdSpeak: "按住说话", queryDirect: "把第一段改成表格", queryText: "把这段改成表格", queryLasso: "把框选内容改成表格" },
       "CMP-03": { understanding: "正在理解任务", execLabel: "执行中", execLineDoc: "正在读取飞书文档技能", execLineImg: "正在识别截图并读取文档技能", doneLabel: "已完成" },
       "CMP-04": { hintPill: "试试圈选文字或物体", scanPill: "识别屏幕" },
       "CMP-05": { confirmAsk: "要按这版表格替换原文档第一段吗？", confirmReply: "好的，写入文档", disclaimer: "YOYO 是AI，其回答未必正确无误" },
-      "CMP-06": { updatedToast: "页面内容已更新", doneReceipt: "已将原文档第一段替换为预算分配表，并自动保存。" },
+      "CMP-06": { doneReceipt: "已将原文档第一段替换为预算分配表，并自动保存。" },
       "CMP-07": { cancelReply: "取消，先不改", cancelOutcome: "已取消本次写入，原文档内容保持不变。" }
     };
 
@@ -840,9 +840,9 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
       { id: "CMP-01", name: "整屏顶部状态栏", where: "整屏左上时间 + 整屏右上 Wi-Fi(双向三角) / 4G / 5G / 实心胶囊电量", fields: [["statusTime", "左上时间日期"], ["battery", "右上胶囊电量数字"]] },
       { id: "CMP-02", name: "统一玻璃输入框（透明左钮）", where: "全流程统一 54px 玻璃胶囊，左钮恒透明，右钮按空闲/待发/生成切换 ⌨ / ↑ / ■", fields: [["holdSpeak", "语音占位文案"], ["queryDirect", "分支 A 提示词"], ["queryText", "分支 B 提示词"], ["queryLasso", "分支 C 提示词"]] },
       { id: "CMP-03", name: "三段就地执行态（理解/执行中/已完成）", where: "同一位置原地切换：正在理解任务 → 执行中⌄+虚线+单行进度 → 已完成⌄+虚线", fields: [["understanding", "状态 1 文案"], ["execLabel", "状态 2 标题"], ["execLineDoc", "文本分支进度行"], ["execLineImg", "圈选分支进度行"], ["doneLabel", "状态 3 标题"]] },
-      { id: "CMP-04", name: "定帧页提示与快捷胶囊", where: "进入定帧未选区时，左侧顶部渐变胶囊与底部快捷排、右侧「识别屏幕」", fields: [["hintPill", "顶部渐变提示"], ["scanPill", "右侧扫描胶囊"]] },
+      { id: "CMP-04", name: "定帧页提示与快捷胶囊（无选中定帧态）", where: "进入定帧未选区，以及划字/圈选发送后选区消失时：左侧顶部渐变胶囊 + 底部快捷排 + 右侧「识别屏幕」", fields: [["hintPill", "顶部渐变提示"], ["scanPill", "右侧扫描胶囊"]] },
       { id: "CMP-05", name: "方案确认追问与回复底栏 4 按钮", where: "所有完成回复底部（说明文字 + 4 个 MagicOS 方圆钮）", fields: [["confirmAsk", "二次确认追问"], ["confirmReply", "用户确认口令"], ["disclaimer", "底部免责说明"]] },
-      { id: "CMP-06", name: "写回完成与文档更新轻提示", where: "确认写入后，飞书页底部提示条与右侧回执", fields: [["updatedToast", "文档更新轻提示"], ["doneReceipt", "写入完成回执"]] },
+      { id: "CMP-06", name: "写回完成与对话回执（无文档刷新轻提示）", where: "确认写入后，左侧直接变为原生表格（当前演示不含「页面内容已更新」提示条），右侧保留完成回执", fields: [["doneReceipt", "写入完成回执"]] },
       { id: "CMP-07", name: "取消写入分支", where: "确认环节选择不写入，原文档保持不变", fields: [["cancelReply", "用户取消口令"], ["cancelOutcome", "已取消回复"]] }
     ];
 
@@ -852,7 +852,7 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
       { id: 2, name: "阶段 2 · 选区与输入" },
       { id: 3, name: "阶段 3 · 发送与执行" },
       { id: 4, name: "阶段 4 · 方案与确认" },
-      { id: 5, name: "阶段 5 · 写回与刷新" },
+      { id: 5, name: "阶段 5 · 写回与更新" },
       { id: 6, name: "阶段 6 · 追问与取消" }
     ];
 
@@ -862,19 +862,19 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
       { id: "n1_frozen", stage: 1, kind: "branch", cmp: "CMP-04", state: "B1", title: "1.2 进入定帧问屏（未选区）", desc: "灰膜定帧 + 顶部渐变「试试圈选文字或物体」+ 底部快捷胶囊 +「识别屏幕」。", next: "划选文字或圈选区域", path: ["B1", "B2", "B3", "B4", "B5", "B6"] },
       // Stage 2
       { id: "n2_direct_type", stage: 2, kind: "main", cmp: "CMP-02", state: "A2", title: "2.1 不圈选 · 键入未发送", desc: "提示词「把第一段改成表格」留在输入框（带光标 + ↑），对话区保持空白。", next: "发送进入理解态", path: ["A1", "A2", "A3", "A4", "A5", "A6", "A7"] },
-      { id: "n2_text_sel", stage: 2, kind: "branch", cmp: "CMP-02", state: "B2", title: "2.2 划选文字 · 文字引用条", desc: "白矩形挖洞 + 蓝水滴把手 + 工具条；右侧挂出文字引用条 + 键入未发送。", next: "发送上屏文字引用卡", path: ["B1", "B2", "B3", "B4", "B5", "B6"] },
-      { id: "n2_lasso", stage: 2, kind: "branch", cmp: "CMP-02", state: "C2", title: "2.3 圈选区域 · 缩略图预览", desc: "8 控点微光白框 + 两排胶囊；右侧透明玻璃预览框(带×) + 键入未发送。", next: "发送上屏局部截图", path: ["C1", "C2", "C3", "C4", "C5", "C6"] },
+      { id: "n2_text_sel", stage: 2, kind: "branch", cmp: "CMP-02", state: "B2", title: "2.2 划选文字 · 文字引用条", desc: "白矩形挖洞 + 蓝水滴把手 + 工具条；右侧挂出文字引用条 + 键入未发送。", next: "发送后选区消失", path: ["B1", "B2", "B3", "B4", "B5", "B6"] },
+      { id: "n2_lasso", stage: 2, kind: "branch", cmp: "CMP-02", state: "C2", title: "2.3 圈选区域 · 缩略图预览", desc: "8 控点微光白框 + 两排胶囊；右侧透明玻璃预览框(带×) + 键入未发送。", next: "发送后框选消失", path: ["C1", "C2", "C3", "C4", "C5", "C6"] },
       // Stage 3
       { id: "n3_understand", stage: 3, kind: "main", cmp: "CMP-03", state: "A3", title: "3.1 状态 1：正在理解任务", desc: "点击发送后上屏 query 气泡，下方纯单行「正在理解任务」，右钮切为 ■ 停止。", next: "就地切执行中", path: ["A1", "A2", "A3", "A4", "A5", "A6", "A7"] },
       { id: "n3_exec_doc", stage: 3, kind: "main", cmp: "CMP-03", state: "A4", title: "3.2 状态 2：执行中 ⌄", desc: "就地切「执行中 ⌄」+ 虚线 + 单行「正在读取飞书文档技能 >」（点 ⌄ 展开）。", next: "流式输出 3 列表格", path: ["A1", "A2", "A3", "A4", "A5", "A6", "A7"] },
-      { id: "n3_exec_img", stage: 3, kind: "branch", cmp: "CMP-03", state: "C4", title: "3.3 圈选截图执行中", desc: "携带右对齐局部截图，单行进度为「正在识别截图并读取文档技能 >」。", next: "流式输出待确认", path: ["C1", "C2", "C3", "C4", "C5", "C6"] },
+      { id: "n3_exec_img", stage: 3, kind: "branch", cmp: "CMP-03", state: "C4", title: "3.3 圈选截图执行中（选区已消失）", desc: "发送后左侧框选立即消失回无选中定帧态；右侧携局部截图显示「正在识别截图并读取文档技能 >」。", next: "流式输出待确认", path: ["C1", "C2", "C3", "C4", "C5", "C6"] },
       // Stage 4
       { id: "n4_direct_done", stage: 4, kind: "main", cmp: "CMP-05", state: "A5", title: "4.1 不圈选 · 已完成 ⌄ 确认", desc: "就地切「已完成 ⌄」+ 虚线 + 3 列预算表 + 确认追问 + 新版 4 钮。", next: "原地写回表格", path: ["A1", "A2", "A3", "A4", "A5", "A6", "A7"] },
-      { id: "n4_text_done", stage: 4, kind: "branch", cmp: "CMP-05", state: "B5", title: "4.2 划字定帧 · 待确认", desc: "保留灰底文字引用卡与定帧水滴选区，右侧展示表格与确认追问。", next: "确认并退定帧", path: ["B1", "B2", "B3", "B4", "B5", "B6"] },
-      { id: "n4_lasso_done", stage: 4, kind: "branch", cmp: "CMP-05", state: "C5", title: "4.3 圈选定帧 · 待确认", desc: "保留右对齐局部截图与 8 控点白框，右侧展示表格与确认追问。", next: "确认并退定帧", path: ["C1", "C2", "C3", "C4", "C5", "C6"] },
+      { id: "n4_text_done", stage: 4, kind: "branch", cmp: "CMP-05", state: "B5", title: "4.2 划字发后 · 无选中定帧待确认", desc: "左侧保持无选中灰膜定帧态（对齐 R5）；右侧展示文字引用卡、表格、确认追问与「识别屏幕」。", next: "确认并退定帧", path: ["B1", "B2", "B3", "B4", "B5", "B6"] },
+      { id: "n4_lasso_done", stage: 4, kind: "branch", cmp: "CMP-05", state: "C5", title: "4.3 圈选发后 · 无选中定帧待确认", desc: "左侧保持无选中灰膜定帧态（对齐 R5）；右侧展示局部截图、表格、确认追问与「识别屏幕」。", next: "确认并退定帧", path: ["C1", "C2", "C3", "C4", "C5", "C6"] },
       // Stage 5
-      { id: "n5_direct_write", stage: 5, kind: "main", cmp: "CMP-06", state: "A6", title: "5.1 不圈选 · 原地直接刷新", desc: "同一对话上滚保留确认句，确认后无需退定帧，左侧直接变为原生表格。", next: "继续追问或撤回", path: ["A1", "A2", "A3", "A4", "A5", "A6", "A7"] },
-      { id: "n5_frozen_write", stage: 5, kind: "branch", cmp: "CMP-06", state: "C6", title: "5.2 定帧确认 · 退定帧刷新", desc: "确认写入后退出灰膜定帧恢复白页，顶栏恢复 YOYO 球，左侧更新表格。", next: "继续追问或撤回", path: ["C1", "C2", "C3", "C4", "C5", "C6"] },
+      { id: "n5_direct_write", stage: 5, kind: "main", cmp: "CMP-06", state: "A6", title: "5.1 不圈选 · 原地直接更新表格", desc: "同一对话上滚保留确认句，确认后左侧第一段直接变为原生表格（无「页面内容已更新」提示条）。", next: "继续追问或撤回", path: ["A1", "A2", "A3", "A4", "A5", "A6", "A7"] },
+      { id: "n5_frozen_write", stage: 5, kind: "branch", cmp: "CMP-06", state: "C6", title: "5.2 定帧确认 · 退定帧更新表格", desc: "确认写入后退出灰膜定帧恢复白页与 YOYO 球，左侧直接更新为原生表格（无提示条）。", next: "继续追问或撤回", path: ["C1", "C2", "C3", "C4", "C5", "C6"] },
       // Stage 6
       { id: "n6_followup", stage: 6, kind: "main", cmp: "CMP-06", state: "A7", title: "6.1 多轮追问补充「用途说明」", desc: "在同一对话中继续追问补充用途列，飞书表格实时扩为 4 列完整表。", next: "完成多轮闭环", path: ["A1", "A2", "A3", "A4", "A5", "A6", "A7"] },
       { id: "n6_cancel", stage: 6, kind: "stop", cmp: "CMP-07", state: "X6", title: "6.2 取消写入 · 保留原文", desc: "回复「取消，先不改」，左侧飞书文档保持原文不变，右侧记录已取消。", next: "重新发起编辑", path: ["A1", "A2", "A3", "A4", "A5", "X6"] }
@@ -886,23 +886,23 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
       A3: { title: "A3 · 不圈选 · 状态 1 正在理解任务", cmp: "CMP-03", desc: "点击发送后首次上屏用户气泡（无引用卡/缩略图），下方显示纯单行「正在理解任务」，右钮切为 ■ 停止生成。" },
       A4: { title: "A4 · 不圈选 · 状态 2 执行中 ⌄", cmp: "CMP-03", desc: "同一位置就地切为「执行中 ⌄」+ 横向虚线 + 当前单行进度「正在读取飞书文档技能 >」，过程不全部摊开；点击 ⌄ 可展开查看过程明细。" },
       A5: { title: "A5 · 不圈选 · 状态 3 已完成 ⌄ 确认", cmp: "CMP-05", desc: "就地切为「已完成 ⌄」+ 虚线 + 流式呈现 3 列预算表 + 二次确认追问 + 新版说明与 4 个圆润方圆钮，左侧文档尚未写入。" },
-      A6: { title: "A6 · 不圈选 · 确认写入原地刷新", cmp: "CMP-06", desc: "同一对话向上滚动保留确认追问，用户确认后无需退出定帧，左侧飞书文档第一段原地替换为原生 3 列表格 + 底部「✓ 页面内容已更新」。" },
+      A6: { title: "A6 · 不圈选 · 确认写入直接更新", cmp: "CMP-06", desc: "同一对话向上滚动保留确认追问，用户确认后无需退出定帧，左侧飞书文档第一段原地替换为原生 3 列表格（当前演示不含「页面内容已更新」轻提示）。" },
       A7: { title: "A7 · 多轮继续追问 · 扩为 4 列详细表", cmp: "CMP-06", desc: "继续在同一对话内追问补充每项预算用途，飞书原生表格无缝更新为 4 列详细表，保留完整历史上下文。" },
       X6: { title: "X6 · 取消写入 · 保留原文不变", cmp: "CMP-07", desc: "用户在确认阶段回复「取消，先不改」，右侧记录已取消本次写入，左侧飞书文档第一段保持原文不变。" },
 
       B1: { title: "B1 · 定帧问屏 · 进入定帧页（对话前）", cmp: "CMP-04", desc: "点击透明问屏左钮进入定帧页：左侧柔和灰膜（无粗蓝框）+ 顶部渐变胶囊「试试圈选文字或物体」+ 底部快捷胶囊排；右侧「AI 伴随中」+「识别屏幕」。" },
       B2: { title: "B2 · 划选文字 · 文字引用条 + 键入未发送", cmp: "CMP-02", desc: "左侧划选第一段呈白色矩形挖洞 + 蓝水滴把手 +「AI解读 复制 全选 翻译 分享 搜索」；右侧输入框上方挂出文字引用条 + 键入「把这段改成表格」与 ↑ 发送。" },
-      B3: { title: "B3 · 划选文字 · 状态 1 正在理解任务", cmp: "CMP-03", desc: "点击发送后右侧先上屏浅灰文字引用卡 + 用户气泡 + 单行「正在理解任务」，左侧保留划字定帧选区。" },
-      B4: { title: "B4 · 划选文字 · 状态 2 执行中 ⌄", cmp: "CMP-03", desc: "保留灰底文字引用卡与气泡，下方就地切为「执行中 ⌄」+ 虚线 + 单行「正在读取飞书文档技能 >」。" },
-      B5: { title: "B5 · 划选文字 · 状态 3 已完成 ⌄ 待确认", cmp: "CMP-05", desc: "保留文字引用卡与左侧划字定帧，右侧切为「已完成 ⌄」+ 3 列预算表 + 确认追问 + 新版 4 钮。" },
-      B6: { title: "B6 · 划选文字 · 确认写入并退出定帧", cmp: "CMP-06", desc: "同一对话上滚保留确认句，确认写入后退出灰膜定帧恢复白页与 YOYO 3D 球，左侧更新为原生表格 +「✓ 页面内容已更新」。" },
+      B3: { title: "B3 · 划选文字 · 发后选区消失 + 正在理解任务", cmp: "CMP-03", desc: "点击发送后左侧划字选区立即消失，回到无选中的灰色定帧态（顶部「试试圈选文字或物体」+ 底部快捷胶囊，对齐 R5）；右侧上屏灰底文字引用卡 + 用户气泡 + 单行「正在理解任务」。" },
+      B4: { title: "B4 · 划选文字 · 状态 2 执行中 ⌄", cmp: "CMP-03", desc: "左侧保持无选中灰膜定帧态；右侧保留灰底文字引用卡与气泡，下方就地切为「执行中 ⌄」+ 虚线 + 单行「正在读取飞书文档技能 >」。" },
+      B5: { title: "B5 · 划选文字 · 状态 3 已完成 ⌄ 待确认", cmp: "CMP-05", desc: "对齐 R5：左侧保持无选中灰膜定帧态（无蓝水滴选区）；右侧保留文字引用卡，切为「已完成 ⌄」+ 3 列预算表 + 确认追问 + 新版 4 钮 +「识别屏幕」。" },
+      B6: { title: "B6 · 划选文字 · 确认写入并退出定帧", cmp: "CMP-06", desc: "同一对话上滚保留确认句，确认写入后退出灰膜定帧恢复白页与 YOYO 3D 球，左侧更新为原生表格（无「页面内容已更新」轻提示）。" },
 
       C1: { title: "C1 · 定帧问屏 · 进入定帧页（对话前）", cmp: "CMP-04", desc: "进入定帧问屏：左侧柔和灰膜（无粗蓝框）+ 顶部渐变胶囊「试试圈选文字或物体」+ 底部快捷胶囊排；右侧「AI 伴随中」+「识别屏幕」。" },
       C2: { title: "C2 · 圈选区域 · 玻璃缩略图预览 + 键入未发送", cmp: "CMP-02", desc: "左侧 8 控点微光白框框选区域 + 两排胶囊（问 YOYO 保存 分享 / 选文本）；右侧透明玻璃预览框内含带 × 局部截图 + 输入框键入「把框选内容改成表格」与 ↑。" },
-      C3: { title: "C3 · 圈选区域 · 状态 1 正在理解任务", cmp: "CMP-03", desc: "点击发送后右侧先上屏右对齐圆角局部截图（无 ×）+ 用户气泡 + 单行「正在理解任务」，左侧保留 8 控点白框。" },
-      C4: { title: "C4 · 圈选区域 · 状态 2 执行中 ⌄", cmp: "CMP-03", desc: "保留局部截图与气泡，下方就地切为「执行中 ⌄」+ 虚线 + 单行「正在识别截图并读取文档技能 >」。" },
-      C5: { title: "C5 · 圈选区域 · 状态 3 已完成 ⌄ 待确认", cmp: "CMP-05", desc: "保留局部截图与左侧 8 控点白框，右侧切为「已完成 ⌄」+ 3 列预算表 + 确认追问 + 新版 4 钮。" },
-      C6: { title: "C6 · 圈选区域 · 确认写入并退出定帧", cmp: "CMP-06", desc: "同一对话上滚保留确认句，确认写入后退出灰膜定帧恢复白页与 YOYO 3D 球，左侧更新为原生表格 +「✓ 页面内容已更新」。" }
+      C3: { title: "C3 · 圈选区域 · 发后框选消失 + 正在理解任务", cmp: "CMP-03", desc: "点击发送后左侧 8 控点白框与两排胶囊立即消失，回到无选中的灰色定帧态（对齐 R5）；右侧上屏右对齐圆角局部截图（无 ×）+ 用户气泡 + 单行「正在理解任务」。" },
+      C4: { title: "C4 · 圈选区域 · 状态 2 执行中 ⌄", cmp: "CMP-03", desc: "左侧保持无选中灰膜定帧态；右侧保留局部截图与气泡，下方就地切为「执行中 ⌄」+ 虚线 + 单行「正在识别截图并读取文档技能 >」。" },
+      C5: { title: "C5 · 圈选区域 · 状态 3 已完成 ⌄ 待确认", cmp: "CMP-05", desc: "左侧保持无选中灰膜定帧态（对齐 R5，无 8 控点白框）；右侧保留右对齐局部截图，切为「已完成 ⌄」+ 3 列预算表 + 确认追问 + 新版 4 钮 +「识别屏幕」。" },
+      C6: { title: "C6 · 圈选区域 · 确认写入并退出定帧", cmp: "CMP-06", desc: "同一对话上滚保留确认句，确认写入后退出灰膜定帧恢复白页与 YOYO 3D 球，左侧更新为原生表格（无「页面内容已更新」轻提示）。" }
     };
 
     // ================= PAGE & COMPONENT CATALOG (Left: Mock, Right: Real Refs + Missing Gaps) =================
@@ -950,36 +950,44 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
         when: "阶段 1 分支：灰膜定帧 + 顶部渐变「试试圈选文字或物体」+ 底部快捷胶囊排 +「识别屏幕」",
         components: ["CMP-04", "CMP-01"],
         refs: [
-          { key: "R2", note: "R2 整页参考：定帧页对话前（已忽略橙色标注线）" },
-          { key: "R5", note: "R5 整页参考：定帧页对话后保留顶部渐变提示与底部快捷胶囊" }
+          { key: "R2", note: "R2 整页参考：定帧页对话前（已忽略橙色标注线）" }
         ]
       },
       {
-        id: "p_text_sel", state: "B3", name: "定帧 · 划选文字（分支 B）",
-        when: "阶段 2–4 分支 B：白矩形挖洞 + 蓝水滴把手 +「AI解读 复制 全选 翻译 分享 搜索」，发后上屏灰底文字引用卡",
-        components: ["CMP-02", "CMP-05"],
-        refs: [{ key: "R3", note: "R3 整页参考：划字水滴选区 + 灰底文字引用卡（已统一去粗蓝框）" }]
+        id: "p_text_pre", state: "B2", name: "定帧 · 划选文字 · 发消息前（分支 B）",
+        when: "阶段 2 分支 B：白矩形挖洞 + 蓝水滴把手 +「AI解读 复制 全选 翻译 分享 搜索」，右侧挂出文字引用条 + 键入未发送",
+        components: ["CMP-02"],
+        refs: [{ key: "R3", note: "R3 整页参考：划字水滴选区视觉参考（发消息后选区即消失回 R5 无选中定帧态）" }]
+      },
+      {
+        id: "p_text_post", state: "B5", name: "定帧 · 划选文字 · 发消息后（选区消失回无选中定帧态）",
+        when: "阶段 3–4 分支 B：点击发送后左侧划字选区消失，恢复无选中的灰膜定帧页（顶渐变提示 + 底部快捷胶囊）；右侧展示灰底文字引用卡与回复",
+        components: ["CMP-04", "CMP-03", "CMP-05"],
+        refs: [{ key: "R5", note: "R5 整页参考：定帧页对话后（左侧无选中状态 + 顶部渐变胶囊 + 底部快捷胶囊 + 右侧识别屏幕）" }]
       },
       {
         id: "p_lasso_pre", state: "C2", name: "定帧 · 圈选区域 · 发消息前（分支 C）",
         when: "阶段 2 分支 C：8 控点微光白框 + 两排胶囊（问 YOYO 保存 分享 / 选文本）；右侧透明玻璃预览框(带 ×) + 键入未发送",
         components: ["CMP-02"],
-        refs: [{ key: "R7", note: "R7 整页参考：圈选后发消息前（8 控点框 + 两排胶囊 + 玻璃预览框 + ↑发送）" }]
-      },
-      {
-        id: "p_lasso_post", state: "C5", name: "定帧 · 圈选区域 · 发消息后（分支 C）",
-        when: "阶段 3–4 分支 C：右侧上屏右对齐局部截图（无 ×）+ 气泡 + 三段执行态 + 表格确认",
-        components: ["CMP-03", "CMP-05"],
         refs: [
-          { key: "R8", note: "R8 整页参考：圈选后发消息后（右对齐局部截图 + 回复 + 新版 4 钮）" },
+          { key: "R7", note: "R7 整页参考：圈选后发消息前（8 控点框 + 两排胶囊 + 玻璃预览框 + ↑发送）" },
           { key: "R4", note: "R4 真机参考：8 控点白色取景框与局部截图缩略图实拍" }
         ]
       },
       {
-        id: "p_writeback", state: "C6", name: "确认写入 · 退出定帧并刷新飞书表格",
-        when: "阶段 5：确认写入后左侧更新为原生表格 +「页面内容已更新」轻提示，右侧连续上滚保留回执",
+        id: "p_lasso_post", state: "C5", name: "定帧 · 圈选区域 · 发消息后（选区消失回无选中定帧态）",
+        when: "阶段 3–4 分支 C：点击发送后左侧 8 控点白框与两排胶囊消失，恢复无选中的灰膜定帧页；右侧保留右对齐局部截图 + 三段执行态 + 表格确认",
+        components: ["CMP-04", "CMP-03", "CMP-05"],
+        refs: [
+          { key: "R5", note: "R5 整页参考：发消息后左侧选区消失，回到无选中灰膜定帧态" },
+          { key: "R8", note: "R8 右栏布局参考：右对齐局部截图缩略图（无 ×）+ 回复与 4 钮（左侧已按最新结论改为无选中态）" }
+        ]
+      },
+      {
+        id: "p_writeback", state: "C6", name: "确认写入 · 退出定帧并更新飞书表格",
+        when: "阶段 5：确认写入后退出定帧恢复白页，左侧直接更新为原生表格（当前演示不含「页面内容已更新」轻提示），右侧连续上滚保留回执",
         components: ["CMP-06"],
-        refs: [] // Missing real-device screenshot for post-writeback toast & transition!
+        refs: [] // Missing real-device screenshot for post-writeback transition!
       },
       {
         id: "p_cancel", state: "X6", name: "取消写入 / 撤回分支",
@@ -1070,7 +1078,7 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
         const branch = stateId[0];
         const stage = Number(stateId.slice(1));
         const isFrozen = (branch === "B" || branch === "C") && stage >= 1 && stage <= 5;
-        const isBText = branch === "B" && stage >= 2 && stage <= 5;
+        const isBText = branch === "B" && stage === 2;
         return `device-shell mode-${isFrozen ? "frozen" : "normal"}${isFrozen && !isBText ? " tl-nosel" : ""}`;
       },
       renderDeviceHTML(stateId, editable) {
@@ -1080,9 +1088,9 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
         const stage = Number(stateId.slice(1));
         const isEn = this.scene === "aurora_en";
         const isFrozen = (branch === "B" || branch === "C") && stage >= 1 && stage <= 5;
-        const showFrozenIdleChrome = (branch === "B" || branch === "C") && stage === 1;
-        const isTextSel = branch === "B" && stage >= 2 && stage <= 5;
-        const isRegionLasso = branch === "C" && stage >= 2 && stage <= 5;
+        const isTextSel = branch === "B" && stage === 2;
+        const isRegionLasso = branch === "C" && stage === 2;
+        const showFrozenIdleChrome = isFrozen && !isTextSel && !isRegionLasso;
         const isUpdated3 = (branch === "A" || branch === "B" || branch === "C") && stage === 6;
         const isUpdated4 = branch === "A" && stage === 7;
         const isUpdatedDoc = isUpdated3 || isUpdated4;
@@ -1254,7 +1262,8 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
           footerHTML = voiceCapsule(holdSpeak, "stop");
         } else if (stage === 5) {
           bodyHTML = turn1Done;
-          footerHTML = voiceCapsule(holdSpeak, "kbd");
+          const scanPill5 = showFrozenIdleChrome ? `<div class="glass-scan-pill">${SVG.scanScreen}<span>${this.spec("CMP-04", "scanPill")}</span></div>` : "";
+          footerHTML = `${scanPill5}${voiceCapsule(holdSpeak, "kbd")}`;
         } else if (stage === 6) {
           bodyClass = "yoyo-body scrolled";
           bodyHTML = turn1Done + turn2Write;
@@ -1284,10 +1293,12 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
                </div>
              </div>`
           : `<h2 class="feishu-h2 first" ${ed}>${s.h1}</h2>
-             ${isUpdated4 ? feishuTable4 : isUpdated3 ? feishuTable3 : `<div class="feishu-p"><span class="sel-cutout-box"><span class="cursor-bar start"></span><span class="sel-highlight-span" ${ed}>${s.targetParagraph}</span><span class="cursor-bar end"></span></span></div>`}
+             ${isUpdated4 ? feishuTable4 : isUpdated3 ? feishuTable3 : isTextSel
+               ? `<div class="feishu-p"><span class="sel-cutout-box"><span class="cursor-bar start"></span><span class="sel-highlight-span" ${ed}>${s.targetParagraph}</span><span class="cursor-bar end"></span></span></div>`
+               : `<div class="feishu-p" ${ed}>${s.targetParagraph}</div>`}
              ${isTextSel ? `<div class="sel-mini-dash"></div><div class="magicos-sel-pill"><span class="ai-read-item">${SVG.aiSparkleDual}<span>${s.toolbarItems[0]}</span></span>${s.toolbarItems.slice(1).map(t => `<span>${t}</span>`).join("")}</div>` : ""}`;
 
-        const toastHTML = isUpdatedDoc ? `<div class="feishu-updated-pill"><span style="color:#4ade80;">✓</span><span>${this.spec("CMP-06", "updatedToast")}</span></div>` : "";
+        const toastHTML = "";
         const hintHTML = showFrozenIdleChrome ? `<div class="frozen-hint-pill"><span>${this.spec("CMP-04", "hintPill")}</span></div>` : "";
         const qpillsHTML = showFrozenIdleChrome ? `<div class="frozen-bottom-pills">
           <span class="frozen-qpill">${SVG.qpAsk}<span>屏幕问答</span><span style="font-size:10px;opacity:.6;">⌃</span></span>
@@ -1447,7 +1458,7 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
             <div class="catalog-top-row">
               <div>
                 <h2 class="section-title">页面与组件对照（左：当前 Mock · 右：真机参考图 / 缺口标注）</h2>
-                <p class="section-sub">共整理 11 个关键页面、14 张真机参考图（8 张整页 + 6 张组件特写）。缺真机截图的页面已直接标明。点左侧任意 Mock 图可直达模拟器操作；组件文案收在每页下方，改一处同步生效。</p>
+                <p class="section-sub">共整理 12 个关键页面、14 张真机参考图（8 张整页 + 6 张组件特写）。缺真机截图的页面已直接标明。点左侧任意 Mock 图可直达模拟器操作；组件文案收在每页下方，改一处同步生效。</p>
               </div>
               <button type="button" class="wb-btn white" onclick="WB.resetSpecs()">恢复默认文案规格</button>
             </div>

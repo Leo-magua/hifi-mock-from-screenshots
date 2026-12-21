@@ -2200,7 +2200,7 @@
           { id: "A3", num: "A3", badge: "白色正常态 · 状态 1", title: "发送后出现气泡 · 正在理解任务", desc: "无引用卡/无缩略图，直接上屏用户气泡 + 单行「正在理解任务」，右钮切为 ■ 停止。", shellMode: "normal" },
           { id: "A4", num: "A4", badge: "白色正常态 · 状态 2", title: "就地切「执行中 ⌄」+ 单行进度", desc: "同一位置切为「执行中 ⌄」+ 虚线 + 单行「正在读取飞书文档技能 >」（点击 ⌄ 展开明细）。", shellMode: "normal" },
           { id: "A5", num: "A5", badge: "白色正常态 · 状态 3", title: "就地切「已完成 ⌄」+ 3 列表格确认", desc: "切为「已完成 ⌄」+ 虚线 + 流式输出 3 列预算表 + 确认追问 + 新版 4 钮，左侧文档保持原文。", shellMode: "normal" },
-          { id: "A6", num: "A6", badge: "白色正常态 · 写回完成", title: "确认写入 · 左侧原地直接刷新表格", desc: "同一对话上滚保留确认追问，确认后无需退定帧，左侧原地替换为飞书原生表格 +「页面内容已更新」。", shellMode: "normal" },
+          { id: "A6", num: "A6", badge: "白色正常态 · 写回完成", title: "确认写入 · 左侧原地直接更新表格", desc: "同一对话上滚保留确认追问，确认后无需退定帧，左侧原地替换为飞书原生表格（无「页面内容已更新」轻提示）。", shellMode: "normal" },
         ],
       },
       B: {
@@ -2210,10 +2210,10 @@
         steps: [
           { id: "B1", num: "B1", badge: "灰色定帧页 · 对话前", title: "进入定帧页（未选字）", desc: "对齐 R2：柔和灰膜定帧（无粗蓝框）+ 顶部渐变胶囊「试试圈选文字或物体」+ 底部快捷胶囊 + 右侧「识别屏幕」。", shellMode: "frozen" },
           { id: "B2", num: "B2", badge: "灰色定帧页 · 划字未发送", title: "划选第一段文字 + 文字引用条 + 输入提示词", desc: "左侧白色矩形挖洞 + 蓝水滴把手 +「AI解读 复制 全选 翻译 分享 搜索」；右侧输入框上方挂出文字引用条 + 输入「把这段改成表格」与 ↑ 发送。", shellMode: "frozen" },
-          { id: "B3", num: "B3", badge: "灰色定帧页 · 状态 1", title: "发送后上屏「灰底文字引用卡」+ 正在理解任务", desc: "对齐 R3/E4：右侧先上屏灰底文字引用卡 + 用户气泡 + 单行「正在理解任务」，左侧保留划字选区。", shellMode: "frozen" },
-          { id: "B4", num: "B4", badge: "灰色定帧页 · 状态 2", title: "就地切「执行中 ⌄」+ 单行进度", desc: "对齐 E5：保留灰底文字引用卡与气泡，下方就地切为「执行中 ⌄」+ 虚线 +「正在读取飞书文档技能 >」。", shellMode: "frozen" },
-          { id: "B5", num: "B5", badge: "灰色定帧页 · 状态 3", title: "就地切「已完成 ⌄」+ 3 列表格确认", desc: "对齐 R3/E6：切为「已完成 ⌄」+ 虚线 + 3 列预算表 + 确认追问 + 新版 4 钮，左侧仍保持定帧选区（写入前）。", shellMode: "frozen" },
-          { id: "B6", num: "B6", badge: "白色正常态 · 退定帧更新", title: "确认写入并退出定帧 · 文档更新为表格", desc: "同一对话上滚保留确认追问，确认后退出灰膜定帧恢复白页，左侧刷新为飞书原生表格 +「页面内容已更新」。", shellMode: "normal" },
+          { id: "B3", num: "B3", badge: "灰色定帧页 · 发后选区消失", title: "发送后选区消失 · 上屏文字引用卡 + 正在理解任务", desc: "对齐 R5/E4：点击发送后左侧划字选区立即消失，回到无选中灰膜定帧态；右侧上屏灰底文字引用卡 + 用户气泡 + 单行「正在理解任务」。", shellMode: "frozen" },
+          { id: "B4", num: "B4", badge: "灰色定帧页 · 状态 2", title: "就地切「执行中 ⌄」+ 单行进度", desc: "对齐 R5/E5：左侧保持无选中定帧态；右侧保留灰底文字引用卡与气泡，下方就地切为「执行中 ⌄」+ 虚线 +「正在读取飞书文档技能 >」。", shellMode: "frozen" },
+          { id: "B5", num: "B5", badge: "灰色定帧页 · 状态 3", title: "就地切「已完成 ⌄」+ 3 列表格确认", desc: "对齐 R5/E6：左侧保持无选中灰膜定帧态；右侧切为「已完成 ⌄」+ 虚线 + 3 列预算表 + 确认追问 + 新版 4 钮 +「识别屏幕」。", shellMode: "frozen" },
+          { id: "B6", num: "B6", badge: "白色正常态 · 退定帧更新", title: "确认写入并退出定帧 · 文档更新为表格", desc: "同一对话上滚保留确认追问，确认后退出灰膜定帧恢复白页，左侧直接更新为飞书原生表格（无「页面内容已更新」轻提示）。", shellMode: "normal" },
         ],
       },
       C: {
@@ -2223,10 +2223,10 @@
         steps: [
           { id: "C1", num: "C1", badge: "灰色定帧页 · 对话前", title: "进入定帧页（未圈选）", desc: "对齐 R2：柔和灰膜定帧（无粗蓝框）+ 顶部渐变胶囊「试试圈选文字或物体」+ 底部快捷胶囊 + 右侧「识别屏幕」。", shellMode: "frozen" },
           { id: "C2", num: "C2", badge: "灰色定帧页 · 圈选未发送", title: "8 控点圈选区域 + 玻璃缩略图预览框 + 输入提示词", desc: "对齐 R7：左侧 8 控点微光白框 + 两排胶囊（问 YOYO 保存 分享 / 选文本）；右侧透明玻璃预览框（带 × 局部截图）+ 输入「把框选内容改成表格」与 ↑。", shellMode: "frozen" },
-          { id: "C3", num: "C3", badge: "灰色定帧页 · 状态 1", title: "发送后上屏「右对齐局部截图」+ 正在理解任务", desc: "对齐 R8/E4：右侧先上屏右对齐圆角局部截图（无 ×）+ 用户气泡 + 单行「正在理解任务」，左侧保留 8 控点白框。", shellMode: "frozen" },
-          { id: "C4", num: "C4", badge: "灰色定帧页 · 状态 2", title: "就地切「执行中 ⌄」+ 单行进度", desc: "对齐 E5：保留局部截图与气泡，下方就地切为「执行中 ⌄」+ 虚线 +「正在识别截图并读取文档技能 >」。", shellMode: "frozen" },
-          { id: "C5", num: "C5", badge: "灰色定帧页 · 状态 3", title: "就地切「已完成 ⌄」+ 3 列表格确认", desc: "对齐 R8/E6：切为「已完成 ⌄」+ 虚线 + 3 列预算表 + 确认追问 + 新版 4 钮，左侧仍保持 8 控点定帧选区（写入前）。", shellMode: "frozen" },
-          { id: "C6", num: "C6", badge: "白色正常态 · 退定帧更新", title: "确认写入并退出定帧 · 文档更新为表格", desc: "同一对话上滚保留确认追问，确认后退出灰膜定帧恢复白页，左侧刷新为飞书原生表格 +「页面内容已更新」。", shellMode: "normal" },
+          { id: "C3", num: "C3", badge: "灰色定帧页 · 发后框选消失", title: "发送后框选消失 · 上屏局部截图 + 正在理解任务", desc: "对齐 R5/E4：点击发送后左侧 8 控点白框立即消失，回到无选中灰膜定帧态；右侧上屏右对齐圆角局部截图（无 ×）+ 用户气泡 + 单行「正在理解任务」。", shellMode: "frozen" },
+          { id: "C4", num: "C4", badge: "灰色定帧页 · 状态 2", title: "就地切「执行中 ⌄」+ 单行进度", desc: "对齐 R5/E5：左侧保持无选中定帧态；右侧保留局部截图与气泡，下方就地切为「执行中 ⌄」+ 虚线 +「正在识别截图并读取文档技能 >」。", shellMode: "frozen" },
+          { id: "C5", num: "C5", badge: "灰色定帧页 · 状态 3", title: "就地切「已完成 ⌄」+ 3 列表格确认", desc: "对齐 R5/E6：左侧保持无选中灰膜定帧态；右侧切为「已完成 ⌄」+ 虚线 + 3 列预算表 + 确认追问 + 新版 4 钮 +「识别屏幕」。", shellMode: "frozen" },
+          { id: "C6", num: "C6", badge: "白色正常态 · 退定帧更新", title: "确认写入并退出定帧 · 文档更新为表格", desc: "同一对话上滚保留确认追问，确认后退出灰膜定帧恢复白页，左侧直接更新为飞书原生表格（无「页面内容已更新」轻提示）。", shellMode: "normal" },
         ],
       },
     };
@@ -2242,9 +2242,10 @@
       const stage = Number(stepId.slice(1)); // 1..6
       const isEn = sceneKey === "aurora_en";
 
-      const showFrozenIdleChrome = (branch === "B" || branch === "C") && stage === 1;
-      const isTextSel = branch === "B" && stage >= 2 && stage <= 5;
-      const isRegionLasso = branch === "C" && stage >= 2 && stage <= 5;
+      const isFrozen = stepMeta.shellMode === "frozen";
+      const isTextSel = branch === "B" && stage === 2;
+      const isRegionLasso = branch === "C" && stage === 2;
+      const showFrozenIdleChrome = isFrozen && !isTextSel && !isRegionLasso;
       const isUpdatedDoc = stage === 6;
 
       const queryMap = {
@@ -2439,7 +2440,7 @@
         footerHTML = voiceCapsule(s.normal.holdSpeak, "stop");
       } else if (stage === 5) {
         bodyHTML = turn1CompleteHTML;
-        footerHTML = voiceCapsule(s.normal.holdSpeak, "kbd");
+        footerHTML = `${showFrozenIdleChrome ? scanScreenPill : ""}${voiceCapsule(s.normal.holdSpeak, "kbd")}`;
       } else if (stage === 6) {
         bodyClass = "yoyo-body scrolled";
         bodyHTML = `${turn1CompleteHTML}${turn2WriteDoneHTML}`;
@@ -2477,13 +2478,15 @@
           <h2 class="feishu-h2 first" ${ed}>${s.h1}</h2>
           ${isUpdatedDoc
             ? feishuUpdatedTableHTML
-            : `<div class="feishu-p">
-                 <span class="sel-cutout-box">
-                   <span class="cursor-bar start"></span>
-                   <span class="sel-highlight-span" ${ed}>${s.targetParagraph}</span>
-                   <span class="cursor-bar end"></span>
-                 </span>
-               </div>`}
+            : isTextSel
+              ? `<div class="feishu-p">
+                   <span class="sel-cutout-box">
+                     <span class="cursor-bar start"></span>
+                     <span class="sel-highlight-span" ${ed}>${s.targetParagraph}</span>
+                     <span class="cursor-bar end"></span>
+                   </span>
+                 </div>`
+              : `<div class="feishu-p" ${ed}>${s.targetParagraph}</div>`}
           ${isTextSel ? `<div class="sel-mini-dash"></div>
           <div class="magicos-sel-pill">
             <span class="ai-read-item">${SVG.aiSparkleDual}<span>${s.toolbarItems[0]}</span></span>
@@ -2491,9 +2494,7 @@
           </div>` : ""}
         `;
 
-      const updatedToastHTML = isUpdatedDoc
-        ? `<div class="feishu-updated-pill"><span style="color:#4ade80;">✓</span><span>${isEn ? "Document updated" : "页面内容已更新"}</span></div>`
-        : "";
+      const updatedToastHTML = "";
 
       const frozenTopHintHTML = showFrozenIdleChrome
         ? `<div class="frozen-hint-pill"><span>${isEn ? "Try circling text or objects" : "试试圈选文字或物体"}</span></div>`
@@ -2644,8 +2645,8 @@
       if (viewId === "frozen") return "device-shell mode-frozen tl-nosel";
       const st = ALL_STEPS.find(x => x.id === viewId);
       if (!st) return "device-shell mode-normal";
-      // Only Branch B stages 2..5 show the text-selection cutout + blue cursor handles
-      const isBTextSel = st.id[0] === "B" && Number(st.id.slice(1)) >= 2 && Number(st.id.slice(1)) <= 5;
+      // Only Branch B stage 2 (pre-send) shows the text-selection cutout + blue cursor handles
+      const isBTextSel = st.id === "B2";
       const noSel = (st.shellMode === "frozen" && !isBTextSel) ? " tl-nosel" : "";
       return `device-shell mode-${st.shellMode}${noSel}`;
     }
