@@ -1912,9 +1912,11 @@
       <div class="ctrl-group">
         <span class="ctrl-label">显示状态</span>
         <div class="seg-tabs">
-          <button id="btnFlow" type="button" class="seg-btn">全流程分镜 (8步)</button>
-          <button id="btnNormal" type="button" class="seg-btn">白色正常态</button>
-          <button id="btnFrozen" type="button" class="seg-btn">灰色定帧页</button>
+          <button id="btnBranchA" type="button" class="seg-btn">分支 A · 不圈选</button>
+          <button id="btnBranchB" type="button" class="seg-btn">分支 B · 划选文字</button>
+          <button id="btnBranchC" type="button" class="seg-btn">分支 C · 圈选区域</button>
+          <button id="btnNormal" type="button" class="seg-btn">正常态单页</button>
+          <button id="btnFrozen" type="button" class="seg-btn">定帧态单页</button>
           <button id="btnCompare" type="button" class="seg-btn">双态对比</button>
         </div>
         <button id="btnPlay" type="button" class="seg-btn play" title="按当前状态播放一段演示动画（视频录制用同一条时间轴）">▶ 播放演示</button>
@@ -2187,71 +2189,71 @@
 
     const RAIL_KEYS = ["msg", "cal", "docs", "base", "vc", "contacts", "minutes", "work"];
 
-    const FLOW_STEPS = [
-      {
-        id: "step1", num: "环节 1", badge: "白色正常态 · 空白页",
-        title: "初始空白对话页（未输入）",
-        desc: "左侧飞书文档正常浏览；右侧为干净的空白伴随页（无多余假卡片），底部为统一玻璃输入框（透明左钮 + 按住说话 + 键盘）。",
-        shellMode: "normal",
+    const BRANCHES = {
+      A: {
+        id: "A",
+        name: "分支 A · 不圈选（直接伴随对话，无定帧页）",
+        short: "分支 A · 不圈选",
+        steps: [
+          { id: "A1", num: "A1", badge: "白色正常态 · 空白页", title: "空白伴随页（未输入）", desc: "全程无定帧灰膜；左侧飞书文档正常浏览，右侧干净空白，底部统一透明左钮输入框。", shellMode: "normal" },
+          { id: "A2", num: "A2", badge: "白色正常态 · 未发送", title: "输入框键入「把第一段改成表格」", desc: "提示词留在输入框内（带光标），右钮切为 ↑ 发送；对话区仍保持空白。", shellMode: "normal" },
+          { id: "A3", num: "A3", badge: "白色正常态 · 状态 1", title: "发送后出现气泡 · 正在理解任务", desc: "无引用卡/无缩略图，直接上屏用户气泡 + 单行「正在理解任务」，右钮切为 ■ 停止。", shellMode: "normal" },
+          { id: "A4", num: "A4", badge: "白色正常态 · 状态 2", title: "就地切「执行中 ⌄」+ 单行进度", desc: "同一位置切为「执行中 ⌄」+ 虚线 + 单行「正在读取飞书文档技能 >」（点击 ⌄ 展开明细）。", shellMode: "normal" },
+          { id: "A5", num: "A5", badge: "白色正常态 · 状态 3", title: "就地切「已完成 ⌄」+ 3 列表格确认", desc: "切为「已完成 ⌄」+ 虚线 + 流式输出 3 列预算表 + 确认追问 + 新版 4 钮，左侧文档保持原文。", shellMode: "normal" },
+          { id: "A6", num: "A6", badge: "白色正常态 · 写回完成", title: "确认写入 · 左侧原地直接刷新表格", desc: "同一对话上滚保留确认追问，确认后无需退定帧，左侧原地替换为飞书原生表格 +「页面内容已更新」。", shellMode: "normal" },
+        ],
       },
-      {
-        id: "step2", num: "环节 2", badge: "白色正常态 · 输入中未发送",
-        title: "输入框键入「把第一段改成表格」（未发送）",
-        desc: "提示词仍在底部输入框内（带输入光标），右侧按钮切为 ↑ 发送圆钮；此时对话区保持空白，尚未出现 query 气泡。",
-        shellMode: "normal",
+      B: {
+        id: "B",
+        name: "分支 B · 定帧问屏 · 划选文字（选文本）",
+        short: "分支 B · 划选文字",
+        steps: [
+          { id: "B1", num: "B1", badge: "灰色定帧页 · 对话前", title: "进入定帧页（未选字）", desc: "对齐 R2：柔和灰膜定帧（无粗蓝框）+ 顶部渐变胶囊「试试圈选文字或物体」+ 底部快捷胶囊 + 右侧「识别屏幕」。", shellMode: "frozen" },
+          { id: "B2", num: "B2", badge: "灰色定帧页 · 划字未发送", title: "划选第一段文字 + 文字引用条 + 输入提示词", desc: "左侧白色矩形挖洞 + 蓝水滴把手 +「AI解读 复制 全选 翻译 分享 搜索」；右侧输入框上方挂出文字引用条 + 输入「把这段改成表格」与 ↑ 发送。", shellMode: "frozen" },
+          { id: "B3", num: "B3", badge: "灰色定帧页 · 状态 1", title: "发送后上屏「灰底文字引用卡」+ 正在理解任务", desc: "对齐 R3/E4：右侧先上屏灰底文字引用卡 + 用户气泡 + 单行「正在理解任务」，左侧保留划字选区。", shellMode: "frozen" },
+          { id: "B4", num: "B4", badge: "灰色定帧页 · 状态 2", title: "就地切「执行中 ⌄」+ 单行进度", desc: "对齐 E5：保留灰底文字引用卡与气泡，下方就地切为「执行中 ⌄」+ 虚线 +「正在读取飞书文档技能 >」。", shellMode: "frozen" },
+          { id: "B5", num: "B5", badge: "灰色定帧页 · 状态 3", title: "就地切「已完成 ⌄」+ 3 列表格确认", desc: "对齐 R3/E6：切为「已完成 ⌄」+ 虚线 + 3 列预算表 + 确认追问 + 新版 4 钮，左侧仍保持定帧选区（写入前）。", shellMode: "frozen" },
+          { id: "B6", num: "B6", badge: "白色正常态 · 退定帧更新", title: "确认写入并退出定帧 · 文档更新为表格", desc: "同一对话上滚保留确认追问，确认后退出灰膜定帧恢复白页，左侧刷新为飞书原生表格 +「页面内容已更新」。", shellMode: "normal" },
+        ],
       },
-      {
-        id: "step3", num: "环节 3", badge: "白色正常态 · 思考第 1 步",
-        title: "点击发送 → 出现气泡 · 正在理解任务",
-        desc: "对齐 R6：对话区首次出现用户气泡「把第一段改成表格」，下方先进入思考第 1 步「正在理解任务」，输入框恢复按住说话 + ■ 停止圆钮。",
-        shellMode: "normal",
+      C: {
+        id: "C",
+        name: "分支 C · 定帧问屏 · 圈选区域/图片（8 控点截图）",
+        short: "分支 C · 圈选区域",
+        steps: [
+          { id: "C1", num: "C1", badge: "灰色定帧页 · 对话前", title: "进入定帧页（未圈选）", desc: "对齐 R2：柔和灰膜定帧（无粗蓝框）+ 顶部渐变胶囊「试试圈选文字或物体」+ 底部快捷胶囊 + 右侧「识别屏幕」。", shellMode: "frozen" },
+          { id: "C2", num: "C2", badge: "灰色定帧页 · 圈选未发送", title: "8 控点圈选区域 + 玻璃缩略图预览框 + 输入提示词", desc: "对齐 R7：左侧 8 控点微光白框 + 两排胶囊（问 YOYO 保存 分享 / 选文本）；右侧透明玻璃预览框（带 × 局部截图）+ 输入「把框选内容改成表格」与 ↑。", shellMode: "frozen" },
+          { id: "C3", num: "C3", badge: "灰色定帧页 · 状态 1", title: "发送后上屏「右对齐局部截图」+ 正在理解任务", desc: "对齐 R8/E4：右侧先上屏右对齐圆角局部截图（无 ×）+ 用户气泡 + 单行「正在理解任务」，左侧保留 8 控点白框。", shellMode: "frozen" },
+          { id: "C4", num: "C4", badge: "灰色定帧页 · 状态 2", title: "就地切「执行中 ⌄」+ 单行进度", desc: "对齐 E5：保留局部截图与气泡，下方就地切为「执行中 ⌄」+ 虚线 +「正在识别截图并读取文档技能 >」。", shellMode: "frozen" },
+          { id: "C5", num: "C5", badge: "灰色定帧页 · 状态 3", title: "就地切「已完成 ⌄」+ 3 列表格确认", desc: "对齐 R8/E6：切为「已完成 ⌄」+ 虚线 + 3 列预算表 + 确认追问 + 新版 4 钮，左侧仍保持 8 控点定帧选区（写入前）。", shellMode: "frozen" },
+          { id: "C6", num: "C6", badge: "白色正常态 · 退定帧更新", title: "确认写入并退出定帧 · 文档更新为表格", desc: "同一对话上滚保留确认追问，确认后退出灰膜定帧恢复白页，左侧刷新为飞书原生表格 +「页面内容已更新」。", shellMode: "normal" },
+        ],
       },
-      {
-        id: "step4", num: "环节 4", badge: "白色正常态 · 执行中",
-        title: "就地切换「执行中 ⌄」+ 横向虚线 + 单行当前进度",
-        desc: "对齐 E5：过程不会全部摊开，仅就地显示「执行中 ⌄」+ 横向虚线 + 当前单行进度「正在读取飞书文档技能 >」（点击 ⌄ 可下拉展开过程明细）。",
-        shellMode: "normal",
-      },
-      {
-        id: "step5", num: "环节 5", badge: "白色正常态 · 已完成",
-        title: "就地切换「已完成 ⌄」+ 横向虚线 + 流式呈现 3 列表格",
-        desc: "对齐 E6：顶部就地切为「已完成 ⌄」+ 横向虚线（点击 ⌄ 可展开过程），下方流式呈现 3 列预算表 + 确认追问 + 新版 4 钮，右下恢复键盘。",
-        shellMode: "normal",
-      },
-      {
-        id: "step6", num: "环节 6", badge: "灰色定帧页 · 圈选发消息前",
-        title: "进入定帧圈选第一段 · 预览缩略图并输入追问",
-        desc: "对齐 R7：左侧 8 控点微光白框 + 两排胶囊（无粗蓝框）；右侧保留第 1 轮上文 + 玻璃预览框（带 × 缩略图）+ 输入框键入「补充每项预算用途」与 ↑ 发送。",
-        shellMode: "frozen",
-      },
-      {
-        id: "step7", num: "环节 7", badge: "灰色定帧页 · 圈选发消息后",
-        title: "第 2 轮完成：缩略图上屏 + 思考后流式输出 4 列表格",
-        desc: "对齐 R8：同一对话上滚露第 1 轮尾部 → 右对齐局部截图缩略图 → 用户气泡 → 思考折叠 → 4 列含用途说明表格 + 二次确认与新版 4 钮。",
-        shellMode: "frozen",
-      },
-      {
-        id: "step8", num: "环节 8", badge: "白色正常态 · 确认写入完成",
-        title: "第 3 轮确认写入并退出定帧 · 文档已更新为表格",
-        desc: "承接第 2 轮确认追问（顶部可见确认句与 4 钮），用户确认后左侧退出定帧并将第一段替换为 4 列原生飞书表格 + 底部「✓ 页面内容已更新」。",
-        shellMode: "normal",
-      },
-    ];
+    };
+
+    const ALL_STEPS = [...BRANCHES.A.steps, ...BRANCHES.B.steps, ...BRANCHES.C.steps];
 
     function renderDeviceInnerHTML(modeOrStep, sceneKey, showRail, showOutline, editable) {
       const s = SCENES[sceneKey];
       const ed = editable ? 'contenteditable="true" spellcheck="false"' : '';
-      const stepId = modeOrStep === "normal" ? "step5" : modeOrStep === "frozen" ? "step7" : modeOrStep;
-      const stepMeta = FLOW_STEPS.find(x => x.id === stepId) || FLOW_STEPS[0];
-      const isFrozen = stepMeta.shellMode === "frozen";
+      const stepId = modeOrStep === "normal" ? "A5" : modeOrStep === "frozen" ? "C5" : modeOrStep;
+      const stepMeta = ALL_STEPS.find(x => x.id === stepId) || BRANCHES.A.steps[0];
+      const branch = stepId[0]; // "A" | "B" | "C"
+      const stage = Number(stepId.slice(1)); // 1..6
       const isEn = sceneKey === "aurora_en";
 
-      const isRegionLasso = stepId === "step6" || stepId === "step7";
-      const isUpdatedDoc = stepId === "step8";
+      const showFrozenIdleChrome = (branch === "B" || branch === "C") && stage === 1;
+      const isTextSel = branch === "B" && stage >= 2 && stage <= 5;
+      const isRegionLasso = branch === "C" && stage >= 2 && stage <= 5;
+      const isUpdatedDoc = stage === 6;
 
-      const q1 = isEn ? "Convert the first paragraph into a table" : "把第一段改成表格";
-      const q2 = isEn ? "Add a Purpose column" : "补充每项预算用途";
-      const q3 = isEn ? "Yes, write it into the doc" : "好的，写入文档";
+      const queryMap = {
+        A: isEn ? "Convert paragraph 1 into a table" : "把第一段改成表格",
+        B: isEn ? "Convert this selection into a table" : "把这段改成表格",
+        C: isEn ? "Convert circled region into a table" : "把框选内容改成表格",
+      };
+      const q1 = queryMap[branch] || queryMap.A;
+      const qConfirm = isEn ? "Yes, write it into the doc" : "好的，写入文档";
 
       const railItemsHTML = RAIL_KEYS.map((rk, idx) => `
         <div class="rail-item ${rk === "docs" ? "active" : ""}">
@@ -2272,7 +2274,7 @@
         ? `<table class="feishu-table"><thead><tr>${s.table[0].map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${s.table.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`
         : "";
 
-      // Unified bottom input capsule across ALL 8 steps (identical shell + transparent left gesture icon)
+      // Unified bottom input capsule across ALL branches & stages
       const voiceCapsule = (label, rightMode) => `
         <div class="yoyo-voice-capsule">
           <span class="voice-left-bare">${SVG.honorTouchSparkle}</span>
@@ -2293,6 +2295,37 @@
         </div>
       `;
 
+      const scanScreenPill = `<div class="glass-scan-pill">${SVG.scanScreen}<span>${isEn ? "Scan Screen" : "识别屏幕"}</span></div>`;
+
+      const execStatusBar = (label, logs, liveLine) => `
+        <div class="yoyo-exec-block">
+          <span class="yoyo-exec-toggle" data-exec-toggle="1"><span>${label}</span>${SVG.execChevDown}</span>
+          <div class="yoyo-exec-drawer">${logs.map(l => `<div>· ${l}</div>`).join("")}</div>
+          <div class="yoyo-exec-dash"></div>
+          ${liveLine ? `<div class="yoyo-exec-live"><span>${liveLine}</span>${SVG.execChevRight}</div>` : ""}
+        </div>
+      `;
+
+      const execLogsByBranch = {
+        A: isEn
+          ? ["Read Lark Docs editing skill", "Located paragraph 1 budget figures", "Structured 3-column budget table"]
+          : ["读取飞书云文档编辑 Skill", "定位《季度项目资源计划》第一段预算数据", "生成 3 列预算分配表方案"],
+        B: isEn
+          ? ["Bound quoted text selection", "Read Lark Docs editing skill", "Structured 3-column budget table"]
+          : ["绑定划选原文片段", "读取飞书云文档编辑 Skill", "生成 3 列预算分配表方案"],
+        C: isEn
+          ? ["OCR & parsed circled region screenshot", "Read Lark Docs editing skill", "Structured 3-column budget table"]
+          : ["识别圈选区域截图内容", "读取飞书云文档编辑 Skill", "生成 3 列预算分配表方案"],
+      };
+      const liveExecLineByBranch = {
+        A: isEn ? "Reading Lark Docs skill" : "正在读取飞书文档技能",
+        B: isEn ? "Reading Lark Docs skill" : "正在读取飞书文档技能",
+        C: isEn ? "Parsing screenshot & reading doc skill" : "正在识别截图并读取文档技能",
+      };
+      const writeLogs = isEn
+        ? ["Read Lark Docs write skill", "Writing 3-column table to cloud doc", "Saved cloud document"]
+        : ["读取飞书云文档写入 Skill", "正在写入云文档第一段", "已同步保存云文档版本"];
+
       const table3ColHTML = `
         <table class="yoyo-mini-table">
           <thead><tr><th>预算项</th><th>金额</th><th>占比</th></tr></thead>
@@ -2305,55 +2338,47 @@
         </table>
       `;
 
-      const table4ColHTML = `
-        <table class="yoyo-mini-table">
-          <thead><tr><th>预算项</th><th>金额</th><th>占比</th><th>用途说明</th></tr></thead>
-          <tbody>
-            <tr><td>研发</td><td>30 万</td><td>60%</td><td>核心功能开发与测试</td></tr>
-            <tr><td>运营</td><td>15 万</td><td>30%</td><td>推广、用户维护及支持</td></tr>
-            <tr><td>预留</td><td>5 万</td><td>10%</td><td>应对临时需求与风险</td></tr>
-          </tbody>
-        </table>
-      `;
-
       const feishuUpdatedTableHTML = `
         <div class="feishu-updated-table-wrap">
           <table class="feishu-table">
-            <thead><tr><th>预算项</th><th>预算金额</th><th>占比</th><th>用途说明</th></tr></thead>
+            <thead><tr><th>预算项</th><th>预算金额</th><th>占比</th></tr></thead>
             <tbody>
-              <tr><td>研发</td><td>30 万元</td><td>60%</td><td>核心功能开发与测试</td></tr>
-              <tr><td>运营</td><td>15 万元</td><td>30%</td><td>推广、用户维护及日常支持</td></tr>
-              <tr><td>预留</td><td>5 万元</td><td>10%</td><td>应对临时需求与潜在风险，按需审批</td></tr>
-              <tr><td><b>合计</b></td><td><b>50 万元</b></td><td><b>100%</b></td><td>各负责人按月跟踪支出与执行进度</td></tr>
+              <tr><td>研发</td><td>30 万元</td><td>60%</td></tr>
+              <tr><td>运营</td><td>15 万元</td><td>30%</td></tr>
+              <tr><td>预留</td><td>5 万元</td><td>10%</td></tr>
+              <tr><td><b>合计</b></td><td><b>50 万元</b></td><td><b>100%</b></td></tr>
             </tbody>
           </table>
         </div>
       `;
 
-      // Exact MagicOS in-place status bar helper (el_05 执行中 ⌄ / el_06 已完成 ⌄)
-      const execStatusBar = (label, logs, liveLine) => `
-        <div class="yoyo-exec-block">
-          <span class="yoyo-exec-toggle" data-exec-toggle="1"><span>${label}</span>${SVG.execChevDown}</span>
-          <div class="yoyo-exec-drawer">${logs.map(l => `<div>· ${l}</div>`).join("")}</div>
-          <div class="yoyo-exec-dash"></div>
-          ${liveLine ? `<div class="yoyo-exec-live"><span>${liveLine}</span>${SVG.execChevRight}</div>` : ""}
-        </div>
-      `;
+      // Context attachment shown in chat thread AFTER send (stage >= 3)
+      const sentContextHTML = branch === "B"
+        ? `<div class="yoyo-quote-card">${SVG.quoteForward}<div ${ed}>${s.frozen.quoteText}</div></div>`
+        : branch === "C"
+          ? `<div class="yoyo-crop-thumb"><div class="ct-h">${s.h1}</div><div class="ct-p">${s.targetParagraph}</div></div>`
+          : "";
 
-      const t1Logs = isEn
-        ? ["Read Lark Docs editing skill", "Located paragraph 1 budget figures", "Structured 3-column budget table"]
-        : ["读取飞书云文档编辑 Skill", "定位《季度项目资源计划》第一段预算数据", "生成 3 列预算分配表方案"];
-      const t2Logs = isEn
-        ? ["Parsed cropped selection region", "Added Purpose column for each budget item"]
-        : ["识别圈选区域正文内容", "补充各预算项用途说明并生成 4 列表格"];
-      const t3Logs = isEn
-        ? ["Read Lark Docs write skill", "Writing 4-column table to cloud doc", "Saved cloud document"]
-        : ["读取飞书云文档写入 Skill", "正在写入云文档第一段", "已同步保存云文档版本"];
+      // Pre-send attachment shown ABOVE input capsule BEFORE send (stage === 2)
+      const preSendAttachHTML = branch === "B"
+        ? `<div class="yoyo-draft-quote">
+             <span class="yoyo-draft-quote-text">${SVG.quoteForward}<span>${s.frozen.quoteText}</span></span>
+             <span class="yoyo-draft-quote-x">×</span>
+           </div>`
+        : branch === "C"
+          ? `<div class="yoyo-attach-panel">
+               <div class="yoyo-attach-thumb">
+                 <span class="yoyo-attach-del">×</span>
+                 <div class="ct-h">${s.h1}</div>
+                 <div class="ct-p">${s.targetParagraph}</div>
+               </div>
+             </div>`
+          : "";
 
-      // Reusable turns from ONE continuous conversation
-      const turn1DoneHTML = `
+      const turn1CompleteHTML = `
+        ${sentContextHTML}
         <div class="yoyo-user-bubble" ${ed}>${q1}</div>
-        ${execStatusBar(isEn ? "Completed" : "已完成", t1Logs, "")}
+        ${execStatusBar(isEn ? "Completed" : "已完成", execLogsByBranch[branch], "")}
         <div class="yoyo-prose" ${ed}>${isEn ? "Converted paragraph 1 into a budget table:" : "已将第一段整理为预算分配表："}</div>
         ${table3ColHTML}
         <div class="yoyo-confirm-line" ${ed}>${isEn ? "Replace paragraph 1 with this table?" : "要按这版表格替换原文档第一段吗？"}</div>
@@ -2361,28 +2386,13 @@
         ${feedbackRow}
       `;
 
-      const turn2DoneHTML = `
+      const turn2WriteDoneHTML = `
         <div class="yoyo-turn-sep"></div>
-        <div class="yoyo-crop-thumb">
-          <div class="ct-h">${s.h1}</div>
-          <div class="ct-p">${s.targetParagraph}</div>
-        </div>
-        <div class="yoyo-user-bubble" ${ed}>${q2}</div>
-        ${execStatusBar(isEn ? "Completed" : "已完成", t2Logs, "")}
-        <div class="yoyo-prose" ${ed}>${isEn ? "Added a Purpose column for each item:" : "已补充「用途说明」列，共 3 项预算："}</div>
-        ${table4ColHTML}
-        <div class="yoyo-confirm-line" ${ed}>${isEn ? "Write this detailed table into paragraph 1?" : "要按这版详细表格写入文档第一段吗？"}</div>
-        <div class="yoyo-disclaimer">${s.frozen.disclaimer}</div>
-        ${feedbackRow}
-      `;
-
-      const turn3DoneHTML = `
-        <div class="yoyo-turn-sep"></div>
-        <div class="yoyo-user-bubble" ${ed}>${q3}</div>
-        ${execStatusBar(isEn ? "Completed" : "已完成", t3Logs, "")}
+        <div class="yoyo-user-bubble" ${ed}>${qConfirm}</div>
+        ${execStatusBar(isEn ? "Completed" : "已完成", writeLogs, "")}
         <div class="yoyo-confirm-line" ${ed}>${isEn
-          ? "Replaced paragraph 1 with the 4-column table and saved."
-          : "已将原文档第一段替换为 4 列预算分配表，并自动保存。"}</div>
+          ? "Replaced paragraph 1 with the budget table and saved."
+          : "已将原文档第一段替换为预算分配表，并自动保存。"}</div>
         <div class="yoyo-diff-block" ${ed}>${isEn
           ? "Location: Paragraph 1 · Revision history kept. Say \"Undo\" anytime."
           : "变更位置：预算与资源 · 第一段。已保留历史版本，随时可说「撤销刚才的修改」。"}</div>
@@ -2390,125 +2400,57 @@
         ${feedbackRow}
       `;
 
-      const normalHeader = `
-        <div class="yoyo-header">
-          <div class="yoyo-brand">
-            <img class="yoyo-orb-img" src="${ASSETS.yoyo_orb}" alt="YOYO" />
-            <span>YOYO</span>
-          </div>
-          <span class="glass-circle-close">${SVG.closeX}</span>
-        </div>
-      `;
+      const headerHTML = stepMeta.shellMode === "frozen"
+        ? `<div class="yoyo-header">
+             <div class="yoyo-brand" style="font-size:18px;font-weight:700;">${s.frozen.headerTitle}</div>
+             <span class="glass-circle-close">${SVG.closeX}</span>
+           </div>`
+        : `<div class="yoyo-header">
+             <div class="yoyo-brand">
+               <img class="yoyo-orb-img" src="${ASSETS.yoyo_orb}" alt="YOYO" />
+               <span>YOYO</span>
+             </div>
+             <span class="glass-circle-close">${SVG.closeX}</span>
+           </div>`;
 
-      const frozenHeader = `
-        <div class="yoyo-header">
-          <div class="yoyo-brand" style="font-size:18px;font-weight:700;">${s.frozen.headerTitle}</div>
-          <span class="glass-circle-close">${SVG.closeX}</span>
-        </div>
-      `;
+      let bodyHTML = "";
+      let footerHTML = "";
+      let bodyClass = "yoyo-body";
 
-      let rightContentHTML = "";
-      if (stepId === "step1") {
-        // Blank right chat page, idle unified input capsule
-        rightContentHTML = `
-          ${normalHeader}
-          <div class="yoyo-body"></div>
-          <div class="yoyo-footer">
-            ${voiceCapsule(s.normal.holdSpeak, "kbd")}
-          </div>
+      if (stage === 1) {
+        bodyHTML = "";
+        footerHTML = `${showFrozenIdleChrome ? scanScreenPill : ""}${voiceCapsule(s.normal.holdSpeak, "kbd")}`;
+      } else if (stage === 2) {
+        bodyHTML = "";
+        footerHTML = `${preSendAttachHTML}${voiceCapsule(q1, "send")}`;
+      } else if (stage === 3) {
+        bodyHTML = `
+          ${sentContextHTML}
+          <div class="yoyo-user-bubble" ${ed}>${q1}</div>
+          <div class="yoyo-thinking-line">${isEn ? "Understanding your request" : "正在理解任务"}</div>
         `;
-      } else if (stepId === "step2") {
-        // User typed prompt "把第一段改成表格" in input box, NOT yet sent -> chat pane stays completely blank, right button is ↑ send!
-        rightContentHTML = `
-          ${normalHeader}
-          <div class="yoyo-body"></div>
-          <div class="yoyo-footer">
-            ${voiceCapsule(q1, "send")}
-          </div>
+        footerHTML = voiceCapsule(s.normal.holdSpeak, "stop");
+      } else if (stage === 4) {
+        bodyHTML = `
+          ${sentContextHTML}
+          <div class="yoyo-user-bubble" ${ed}>${q1}</div>
+          ${execStatusBar(isEn ? "Executing" : "执行中", execLogsByBranch[branch].slice(0, 2), liveExecLineByBranch[branch])}
         `;
-      } else if (stepId === "step3") {
-        // Clicked send -> query bubble appears + Step 1 thinking ("正在理解任务"), input clears + ■ stop button (matches R6)
-        rightContentHTML = `
-          ${normalHeader}
-          <div class="yoyo-body">
-            <div class="yoyo-user-bubble" ${ed}>${q1}</div>
-            <div class="yoyo-thinking-line">${isEn ? "Understanding your request" : "正在理解任务"}</div>
-          </div>
-          <div class="yoyo-footer">
-            ${voiceCapsule(s.normal.holdSpeak, "stop")}
-          </div>
-        `;
-      } else if (stepId === "step4") {
-        // Exact MagicOS "执行中 ⌄" + dashed divider + single live step line (matching el_05_status_executing.png)
-        rightContentHTML = `
-          ${normalHeader}
-          <div class="yoyo-body">
-            <div class="yoyo-user-bubble" ${ed}>${q1}</div>
-            ${execStatusBar(
-              isEn ? "Executing" : "执行中",
-              t1Logs.slice(0, 2),
-              isEn ? "Reading Lark Docs skill" : "正在读取飞书文档技能"
-            )}
-          </div>
-          <div class="yoyo-footer">
-            ${voiceCapsule(s.normal.holdSpeak, "stop")}
-          </div>
-        `;
-      } else if (stepId === "step5") {
-        // Streaming completed -> Turn 1 result + confirm ask + new 4 buttons
-        rightContentHTML = `
-          ${normalHeader}
-          <div class="yoyo-body">
-            ${turn1DoneHTML}
-          </div>
-          <div class="yoyo-footer">
-            ${voiceCapsule(s.normal.holdSpeak, "kbd")}
-          </div>
-        `;
-      } else if (stepId === "step6") {
-        // Entered frozen mode + region lasso before sending Turn 2 (keeps Turn 1 scrolled above + glass attach preview + typing q2 + ↑ send, matches R7!)
-        rightContentHTML = `
-          ${frozenHeader}
-          <div class="yoyo-body scrolled">
-            ${turn1DoneHTML}
-          </div>
-          <div class="yoyo-footer">
-            <div class="yoyo-attach-panel">
-              <div class="yoyo-attach-thumb">
-                <span class="yoyo-attach-del">×</span>
-                <div class="ct-h">${s.h1}</div>
-                <div class="ct-p">${s.targetParagraph}</div>
-              </div>
-            </div>
-            ${voiceCapsule(q2, "send")}
-          </div>
-        `;
-      } else if (stepId === "step7") {
-        // Sent Turn 2 -> scrolled Turn 1 tail + right-aligned thumb + q2 + collapsed thinking + 4-col table + confirm ask + new 4 buttons (matches R8!)
-        const isDirectFrozen = modeOrStep === "frozen";
-        rightContentHTML = `
-          ${frozenHeader}
-          <div class="yoyo-body ${isDirectFrozen ? "" : "scrolled"}">
-            ${isDirectFrozen ? turn2DoneHTML.replace('<div class="yoyo-turn-sep"></div>', '') : turn1DoneHTML + turn2DoneHTML}
-          </div>
-          <div class="yoyo-footer">
-            ${voiceCapsule(s.frozen.holdSpeak, "kbd")}
-          </div>
-        `;
-      } else if (stepId === "step8") {
-        // Turn 3 confirmed & written back, exiting frozen mode -> Feishu doc first paragraph becomes a real 4-column table!
-        rightContentHTML = `
-          ${normalHeader}
-          <div class="yoyo-body scrolled">
-            ${turn1DoneHTML}
-            ${turn2DoneHTML}
-            ${turn3DoneHTML}
-          </div>
-          <div class="yoyo-footer">
-            ${voiceCapsule(s.normal.holdSpeak, "kbd")}
-          </div>
-        `;
+        footerHTML = voiceCapsule(s.normal.holdSpeak, "stop");
+      } else if (stage === 5) {
+        bodyHTML = turn1CompleteHTML;
+        footerHTML = voiceCapsule(s.normal.holdSpeak, "kbd");
+      } else if (stage === 6) {
+        bodyClass = "yoyo-body scrolled";
+        bodyHTML = `${turn1CompleteHTML}${turn2WriteDoneHTML}`;
+        footerHTML = voiceCapsule(s.normal.holdSpeak, "kbd");
       }
+
+      const rightContentHTML = `
+        ${headerHTML}
+        <div class="${bodyClass}">${bodyHTML}</div>
+        <div class="yoyo-footer">${footerHTML}</div>
+      `;
 
       const section1HTML = isRegionLasso
         ? `
@@ -2542,18 +2484,34 @@
                    <span class="cursor-bar end"></span>
                  </span>
                </div>`}
+          ${isTextSel ? `<div class="sel-mini-dash"></div>
+          <div class="magicos-sel-pill">
+            <span class="ai-read-item">${SVG.aiSparkleDual}<span>${s.toolbarItems[0]}</span></span>
+            ${s.toolbarItems.slice(1).map(t => `<span>${t}</span>`).join("")}
+          </div>` : ""}
         `;
 
       const updatedToastHTML = isUpdatedDoc
         ? `<div class="feishu-updated-pill"><span style="color:#4ade80;">✓</span><span>${isEn ? "Document updated" : "页面内容已更新"}</span></div>`
         : "";
 
-      const leftSysBtns = `<span class="frozen-sys-btn left">${SVG.sysBack}</span>
-         <span class="frozen-sys-btn right">${SVG.sysMoreV}</span>`;
+      const frozenTopHintHTML = showFrozenIdleChrome
+        ? `<div class="frozen-hint-pill"><span>${isEn ? "Try circling text or objects" : "试试圈选文字或物体"}</span></div>`
+        : "";
+
+      const frozenBottomPillsHTML = showFrozenIdleChrome
+        ? `<div class="frozen-bottom-pills">
+            <span class="frozen-qpill">${SVG.qpAsk}<span>${isEn ? "Ask Screen" : "屏幕问答"}</span><span style="font-size:10px;opacity:.6;">⌃</span></span>
+            <span class="frozen-qpill">${SVG.qpTrans}<span>${isEn ? "Translate" : "帮我翻译"}</span></span>
+            <span class="frozen-qpill">${SVG.qpImg}<span>${isEn ? "Extract Image" : "提取原图"}</span></span>
+            <span class="frozen-qpill">${SVG.qpScan}<span>${isEn ? "Scan Doc" : "文档扫描"}</span></span>
+            <span class="frozen-qpill">${SVG.qpCal}<span>${isEn ? "Schedule" : "创建日程"}</span></span>
+            <span class="frozen-qpill"><span>${isEn ? "Select All" : "全选"}</span></span>
+          </div>`
+        : "";
 
       return `
         <div class="device-inner">
-          <!-- Full-Screen System Status Bar: Time top-left, MagicOS Wi-Fi + 4G/5G + Pill Battery at ENTIRE screen top-right -->
           <div class="global-status-bar">
             <span class="global-status-left">${s.statusTime}</span>
             ${SVG.statusRightGlobal(s.battery)}
@@ -2563,7 +2521,10 @@
             <div class="normal-aura"></div>
             <div class="frozen-veil"></div>
             ${updatedToastHTML}
-            ${leftSysBtns}
+            ${frozenTopHintHTML}
+            <span class="frozen-sys-btn left">${SVG.sysBack}</span>
+            <span class="frozen-sys-btn right">${SVG.sysMoreV}</span>
+            ${frozenBottomPillsHTML}
 
             <div class="pad-status-spacer ${showRail ? "with-rail" : ""}"></div>
 
@@ -2600,7 +2561,7 @@
 
                     ${section1HTML}
 
-                    <h2 class="feishu-h2" style="margin-top:${isRegionLasso ? "18px" : isUpdatedDoc ? "20px" : "56px"};" ${ed}>${s.h2}</h2>
+                    <h2 class="feishu-h2" style="margin-top:${isTextSel ? "26px" : isRegionLasso ? "18px" : isUpdatedDoc ? "20px" : "56px"};" ${ed}>${s.h2}</h2>
                     <p class="feishu-p" ${ed}>${s.secondParagraph}</p>
                     ${tableHTML}
                   </article>
@@ -2621,12 +2582,14 @@
       `;
     }
 
-    let currentView = "flow"; // "flow" | "normal" | "frozen" | "compare" | "step1".."step7"
+    let currentView = "branchA"; // "branchA" | "branchB" | "branchC" | "A1".."C6" | "normal" | "frozen" | "compare"
     let currentScene = "budget";
     let showRail = true;
     let showOutline = true;
 
-    const btnFlow = document.getElementById("btnFlow");
+    const btnBranchA = document.getElementById("btnBranchA");
+    const btnBranchB = document.getElementById("btnBranchB");
+    const btnBranchC = document.getElementById("btnBranchC");
     const btnNormal = document.getElementById("btnNormal");
     const btnFrozen = document.getElementById("btnFrozen");
     const btnCompare = document.getElementById("btnCompare");
@@ -2641,19 +2604,30 @@
     const cmpNormalWrap = document.getElementById("cmpNormalWrap");
     const cmpFrozenWrap = document.getElementById("cmpFrozenWrap");
 
+    function activeBranchKey() {
+      if (currentView.startsWith("branch")) return currentView.slice(6);
+      if (/^[ABC][1-6]$/.test(currentView)) return currentView[0];
+      return null;
+    }
+
     function updateButtons() {
-      const isStep = currentView.startsWith("step");
-      btnFlow.classList.toggle("active", currentView === "flow" || isStep);
+      const bKey = activeBranchKey();
+      btnBranchA.classList.toggle("active", bKey === "A");
+      btnBranchB.classList.toggle("active", bKey === "B");
+      btnBranchC.classList.toggle("active", bKey === "C");
       btnNormal.classList.toggle("active", currentView === "normal");
       btnFrozen.classList.toggle("active", currentView === "frozen");
       btnCompare.classList.toggle("active", currentView === "compare");
 
-      stepBar.classList.toggle("active", currentView === "flow" || isStep);
-      stepBar.innerHTML = `<button type="button" class="step-chip ${currentView === "flow" ? "active" : ""}" data-step="flow">全部 8 步总览</button>` +
-        FLOW_STEPS.map(st => `<button type="button" class="step-chip ${currentView === st.id ? "active" : ""}" data-step="${st.id}">${st.num} · ${st.title}</button>`).join("");
-      stepBar.querySelectorAll(".step-chip").forEach(b => {
-        b.addEventListener("click", () => { stopDemo(); currentView = b.dataset.step; render(); });
-      });
+      stepBar.classList.toggle("active", !!bKey);
+      if (bKey) {
+        const br = BRANCHES[bKey];
+        stepBar.innerHTML = `<button type="button" class="step-chip ${currentView === "branch" + bKey ? "active" : ""}" data-step="branch${bKey}">${br.short} · 全部 6 步</button>` +
+          br.steps.map(st => `<button type="button" class="step-chip ${currentView === st.id ? "active" : ""}" data-step="${st.id}">${st.num} · ${st.title}</button>`).join("");
+        stepBar.querySelectorAll(".step-chip").forEach(b => {
+          b.addEventListener("click", () => { stopDemo(); currentView = b.dataset.step; render(); });
+        });
+      }
     }
 
     function scaleScalers() {
@@ -2668,9 +2642,11 @@
     function shellClassFor(viewId) {
       if (viewId === "normal") return "device-shell mode-normal";
       if (viewId === "frozen") return "device-shell mode-frozen tl-nosel";
-      const st = FLOW_STEPS.find(x => x.id === viewId);
+      const st = ALL_STEPS.find(x => x.id === viewId);
       if (!st) return "device-shell mode-normal";
-      const noSel = st.shellMode === "frozen" ? " tl-nosel" : "";
+      // Only Branch B stages 2..5 show the text-selection cutout + blue cursor handles
+      const isBTextSel = st.id[0] === "B" && Number(st.id.slice(1)) >= 2 && Number(st.id.slice(1)) <= 5;
+      const noSel = (st.shellMode === "frozen" && !isBTextSel) ? " tl-nosel" : "";
       return `device-shell mode-${st.shellMode}${noSel}`;
     }
 
@@ -2681,13 +2657,14 @@
         flowStage.classList.remove("active");
         compareStage.classList.add("active");
         cmpNormalWrap.innerHTML = `<div class="device-shell mode-normal">${renderDeviceInnerHTML("normal", currentScene, showRail, showOutline, false)}</div>`;
-        cmpFrozenWrap.innerHTML = `<div class="device-shell mode-frozen">${renderDeviceInnerHTML("frozen", currentScene, showRail, showOutline, false)}</div>`;
+        cmpFrozenWrap.innerHTML = `<div class="device-shell mode-frozen tl-nosel">${renderDeviceInnerHTML("frozen", currentScene, showRail, showOutline, false)}</div>`;
         requestAnimationFrame(scaleScalers);
-      } else if (currentView === "flow") {
+      } else if (currentView.startsWith("branch")) {
+        const br = BRANCHES[currentView.slice(6)];
         singleStage.style.display = "none";
         compareStage.classList.remove("active");
         flowStage.classList.add("active");
-        flowStage.innerHTML = FLOW_STEPS.map(st => `
+        flowStage.innerHTML = br.steps.map(st => `
           <div class="flow-card" data-open="${st.id}">
             <div class="flow-card-head">
               <span class="flow-card-title">${st.num}：${st.title}</span>
@@ -2795,7 +2772,9 @@
       seek(t) { demoT = t; return applyDemo(t); },
     };
 
-    btnFlow.addEventListener("click", () => { stopDemo(); currentView = "flow"; render(); });
+    btnBranchA.addEventListener("click", () => { stopDemo(); currentView = "branchA"; render(); });
+    btnBranchB.addEventListener("click", () => { stopDemo(); currentView = "branchB"; render(); });
+    btnBranchC.addEventListener("click", () => { stopDemo(); currentView = "branchC"; render(); });
     btnNormal.addEventListener("click", () => { stopDemo(); currentView = "normal"; render(); });
     btnFrozen.addEventListener("click", () => { stopDemo(); currentView = "frozen"; render(); });
     btnCompare.addEventListener("click", () => { stopDemo(); currentView = "compare"; render(); });
@@ -2818,7 +2797,7 @@
       toggleOutline.checked = false;
     }
     const captureMode = params.get("capture");
-    const validCapture = ["normal", "frozen", ...FLOW_STEPS.map(x => x.id)];
+    const validCapture = ["normal", "frozen", ...ALL_STEPS.map(x => x.id)];
     if (captureMode && validCapture.includes(captureMode)) {
       document.body.classList.add("capture-only");
       currentView = captureMode;
