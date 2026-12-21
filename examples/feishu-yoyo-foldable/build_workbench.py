@@ -59,6 +59,7 @@ def main():
         "E4": {"file": "reference/elements/el_04_status_understanding.png", "kind": "detail"},
         "E5": {"file": "reference/elements/el_05_status_executing.png", "kind": "detail"},
         "E6": {"file": "reference/elements/el_06_status_completed.png", "kind": "detail"},
+        "E7": {"file": "reference/elements/el_07_corner_resize_arc.png", "kind": "detail"},
     }
     refs = wp.collect_refs(ROOT, ref_manifest, full_max_w=720, detail_max_w=480)
     res = wp.pack_workbench(
@@ -731,7 +732,7 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
             <label><input id="toggleRail" type="checkbox" checked /> 飞书左侧应用栏</label>
             <label><input id="toggleOutline" type="checkbox" checked /> 飞书文档目录</label>
           </div>
-          <span>点击画布内 <b>执行中 ⌄ / 已完成 ⌄</b> 可展开过程明细</span>
+          <span>点击画布内 <b>执行中 ⌄ / 已完成 ⌄</b> 可展开过程明细 · 按住飞书页右下角<b>彩色弧条</b>左右拖动可调分屏宽度</span>
         </div>
       </div>
 
@@ -942,7 +943,8 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
           { key: "R1", note: "R1 整页参考：白色伴随态对话完成页" },
           { key: "E6", small: true, note: "E6 局部特写：「已完成 ⌄」+ 虚线 + 结果与底部 4 按钮" },
           { key: "E3", small: true, note: "E3 局部特写：回复底部说明与 4 个圆润方圆按钮" },
-          { key: "E2", small: true, note: "E2 局部特写：整屏右上角 Wi-Fi(双三角) + 4G/5G + 100 电池" }
+          { key: "E2", small: true, note: "E2 局部特写：整屏右上角 Wi-Fi(双三角) + 4G/5G + 100 电池" },
+          { key: "E7", small: true, note: "E7 局部特写：飞书页右下角青蓝→淡紫粉拖拽条（按住左右拖可调分屏宽度）" }
         ]
       },
       {
@@ -1415,6 +1417,7 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
                 </div>
               </div>
               <div class="home-bar-pill"></div>
+              <span class="corner-resize-handle" data-split-resize="1" title="按住左右拖动调整分屏尺寸（双击恢复默认）">${SVG.cornerResizeArc()}</span>
             </section>
             <aside class="right-pane" style="background-image:url('${ASSETS.yoyo_bg}')">
               ${headerHTML}
@@ -1434,6 +1437,35 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
         });
       },
 
+      bindSplitDrag(shell) {
+        const handle = shell.querySelector("[data-split-resize]");
+        if (!handle) return;
+        const applyW = (w) => {
+          this.splitLeft = Math.max(612, Math.min(748, Math.round(w)));
+          shell.style.setProperty("--split-left", this.splitLeft + "px");
+        };
+        if (this.splitLeft) shell.style.setProperty("--split-left", this.splitLeft + "px");
+        handle.addEventListener("dblclick", (ev) => {
+          ev.stopPropagation();
+          applyW(708);
+        });
+        handle.addEventListener("pointerdown", (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          const startX = ev.clientX;
+          const startW = this.splitLeft || 708;
+          const scale = shell.parentElement ? (shell.parentElement.clientWidth / 1024) : 1;
+          handle.setPointerCapture?.(ev.pointerId);
+          const onMove = (m) => applyW(startW + (m.clientX - startX) / (scale || 1));
+          const onUp = () => {
+            window.removeEventListener("pointermove", onMove);
+            window.removeEventListener("pointerup", onUp);
+          };
+          window.addEventListener("pointermove", onMove);
+          window.addEventListener("pointerup", onUp);
+        });
+      },
+
       renderSim() {
         const st = this.path[this.stepIdx];
         const shell = document.getElementById("mainShell");
@@ -1448,6 +1480,7 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
             this.next();
           });
         });
+        this.bindSplitDrag(shell);
         requestAnimationFrame(() => this.scaleBoxes());
       },
 
@@ -1519,7 +1552,7 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
             <div class="catalog-top-row">
               <div>
                 <h2 class="section-title">页面与组件对照（左：当前 Mock · 右：真机参考图 / 缺口标注）</h2>
-                <p class="section-sub">共整理 12 个关键页面、14 张真机参考图（8 张整页 + 6 张组件特写）。缺真机截图的页面已直接标明。点左侧任意 Mock 图可直达模拟器操作；组件文案收在每页下方，改一处同步生效。</p>
+                <p class="section-sub">共整理 12 个关键页面、15 张真机参考图（8 张整页 + 7 张组件特写）。缺真机截图的页面已直接标明。点左侧任意 Mock 图可直达模拟器操作；组件文案收在每页下方，改一处同步生效。</p>
               </div>
               <button type="button" class="wb-btn white" onclick="WB.resetSpecs()">恢复默认文案规格</button>
             </div>

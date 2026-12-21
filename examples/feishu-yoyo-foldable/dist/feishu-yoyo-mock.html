@@ -176,7 +176,7 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: 326px;
+      width: calc(100% - var(--split-left, 708px) + 28px);
       padding: 38px 22px 16px 48px;
       display: flex;
       flex-direction: column;
@@ -187,7 +187,7 @@
     }
 
     .device-shell.mode-frozen .right-pane {
-      width: 326px;
+      width: calc(100% - var(--split-left, 708px) + 28px);
       padding: 36px 22px 16px 48px;
     }
 
@@ -537,13 +537,13 @@
 
     /* Gray Frozen Mode: Unified soft pink-purple-blue frosted border (NO thick solid blue frame!) matching ref_02/05/07/08 */
     .device-shell.mode-normal .left-pane {
-      width: 708px;
+      width: var(--split-left, 708px);
       border-radius: 28px;
       box-shadow: 6px 0 24px rgba(15, 23, 42, 0.14);
     }
 
     .device-shell.mode-frozen .left-pane {
-      width: 708px;
+      width: var(--split-left, 708px);
       border-radius: 28px;
       border: 2px solid rgba(235, 238, 246, 0.50);
       box-shadow:
@@ -1804,8 +1804,8 @@
     /* Real Feishu Bottom-Right Floating Blue Pen FAB */
     .feishu-fab-real {
       position: absolute;
-      right: 20px;
-      bottom: 24px;
+      right: 24px;
+      bottom: 28px;
       width: 46px;
       height: 46px;
       border-radius: 50%;
@@ -1825,6 +1825,33 @@
       border-radius: 99px;
       background: rgba(31, 35, 41, 0.20);
       z-index: 12;
+    }
+
+    /* MagicOS Split-Screen Bottom-Right Colored Corner Resize Arc (E7) */
+    .corner-resize-handle {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 38px;
+      height: 38px;
+      z-index: 26;
+      cursor: ew-resize;
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      touch-action: none;
+      transition: filter 0.15s, transform 0.15s;
+    }
+
+    .corner-resize-handle:hover {
+      filter: drop-shadow(0 0 4px rgba(124, 162, 255, 0.65));
+    }
+
+    .corner-resize-handle svg {
+      width: 38px;
+      height: 38px;
+      display: block;
+      pointer-events: none;
     }
 
     /* Stage 1 Welcome & Editing-Action Recommendation Cards (aligned with R2 MagicOS style) */
@@ -2249,6 +2276,19 @@
       recSummary: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 4.5h10M3 8h7.5M3 11.5h5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11.2 10.8l1.2 1.2 2.2-2.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
       recCalendar: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2.2" y="3.2" width="11.6" height="10.4" rx="2" stroke="currentColor" stroke-width="1.45"/><path d="M2.2 6.6h11.6M5.4 2v2.2M10.6 2v2.2M5.5 9.8h2.2M9.5 9.8h1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>`,
       recArrowRight: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      cornerResizeArc() {
+        const gid = `cornerArcGrad_${++svgUid}`;
+        return `<svg viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gid}" x1="13.13" y1="32.28" x2="32.28" y2="13.13" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#73cef5"/>
+              <stop offset="50%" stop-color="#82a1fc"/>
+              <stop offset="100%" stop-color="#d38de8"/>
+            </linearGradient>
+          </defs>
+          <path d="M13.13 32.28 A22.5 22.5 0 0 0 32.28 13.13" stroke="url(#${gid})" stroke-width="3.6" stroke-linecap="round" opacity="0.92"/>
+        </svg>`;
+      },
     };
 
     const SCENES = {
@@ -2804,6 +2844,7 @@
             </div>
 
             <div class="home-bar-pill"></div>
+            <span class="corner-resize-handle" data-split-resize="1" title="按住左右拖动调整分屏尺寸（双击恢复默认）">${SVG.cornerResizeArc()}</span>
           </section>
 
           <aside class="right-pane" style="background-image:url('${ASSETS.yoyo_bg}')">
@@ -2921,6 +2962,29 @@
         mainShell.querySelectorAll('[data-exec-toggle]').forEach(el => {
           el.addEventListener('click', () => el.closest('.yoyo-exec-block')?.classList.toggle('open'));
         });
+        const resizeHandle = mainShell.querySelector('[data-split-resize]');
+        if (resizeHandle) {
+          const applyW = (w) => {
+            window.__splitLeft = Math.max(612, Math.min(748, Math.round(w)));
+            mainShell.style.setProperty('--split-left', window.__splitLeft + 'px');
+          };
+          if (window.__splitLeft) mainShell.style.setProperty('--split-left', window.__splitLeft + 'px');
+          resizeHandle.addEventListener('dblclick', (ev) => { ev.stopPropagation(); applyW(708); });
+          resizeHandle.addEventListener('pointerdown', (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            const startX = ev.clientX;
+            const startW = window.__splitLeft || 708;
+            resizeHandle.setPointerCapture?.(ev.pointerId);
+            const onMove = (m) => applyW(startW + (m.clientX - startX));
+            const onUp = () => {
+              window.removeEventListener('pointermove', onMove);
+              window.removeEventListener('pointerup', onUp);
+            };
+            window.addEventListener('pointermove', onMove);
+            window.addEventListener('pointerup', onUp);
+          });
+        }
         if (demoT !== null) applyDemo(demoT);
       }
     }
